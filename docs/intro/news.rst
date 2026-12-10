@@ -63,6 +63,15 @@ A short-form Python podcast covering recent developer headlines.
     `Python Bytes <https://pythonbytes.fm>`_
 
 
+*************
+Python Weekly
+*************
+
+Python Weekly is a free weekly newsletter featuring curated news, articles,
+new releases, jobs, etc. related to Python.
+
+    `Python Weekly <https://www.pythonweekly.com/>`_
+
 
 ***********
 Python News
