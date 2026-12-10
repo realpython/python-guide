@@ -1,0 +1,7 @@
+# Netlify build settings for docs.python-guide.org.
+# Settings here override the ones in the Netlify UI.
+# Netlify reads the Python version from runtime.txt and installs requirements.txt.
+
+[build]
+  command = "make netlify"
+  publish = "docs/_build/dirhtml"
