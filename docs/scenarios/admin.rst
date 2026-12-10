@@ -34,7 +34,7 @@ server.
 
     from fabric.api import cd, env, prefix, run, task
 
-    env.hosts = ['my_server1', 'my_server2']
+    env.hosts = ['server1', 'server2']
 
     @task
     def memory_usage():
@@ -53,19 +53,19 @@ memory usage with:
 .. code-block:: console
 
     $ fab memory_usage
-    [my_server1] Executing task 'memory'
-    [my_server1] run: free -m
-    [my_server1] out:              total     used     free   shared  buffers   cached
-    [my_server1] out: Mem:          6964     1897     5067        0      166      222
-    [my_server1] out: -/+ buffers/cache:     1509     5455
-    [my_server1] out: Swap:            0        0        0
+    [server1] Executing task 'memory'
+    [server1] run: free -m
+    [server1] out:              total     used     free   shared  buffers   cached
+    [server1] out: Mem:          6964     1897     5067        0      166      222
+    [server1] out: -/+ buffers/cache:     1509     5455
+    [server1] out: Swap:            0        0        0
 
-    [my_server2] Executing task 'memory'
-    [my_server2] run: free -m
-    [my_server2] out:              total     used     free   shared  buffers   cached
-    [my_server2] out: Mem:          1666      902      764        0      180      572
-    [my_server2] out: -/+ buffers/cache:      148     1517
-    [my_server2] out: Swap:          895        1      894
+    [server2] Executing task 'memory'
+    [server2] run: free -m
+    [server2] out:              total     used     free   shared  buffers   cached
+    [server2] out: Mem:          1666      902      764        0      180      572
+    [server2] out: -/+ buffers/cache:      148     1517
+    [server2] out: Swap:          895        1      894
 
 and we can deploy with:
 

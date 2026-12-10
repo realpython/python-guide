@@ -125,7 +125,8 @@ Prerequisite is to install :ref:`Python, Setuptools and pywin32 dependency on Wi
 
     .. code-block:: python
 
-        freezer = Freezer(distdir='dist', includes=['my_code'], excludes=['docs'])
+        freezer = Freezer(distdir='dist',
+                          includes=['my_code'], excludes=['docs'])
 
 3. (Optionally) include icon
 
@@ -281,7 +282,8 @@ Alternatively, you can create a script that does the freezing for you. An API fo
    from bbfreeze import Freezer
 
    freezer = Freezer(distdir='dist')
-   freezer.addScript('script.py', gui_only=True) # Enable gui_only kwarg for app that uses GUI packages.
+   # Pass gui_only=True for apps that use GUI packages.
+   freezer.addScript('script.py', gui_only=True)
    freezer()
 
 PyInstaller

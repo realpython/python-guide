@@ -373,7 +373,11 @@ web server. Tornado is not very complicated to use.
     template = templateEnv.get_template(TEMPLATE_FILE)
 
     # List for famous movie rendering
-    movie_list = [[1,"The Hitchhiker's Guide to the Galaxy"],[2,"Back to future"],[3,"Matrix"]]
+    movie_list = [
+        [1, "The Hitchhiker's Guide to the Galaxy"],
+        [2, "Back to the Future"],
+        [3, "The Matrix"],
+    ]
 
     # template.render() returns a string which contains the rendered html
     html_output = template.render(list=movie_list,
@@ -409,7 +413,7 @@ for example implemented in the content block.
     </head>
     <body>
     <div id="content">
-        {# In the next line the content from the site.html template will be added #}
+        {# The content from the site.html template goes on the next line #}
         {% block content %}{% endblock %}
     </div>
     <div id="footer">

@@ -11,6 +11,9 @@ from xml.sax.saxutils import escape as xml_escape
 from docutils import nodes
 from markupsafe import Markup
 from sphinx.transforms.post_transforms import SphinxPostTransform
+from sphinx.util import logging
+
+logger = logging.getLogger(__name__)
 
 # Makes flask_theme_support (the Pygments style below) importable.
 sys.path.append(os.path.abspath('_themes'))
@@ -151,6 +154,27 @@ class _DecorativePhotos(SphinxPostTransform):
                 node['alt'] = ''
 
 
+# Longest code line that fits a code block without a horizontal scrollbar
+# on a desktop screen: the text column is 680px and code is set at 13.5px.
+# Same limit as PEP 8. Longer lines are a build warning, and CI builds with
+# -W, so they fail the build.
+CODE_MAX_LINE_LENGTH = 79
+
+
+def _check_code_line_length(app, doctree):
+    """Warn about code block lines longer than CODE_MAX_LINE_LENGTH."""
+    for node in doctree.findall(nodes.literal_block):
+        for offset, line in enumerate(node.astext().splitlines()):
+            if len(line) > CODE_MAX_LINE_LENGTH:
+                line_no = (node.line or 0) + offset or None
+                logger.warning(
+                    'code line is %d characters long (limit %d): %s',
+                    len(line), CODE_MAX_LINE_LENGTH, line.strip()[:60],
+                    location=(app.env.docname, line_no),
+                    type='guide', subtype='code_line_length',
+                )
+
+
 def _page_url(pagename):
     """Return the dirhtml URL path of a page, e.g. ``writing/style/``."""
     if pagename == root_doc:
@@ -188,6 +212,7 @@ def setup(app):
     app.connect('html-page-context', _add_page_title)
     app.connect('build-finished', _write_sitemap)
     app.add_post_transform(_DecorativePhotos)
+    app.connect('doctree-read', _check_code_line_length)
 
 
 # -- Link checking (make linkcheck) --------------------------------------------

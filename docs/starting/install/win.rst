@@ -42,7 +42,8 @@ You can do this easily by running the following in ``powershell``:
 
 .. code-block:: powershell
 
-    [Environment]::SetEnvironmentVariable("Path", "$env:Path;C:\Python27\;C:\Python27\Scripts\", "User")
+    [Environment]::SetEnvironmentVariable(
+        "Path", "$env:Path;C:\Python27\;C:\Python27\Scripts\", "User")
 
 This is also an option during the installation process.
 

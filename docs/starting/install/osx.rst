@@ -60,7 +60,8 @@ your favorite macOS terminal emulator and run
 
 .. code-block:: console
 
-    $ /usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
+    $ /bin/bash -c "$(curl -fsSL \
+        https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
 
 The script will explain what changes it will make and prompt you before the
 installation begins.
@@ -112,8 +113,8 @@ and is actively maintained.
 
 .. code-block:: console
 
-    $ pip2 -V  # pip pointing to the Homebrew installed Python 2 interpreter
-    $ pip -V  # pip pointing to the Homebrew installed Python 3 interpreter (if installed)
+    $ pip2 -V  # pip for the Homebrew-installed Python 2
+    $ pip -V   # pip for the Homebrew-installed Python 3, if any
 
 
 ********************

@@ -22,6 +22,26 @@ div.body { background: var(--bg); color: var(--fg); }
 div.document, div.footer { width: min(1100px, 100%); }
 div.body h1, div.body h2, div.body h3, div.body h4 { color: var(--fg); }
 div.body h1 { font-size: 2.4em; margin-top: 0.4em; }
+
+/* Type scale and rhythm. Headings get more space above than below so each
+   one sits with the text it introduces, and the steps between levels are
+   clear (alabaster's h2 and h3 were only 30.6px vs 25.5px). Body text is
+   capped at about 80 characters a line; it ran to ~100 on wide screens. */
+div.bodywrapper div.body { max-width: 680px; }
+div.body h1, div.body h2, div.body h3, div.body h4 { line-height: 1.25; }
+div.body h1 { margin-bottom: 0.5em; }
+div.body h2 { font-size: 1.75em; margin: 2.2em 0 0.5em; }
+div.body h3 { font-size: 1.35em; margin: 1.9em 0 0.45em; }
+div.body h4 { font-size: 1.12em; margin: 1.6em 0 0.4em; font-weight: 600; }
+div.body h1 + h2, div.body h2 + h3, div.body h3 + h4,
+div.body section:first-child > h2:first-child { margin-top: 0.8em; }
+div.body p { margin: 0 0 1.1em; }
+div.body ul, div.body ol { margin: 0 0 1.1em; padding-left: 1.4em; }
+div.body li { margin-bottom: 0.35em; }
+div.body li > p { margin-bottom: 0.35em; }
+div.body li > ul, div.body li > ol { margin: 0.35em 0 0; }
+div.body div.highlight, div.body div.admonition, div.body blockquote { margin: 0 0 1.3em; }
+div.body blockquote { margin-left: 1.4em; }
 div.body p, div.body dd, div.body li { line-height: 1.6; }
 
 /* Text wrapping: balanced headings, no orphaned last words in body text
@@ -41,7 +61,7 @@ div.body img { border-radius: 6px; }
 /* Reserve the photo's space before it loads, so the text below doesn't
    jump down. All chapter photos (docs/_static/photos/*_k_d.jpg) are
    1024x683; Sphinx copies them to _images/ under the same name. */
-div.body img[src$="_k_d.jpg"] { display: block; width: 100%; height: auto; aspect-ratio: 1024 / 683; background: var(--code-bg); }
+div.body img[src$="_k_d.jpg"] { display: block; width: 100%; height: auto; aspect-ratio: 1024 / 683; background: var(--code-bg); margin: 0 0 1.6em; }
 
 /* Code */
 div.highlight, pre {
@@ -49,7 +69,7 @@ div.highlight, pre {
   border: 1px solid var(--code-border);
   border-radius: 6px;
 }
-div.highlight pre { border: 0; background: transparent; padding: 12px 16px; overflow-x: auto; line-height: 1.45; }
+div.highlight pre { border: 0; background: transparent; padding: 12px 16px; overflow-x: auto; line-height: 1.45; font-size: 13.5px; }
 code.literal, tt { background: var(--code-bg); border-radius: 4px; padding: 0.1em 0.3em; font-size: 0.88em; }
 
 /* Admonitions */
@@ -66,19 +86,17 @@ div.sphinxsidebarwrapper > * { margin-top: 0; margin-bottom: 1.1rem; }
 div.sphinxsidebar h3 { font-size: 1.3em; margin: 1.8rem 0 0.6rem; line-height: 1.25; }
 div.sphinxsidebar p, div.sphinxsidebar li { line-height: 1.5; }
 div.sphinxsidebar p.logo { margin-bottom: 0.9rem; }
-div.sphinxsidebar p.github-button { margin-bottom: 0.9rem; }
-div.sphinxsidebar p.github-button a {
-  display: inline-flex; align-items: center; gap: 7px;
-  padding: 6px 12px; border: 1px solid #cfcfcf; border-radius: 6px;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-  font-size: 14px; font-weight: 600; line-height: 1.2;
-  color: var(--fg) !important; background: color-mix(in srgb, var(--fg) 4%, var(--bg));
-}
-div.sphinxsidebar p.github-button a:hover { border-color: var(--fg); border-bottom-color: var(--fg); }
+div.sphinxsidebar p.github-button { margin: 0 0 0.9rem; padding: 0; line-height: 0; }
+/* Explicit size so no browser shrinks or clips the star-count widget. */
+div.sphinxsidebar p.github-button iframe { display: block; width: 200px; height: 35px; min-height: 35px; max-width: none; border: 0; overflow: visible; }
 div.sphinxsidebar a { border-bottom-color: color-mix(in srgb, currentColor 35%, transparent); }
 div.sphinxsidebar p.logo a, div.sphinxsidebar p.book-cover a,
 div.sphinxsidebar p.book-cover a:hover { border-bottom: none; }
-div.sphinxsidebar p.book-cover img { display: block; width: 100%; height: auto; border-radius: 4px; box-shadow: 0 1px 4px rgb(0 0 0 / 0.18); }
+/* The cover keeps square corners: the art runs to the edges (the top band
+   and the mongoose's tail), so rounding would clip it. A book is square. */
+div.sphinxsidebar p.book-cover img { display: block; width: 100%; height: auto; border-radius: 0; box-shadow: 0 1px 4px rgb(0 0 0 / 0.18); }
+/* Ad slots get the same rounded corners as the chapter photos. */
+.rpad { border-radius: 6px; }
 
 div.sphinxsidebar .sidebar-search { display: block; margin-bottom: 1.1rem; }
 div.sphinxsidebar .sidebar-search input {
@@ -163,6 +181,8 @@ div.body table.docutils { display: block; overflow-x: auto; max-width: 100%; }
   div.sphinxsidebarwrapper { padding: 0; }
   div.sphinxsidebar p.book-cover img { max-width: 240px; }
   div.body h1 { font-size: 2em; }
+  div.body pre { font-size: 13.5px; }
+  div.body h2 { margin-top: 1.8em; }
   div.footer { display: block; }
 }
 
@@ -193,7 +213,6 @@ div.body table.docutils { display: block; overflow-x: auto; max-width: 100%; }
   hr { border-color: var(--rule); }
   table.docutils td, table.docutils th { border-color: var(--rule); }
   .highlight .hll { background-color: #2d333b; }
-  div.sphinxsidebar p.github-button a { border-color: #4a4b52; }
   div.sphinxsidebar .sidebar-search input, div.body form[action=""] input[type="text"] { border-color: #4a4b52; }
   div.body form[action=""] input[type="submit"] { color: #111; }
   div.sphinxsidebar input {
@@ -313,8 +332,8 @@ div.body table.docutils { display: block; overflow-x: auto; max-width: 100%; }
 .pagetoc-rail-head { display: flex; align-items: baseline; justify-content: space-between; }
 
 @media screen and (min-width: 1280px) {
-  div.document, div.footer { width: min(1320px, 100%); }
-  div.bodywrapper.has-rail { display: grid; grid-template-columns: minmax(0, 1fr) 210px; column-gap: 36px; align-items: start; }
+  div.document, div.footer { width: min(1260px, 100%); }
+  div.bodywrapper.has-rail { display: grid; grid-template-columns: minmax(0, 740px) 210px; column-gap: 56px; align-items: start; }
   div.bodywrapper.has-rail > div.body { grid-column: 1; }
   div.bodywrapper.has-rail > .pagetoc-rail { grid-column: 2; grid-row: 1 / span 3; position: sticky; top: 24px; max-height: calc(100vh - 48px); overflow-y: auto; margin-top: 140px; }
 }
