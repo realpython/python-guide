@@ -116,13 +116,13 @@ and then running ``pytest``:
 .. code-block:: console
 
     $ uv run pytest
-    ============================= test session starts ==============================
+    =========================== test session starts ============================
     collected 1 item
 
-    test_sample.py F                                                         [100%]
+    test_sample.py F                                                      [100%]
 
-    =================================== FAILURES ===================================
-    _________________________________ test_answer __________________________________
+    ================================= FAILURES =================================
+    _______________________________ test_answer ________________________________
 
         def test_answer():
     >       assert func(3) == 5
@@ -130,9 +130,9 @@ and then running ``pytest``:
     E        +  where 4 = func(3)
 
     test_sample.py:6: AssertionError
-    =========================== short test summary info ============================
+    ========================= short test summary info ==========================
     FAILED test_sample.py::test_answer - assert 4 == 5
-    ============================== 1 failed in 0.01s ===============================
+    ============================ 1 failed in 0.01s =============================
 
 pytest finds every ``test_*.py`` file and every ``test_*`` function on its
 own, and when an assertion fails it shows you the values involved. Beyond
