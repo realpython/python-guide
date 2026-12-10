@@ -102,3 +102,18 @@ def _add_page_description(app, pagename, templatename, context, doctree):
 
 def setup(app):
     app.connect('html-page-context', _add_page_description)
+
+
+# -- Link checking (make linkcheck) --------------------------------------------
+
+linkcheck_timeout = 20
+linkcheck_retries = 2
+linkcheck_workers = 10
+linkcheck_ignore = [
+    # Rate-limits or blocks automated clients.
+    r'https://(www\.)?amazon\.com/.*',
+]
+linkcheck_anchors_ignore_for_url = [
+    # GitHub renders README anchors client-side.
+    r'https://github\.com/.*',
+]
