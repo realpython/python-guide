@@ -59,7 +59,7 @@ via `Homebrew`_ you should already have pip. If you're on Linux and installed
 using your OS package manager, you may have to `install pip <https://pip.pypa.io/en/stable/installing/>`_ separately.
 
 .. _getting started tutorial: https://opentechschool.github.io/python-beginners/en/getting_started.html#what-is-python-exactly
-.. _python.org: https://python.org
+.. _python.org: https://www.python.org/
 .. _pip: https://pypi.org/project/pip/
 .. _Homebrew: https://brew.sh
 .. _Installing Python: https://docs.python-guide.org/starting/installation/
@@ -103,7 +103,7 @@ Use ``pip`` to install Pipenv:
 
 .. _Pipenv: https://kennethreitz.org/software/pipenv
 .. _npm: https://www.npmjs.com/
-.. _bundler: http://bundler.io/
+.. _bundler: https://bundler.io/
 .. _user base: https://docs.python.org/3/library/site.html#site.USER_BASE
 .. _user installation: https://pip.pypa.io/en/stable/user_guide/#user-installs
 .. _modifying ~/.profile: https://stackoverflow.com/a/14638025
@@ -200,7 +200,7 @@ Congratulations, you now know how to install and use Python packages! ✨ 🍰 �
 Lower level: virtualenv
 =======================
 
-`virtualenv <http://virtualenv.pypa.io/en/latest/>`_ is a tool to create
+`virtualenv <https://virtualenv.pypa.io/en/latest/>`_ is a tool to create
 isolated Python environments. virtualenv creates a folder which contains all the
 necessary executables to use the packages that a Python project would need.
 

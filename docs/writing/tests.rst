@@ -103,7 +103,7 @@ Creating test cases is accomplished by subclassing :class:`unittest.TestCase`.
 
 As of Python 2.7 unittest also includes its own test discovery mechanisms.
 
-    `unittest in the standard library documentation <http://docs.python.org/library/unittest.html>`_
+    `unittest in the standard library documentation <https://docs.python.org/3/library/unittest.html>`_
 
 
 Doctest
@@ -253,7 +253,7 @@ mock
 
 :mod:`unittest.mock` is a library for testing in Python. As of Python 3.3, it is
 available in the
-`standard library <https://docs.python.org/dev/library/unittest.mock>`_.
+`standard library <https://docs.python.org/3/library/unittest.mock.html>`_.
 
 For older versions of Python:
 
@@ -296,4 +296,4 @@ always returns the same result (but only for the duration of the test).
 
 Mock has many other ways with which you can configure and control its behaviour.
 
-    `mock <http://www.voidspace.org.uk/python/mock/>`_
+    `mock <https://docs.python.org/3/library/unittest.mock.html>`_

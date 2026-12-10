@@ -16,15 +16,15 @@ Nearly all Python database modules such as `sqlite3`, `psycopg`, and
 `mysql-python` conform to this interface.
 
 Tutorials that explain how to work with modules that conform to this interface can be found
-`here <http://halfcooked.com/presentations/osdc2006/python_databases.html>`__ and
-`here <http://web.archive.org/web/20120815130844/http://www.amk.ca/python/writing/DB-API.html>`__.
+`here <https://halfcooked.com/presentations/osdc2006/python_databases.html>`__ and
+`here <https://web.archive.org/web/20120815130844/http://www.amk.ca/python/writing/DB-API.html>`__.
 
 
 **********
 SQLAlchemy
 **********
 
-`SQLAlchemy <http://www.sqlalchemy.org/>`_ is a commonly used database toolkit.
+`SQLAlchemy <https://www.sqlalchemy.org/>`_ is a commonly used database toolkit.
 Unlike many database libraries it not only provides an ORM layer but also a
 generalized API for writing database-agnostic code without SQL.
 
@@ -84,14 +84,14 @@ The basics:
 peewee
 ******
 
-`peewee <http://docs.peewee-orm.com/en/latest/>`_ is another ORM with a focus
+`peewee <https://docs.peewee-orm.com/en/latest/>`_ is another ORM with a focus
 on being lightweight with support for Python 2.6+ and 3.2+ which supports
 SQLite, MySQL, and PostgreSQL by default. The
 `model layer <https://peewee.readthedocs.io/en/latest/peewee/quickstart.html#model-definition>`_
 is similar to that of the Django ORM and it has
-`SQL-like methods <https://peewee.readthedocs.io/en/latest/peewee/quickstart.html#retrieving-data>`_
+`SQL-like methods <https://docs.peewee-orm.com/en/latest/peewee/quickstart.html>`_
 to query data. While SQLite, MySQL, and PostgreSQL are supported out-of-the-box,
-there is a `collection of add-ons <https://peewee.readthedocs.io/en/latest/peewee/playhouse.html#playhouse>`_
+there is a `collection of add-ons <https://github.com/coleifer/peewee/tree/master/playhouse>`_
 available.
 
 
@@ -99,7 +99,7 @@ available.
 PonyORM
 *******
 
-`PonyORM <http://ponyorm.com/>`_ is an ORM that takes a different approach to
+`PonyORM <https://ponyorm.com/>`_ is an ORM that takes a different approach to
 querying the database. Instead of writing an SQL-like language or boolean
 expressions, Python's generator syntax is used. There's also a graphical
 schema editor that can generate PonyORM entities for you. It supports Python
@@ -110,7 +110,7 @@ schema editor that can generate PonyORM entities for you. It supports Python
 SQLObject
 *********
 
-`SQLObject <http://www.sqlobject.org/>`_ is yet another ORM. It supports a wide
+`SQLObject <https://www.sqlobject.org/>`_ is yet another ORM. It supports a wide
 variety of databases: common database systems like MySQL, PostgreSQL, and SQLite and
 more exotic systems like SAP DB, SyBase, and Microsoft SQL Server. It only supports Python 2
 from Python 2.6 upwards.

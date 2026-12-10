@@ -75,5 +75,5 @@ manage your virtual environments.
 
 --------------------------------
 
-This page is a remixed version of `another guide <https://www.stuartellis.name/articles/python-development-windows/>`_,
+This page is a remixed version of `another guide <https://web.archive.org/web/2019/https://www.stuartellis.name/articles/python-development-windows/>`_,
 which is available under the same license.

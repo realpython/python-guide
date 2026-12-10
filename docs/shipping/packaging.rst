@@ -48,7 +48,7 @@ On Linux, you may also want to consider
 For Python Developers
 *********************
 
-If you're writing an open source Python module, `PyPI <http://pypi.org>`_
+If you're writing an open source Python module, `PyPI <https://pypi.org/>`_
 , more properly known as *The Cheeseshop*, is the place to host it.
 
 
@@ -56,7 +56,7 @@ If you're writing an open source Python module, `PyPI <http://pypi.org>`_
 Pip vs. easy_install
 --------------------
 
-Use `pip <http://pypi.org/project/pip>`_.  More details
+Use `pip <https://pypi.org/project/pip>`_.  More details
 `here <https://stackoverflow.com/questions/3220404/why-use-pip-over-easy-install>`_.
 
 
@@ -160,7 +160,7 @@ makes the download and install about 2-12 MB smaller than
 Also, if a distribution releases a new security update for Python, then your
 application will automatically start using that new version of Python.
 
-The bdist_rpm command makes `producing an RPM file <https://docs.python.org/3/distutils/builtdist.html#creating-rpm-packages>`_
+The bdist_rpm command makes `producing an RPM file <https://docs.python.org/3.11/distutils/builtdist.html#creating-rpm-packages>`_
 for use by distributions like Red Hat or SuSE trivially easy.
 
 However, creating and maintaining the different configurations required for
@@ -176,7 +176,7 @@ distributions of Linux, as well as Windows and OS X.
 Creating a distribution package is also problematic if your code is for a
 version of Python that isn't currently supported by a distribution.
 Having to tell *some versions* of Ubuntu end-users that they need to add `the
-'dead-snakes' PPA <https://launchpad.net/~fkrull/+archive/ubuntu/deadsnakes>`_
+'dead-snakes' PPA <https://launchpad.net/~deadsnakes/+archive/ubuntu/ppa>`_
 using `sudo apt-repository` commands before they can install your .deb file
 makes for an extremely hostile user experience. Not only that, but you'd have
 to maintain a custom equivalent of these instructions for every distribution,
@@ -184,13 +184,13 @@ and worse, have your users read, understand, and act on them.
 
 Having said all that, here's how to do it:
 
-* `Fedora <https://fedoraproject.org/wiki/Packaging:Python>`_
-* `Debian and Ubuntu <http://www.debian.org/doc/packaging-manuals/python-policy/>`_
+* `Fedora <https://docs.fedoraproject.org/en-US/packaging-guidelines/Python/>`_
+* `Debian and Ubuntu <https://www.debian.org/doc/packaging-manuals/python-policy/>`_
 * `Arch <https://wiki.archlinux.org/index.php/Python_Package_Guidelines>`_
 
 Useful Tools
 ------------
 
 - `fpm <https://github.com/jordansissel/fpm>`_
-- `alien <http://joeyh.name/code/alien/>`_
+- `alien <https://joeyh.name/code/alien/>`_
 - `dh-virtualenv <https://dh-virtualenv.readthedocs.io/>`_ (for APT/DEB omnibus packaging)

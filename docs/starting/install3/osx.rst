@@ -17,7 +17,7 @@ instructions document the installation of Python 3.
 
 The version of Python that ships with OS X is great for learning, but it's not
 good for development. The version shipped with OS X may be out of date from the
-`official current Python release <https://www.python.org/downloads/mac-osx/>`_,
+`official current Python release <https://www.python.org/downloads/macos/>`_,
 which is considered the stable production version.
 
 
@@ -29,7 +29,7 @@ Let's install a real version of Python.
 
 Before installing Python, you'll need to install GCC. GCC can be obtained
 by downloading `Xcode <https://developer.apple.com/xcode/>`_, the smaller
-`Command Line Tools <https://developer.apple.com/downloads/>`_ (must have an
+`Command Line Tools <https://developer.apple.com/download/>`_ (must have an
 Apple account) or the even smaller `OSX-GCC-Installer <https://github.com/kennethreitz/osx-gcc-installer#readme>`_
 package.
 
@@ -140,5 +140,5 @@ So, onward! To the :ref:`Pipenv & Virtual Environments <virtualenvironments-ref>
 
 --------------------------------
 
-This page is a remixed version of `another guide <https://www.stuartellis.name/articles/python-development-windows/>`_,
+This page is a remixed version of `another guide <https://web.archive.org/web/2019/https://www.stuartellis.name/articles/python-development-windows/>`_,
 which is available under the same license.

@@ -25,7 +25,7 @@ The mission of the Python Software Foundation is to promote, protect, and
 advance the Python programming language, and to support and facilitate the
 growth of a diverse and international community of Python programmers.
 
-`Learn More about the PSF <http://www.python.org/psf/>`_.
+`Learn More about the PSF <https://www.python.org/psf-landing/>`_.
 
 
 ****
@@ -63,7 +63,7 @@ There are a few PEPs that could be considered required reading:
     Gives guidelines for semantics and conventions associated with Python
     docstrings.
 
-You can read more at `The PEP Index <http://www.python.org/dev/peps/>`_.
+You can read more at `The PEP Index <https://www.python.org/dev/peps/>`_.
 
 Submitting a PEP
 ~~~~~~~~~~~~~~~~
@@ -84,7 +84,7 @@ The major events for the Python community are developer conferences. The two
 most notable conferences are PyCon, which is held in the US, and its European
 sibling, EuroPython.
 
-A comprehensive list of conferences is maintained at `pycon.org <http://www.pycon.org/>`_.
+A comprehensive list of conferences is maintained at `pycon.org <https://pycon.org/>`_.
 
 
 ******************
@@ -93,7 +93,7 @@ Python User Groups
 
 User Groups are where a bunch of Python developers meet to present or talk
 about Python topics of interest. A list of local user groups is maintained at
-the `Python Software Foundation Wiki <http://wiki.python.org/moin/LocalUserGroups>`_.
+the `Python Software Foundation Wiki <https://wiki.python.org/moin/LocalUserGroups>`_.
 
 
 ******************

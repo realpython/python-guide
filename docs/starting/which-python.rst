@@ -55,7 +55,7 @@ pre-existing code-base, a Python 2 exclusive library, simplicity/familiarity,
 or, of course, you absolutely love and are inspired by Python 2. No harm in that.
 
 
-`Further Reading <http://wiki.python.org/moin/Python2orPython3>`_
+`Further Reading <https://wiki.python.org/moin/Python2orPython3>`_
 
 It is possible to `write code that works on Python 2.6, 2.7, and Python 3
 <https://docs.python.org/3/howto/pyporting.html>`_. This
@@ -75,7 +75,7 @@ that can be implemented in many different ways.
 CPython
 -------
 
-`CPython <http://www.python.org>`_ is the reference implementation of Python,
+`CPython <https://www.python.org/>`_ is the reference implementation of Python,
 written in C. It compiles Python code to intermediate bytecode which is then
 interpreted by a virtual machine. CPython provides the highest
 level of compatibility with Python packages and C extension modules.
@@ -90,7 +90,7 @@ reference implementation.
 PyPy
 ----
 
-`PyPy <http://pypy.org/>`_ is a Python interpreter implemented in a restricted
+`PyPy <https://pypy.org/>`_ is a Python interpreter implemented in a restricted
 statically-typed subset of the Python language called RPython. The interpreter
 features a just-in-time compiler and supports multiple back-ends (C, CLI, JVM).
 
@@ -99,14 +99,14 @@ while improving performance.
 
 If you are looking to increase performance of your Python code, it's
 worth giving PyPy a try. On a suite of benchmarks, it's currently `over 5 times
-faster than CPython <http://speed.pypy.org/>`_.
+faster than CPython <https://speed.pypy.org/>`_.
 
 PyPy supports Python 2.7. PyPy3 [#pypy_ver]_, released in beta, targets Python 3.
 
 Jython
 ------
 
-`Jython <http://www.jython.org/>`_ is a Python implementation that compiles
+`Jython <https://www.jython.org/>`_ is a Python implementation that compiles
 Python code to Java bytecode which is then executed by the JVM (Java Virtual Machine).
 Additionally, it is able to import and use any Java class like a Python
 module.
@@ -119,11 +119,11 @@ Jython currently supports up to Python 2.7. [#jython_ver]_
 IronPython
 ----------
 
-`IronPython <http://ironpython.net/>`_  is an implementation of Python for the .NET
+`IronPython <https://ironpython.net/>`_  is an implementation of Python for the .NET
 framework. It can use both Python and .NET framework libraries, and can also
 expose Python code to other languages in the .NET framework.
 
-`Python Tools for Visual Studio <http://ironpython.net/tools/>`_ integrates
+`Python Tools for Visual Studio <https://ironpython.net/tools/>`_ integrates
 IronPython directly into the Visual Studio development environment, making it
 an ideal choice for Windows developers.
 
@@ -132,7 +132,7 @@ IronPython supports Python 2.7. [#iron_ver]_ IronPython 3 supports Python 3.4. [
 PythonNet
 ---------
 
-`Python for .NET <http://pythonnet.github.io/>`_ is a package which
+`Python for .NET <https://pythonnet.github.io/>`_ is a package which
 provides near seamless integration of a natively installed Python
 installation with the .NET Common Language Runtime (CLR).  This is the
 inverse approach to that taken by IronPython (see above), to which it
@@ -147,7 +147,7 @@ Pythonnet is compatible with Python 2.7 and 3.7-3.11. [#pythonnet_ver1]_
 
 .. [#pypy_ver] https://pypy.org/compat.html
 
-.. [#jython_ver] https://hg.python.org/jython/file/412a8f9445f7/NEWS
+.. [#jython_ver] https://github.com/jython/jython/blob/master/NEWS
 
 .. [#iron_ver] https://ironpython.net/download/
 
@@ -155,4 +155,4 @@ Pythonnet is compatible with Python 2.7 and 3.7-3.11. [#pythonnet_ver1]_
 
 .. [#pythonnet_ver1] https://pythonnet.github.io/
 
-.. [#pep373_eol] https://www.python.org/dev/peps/pep-0373/#id2
+.. [#pep373_eol] https://peps.python.org/pep-0373/

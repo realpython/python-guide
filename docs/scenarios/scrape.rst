@@ -25,7 +25,7 @@ of the data.
 lxml and Requests
 *****************
 
-`lxml <http://lxml.de/>`_ is a pretty extensive library written for parsing
+`lxml <https://lxml.de/>`_ is a pretty extensive library written for parsing
 XML and HTML documents very quickly, even handling messed up tags in the
 process. We will also be using the
 `Requests <https://requests.readthedocs.io/en/latest/>`_ module instead of the
@@ -57,7 +57,7 @@ will focus on the former.
 
 XPath is a way of locating information in structured documents such as
 HTML or XML documents. A good introduction to XPath is on
-`W3Schools <http://www.w3schools.com/xml/xpath_intro.asp>`_ .
+`W3Schools <https://www.w3schools.com/xml/xpath_intro.asp>`_ .
 
 There are also various tools for obtaining the XPath of elements such as
 FireBug for Firefox or the Chrome Inspector. If you're using Chrome, you

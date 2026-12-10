@@ -6,19 +6,19 @@ Command-line Applications
 .. image:: /_static/photos/34435690330_11930b5987_k_d.jpg
 
 Command-line applications, also referred to as `Console Applications
-<http://en.wikipedia.org/wiki/Console_application>`_, are computer programs
+<https://en.wikipedia.org/wiki/Console_application>`_, are computer programs
 designed to be used from a text interface, such as a `shell
-<http://en.wikipedia.org/wiki/Shell_(computing)>`_. Command-line applications
+<https://en.wikipedia.org/wiki/Shell_(computing)>`_. Command-line applications
 usually accept various inputs as arguments, often referred to as parameters or
 sub-commands, as well as options, often referred to as flags or switches.
 
 Some popular command-line applications include:
 
-* `grep <http://en.wikipedia.org/wiki/grep>`_ - A plain-text data search utility
-* `curl <http://curl.haxx.se/>`_ - A tool for data transfer with URL syntax
-* `httpie <https://github.com/jakubroztocil/httpie>`_ - A command-line HTTP
+* `grep <https://en.wikipedia.org/wiki/Grep>`_ - A plain-text data search utility
+* `curl <https://curl.se/>`_ - A tool for data transfer with URL syntax
+* `httpie <https://github.com/httpie/cli>`_ - A command-line HTTP
   client, a user-friendly cURL replacement
-* `Git <http://git-scm.com/>`_ - A distributed version control system
+* `Git <https://git-scm.com/>`_ - A distributed version control system
 * `Mercurial <https://www.mercurial-scm.org/>`_ - A distributed version control
   system primarily written in Python
 
@@ -47,7 +47,7 @@ Plac
 ****
 
 `Plac <https://pypi.org/project/plac>`_ is a simple wrapper
-over the Python standard library `argparse <http://docs.python.org/2/library/argparse.html>`_,
+over the Python standard library `argparse <https://docs.python.org/2/library/argparse.html>`_,
 which hides most of its complexity by using a declarative interface: the
 argument parser is inferred rather than written down imperatively. This
 module targets unsophisticated users, programmers, sysadmins,
@@ -59,7 +59,7 @@ who choose to create a command-line interface because it is quick and simple.
 Cliff
 *****
 
-`Cliff <http://docs.openstack.org/developer/cliff/>`_  is a framework for
+`Cliff <https://docs.openstack.org/cliff/latest/>`_  is a framework for
 building command-line programs. It uses setuptools entry points to provide
 subcommands, output formatters, and other extensions. The framework is meant
 to be used to create multi-level commands such as ``svn`` and ``git``, where
@@ -71,7 +71,7 @@ sub-command to do the work.
 Cement
 ******
 
-`Cement <http://builtoncement.com/>`_ is an advanced CLI Application
+`Cement <https://builtoncement.com/>`_ is an advanced CLI Application
 Framework. Its goal is to introduce a standard and feature-full platform for
 both simple and complex command line applications as well as support rapid
 development needs without sacrificing quality. Cement is flexible, and its use

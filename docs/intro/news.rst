@@ -80,7 +80,7 @@ Python News
 Python News is the news section in the official Python web site
 (www.python.org). It briefly highlights the news from the Python community.
 
-    `Python News <http://www.python.org/blogs/>`_
+    `Python News <https://www.python.org/blogs/>`_
 
 
 

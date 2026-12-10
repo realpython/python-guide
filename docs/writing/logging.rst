@@ -194,9 +194,9 @@ Example Configuration Directly in Code
     logger.debug('often makes a very good meal of %s', 'visiting tourists')
 
 
-.. _basic logging tutorial: http://docs.python.org/3/howto/logging.html#logging-basic-tutorial
+.. _basic logging tutorial: https://docs.python.org/3/howto/logging.html
 .. _logging configuration: https://docs.python.org/3/howto/logging.html#configuring-logging
-.. _logging tutorial: http://docs.python.org/3/howto/logging.html
+.. _logging tutorial: https://docs.python.org/3/howto/logging.html
 .. _configuring logging for a library: https://docs.python.org/3/howto/logging.html#configuring-logging-for-a-library
 .. _log record: https://docs.python.org/3/library/logging.html#logrecord-attributes
 .. _requests source: https://github.com/kennethreitz/requests

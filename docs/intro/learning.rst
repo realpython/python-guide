@@ -18,7 +18,7 @@ This is the official tutorial. It covers all the basics, and offers a tour of
 the language and the standard library. Recommended for those who need a
 quick-start guide to the language.
 
-    `The Python Tutorial <http://docs.python.org/tutorial/index.html>`_
+    `The Python Tutorial <https://docs.python.org/3/tutorial/index.html>`_
 
 Real Python
 ~~~~~~~~~~~
@@ -48,11 +48,11 @@ Learn Python Interactive Tutorial
 
 Learnpython.org is an easy non-intimidating way to get introduced to Python.
 The website takes the same approach used on the popular
-`Try Ruby <https://ruby.github.io/TryRuby>`_ website. It has an interactive Python
+`Try Ruby <https://try.ruby-lang.org/>`_ website. It has an interactive Python
 interpreter built into the site that allows you to go through the lessons
 without having to install Python locally.
 
-    `Learn Python <http://www.learnpython.org/>`_
+    `Learn Python <https://www.learnpython.org/>`_
 
 Python for You and Me
 ~~~~~~~~~~~~~~~~~~~~~
@@ -65,9 +65,9 @@ resource for learning all aspects of the language.
 Learn Python Step by Step
 ~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Techbeamers.com provides step-by-step tutorials to teach Python. Each tutorial is supplemented with logically added coding snippets and equips with a follow-up quiz on the subject learned. There is a section for `Python interview questions <https://www.techbeamers.com/python-interview-questions-programmers>`_ to help job seekers. You can also read essential `Python tips <https://www.techbeamers.com/essential-python-tips-tricks-programmers>`_ and learn `best coding practices <https://www.techbeamers.com/python-code-optimization-tips-tricks>`_ for writing quality code. Here, you'll get the right platform to learn Python quickly.
+Techbeamers.com provides step-by-step tutorials to teach Python. Each tutorial is supplemented with logically added coding snippets and equips with a follow-up quiz on the subject learned. There is a section for `Python interview questions <https://techbeamers.com/python-interview-questions-programmers/>`_ to help job seekers. You can also read essential `Python tips <https://techbeamers.com/essential-python-tips-tricks-programmers/>`_ and learn `best coding practices <https://techbeamers.com/python-code-optimization-tips-tricks/>`_ for writing quality code. Here, you'll get the right platform to learn Python quickly.
 
-`Learn Python Basic to Advanced <https://www.techbeamers.com/python-tutorial-step-by-step>`_
+`Learn Python Basic to Advanced <https://techbeamers.com/python-tutorial-step-by-step/>`_
 
 
 Online Python Tutor
@@ -79,7 +79,7 @@ helps people overcome a fundamental barrier to learning
 programming by understanding what happens as the computer
 executes each line of a program's source code.
 
-    `Online Python Tutor <http://pythontutor.com/>`_
+    `Online Python Tutor <https://pythontutor.com/>`_
 
 Invent Your Own Computer Games with Python
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -89,7 +89,7 @@ chapter has the source code to a small game, using these example programs
 to demonstrate programming concepts to give the reader an idea of what
 programs "look like".
 
-    `Invent Your Own Computer Games with Python <http://inventwithpython.com/>`_
+    `Invent Your Own Computer Games with Python <https://inventwithpython.com/>`_
 
 
 Hacking Secret Ciphers with Python
@@ -99,7 +99,7 @@ This book teaches Python programming and basic cryptography for absolute
 beginners. The chapters provide the source code for various ciphers, as well
 as programs that can break them.
 
-    `Hacking Secret Ciphers with Python <http://inventwithpython.com/hacking/>`_
+    `Hacking Secret Ciphers with Python <https://inventwithpython.com/cracking/>`_
 
 
 Learn Python the Hard Way
@@ -146,7 +146,7 @@ topics discussed in the book in greater detail by applying those topics to
 real-world examples. Case studies include assignments in GUI programming and Markov
 Analysis.
 
-    `Think Python <http://greenteapress.com/thinkpython/html/index.html>`_
+    `Think Python <https://greenteapress.com/thinkpython/html/index.html>`_
 
 
 Python Koans
@@ -174,7 +174,7 @@ A Byte of Python
 A free introductory book that teaches Python at the beginner level, it assumes
 no previous programming experience.
 
-    `A Byte of Python for Python 2.x <http://www.ibiblio.org/swaroopch/byteofpython/read/>`_
+    `A Byte of Python for Python 2.x <https://www.ibiblio.org/swaroopch/byteofpython/read/>`_
     `A Byte of Python for Python 3.x <https://python.swaroopch.com/>`_
 
 
@@ -198,7 +198,7 @@ you "place blocks" and construct structures. The tutorials teach you
 how to use Python to create progressively more elaborate 3D structures,
 making the process of learning Python fun and engaging.
 
-    `Code the blocks <https://codetheblocks.com/tutorials/introduction>`_
+    `Code the blocks <https://www.codetheblocks.com/tutorials/introduction>`_
 
 
 ************
@@ -236,7 +236,7 @@ This book is for intermediate to advanced Python programmers who are looking to
 understand how and why Python works the way it does and how they can take their
 code to the next level.
 
-    `Pro Python <https://www.apress.com/gp/book/9781430227571>`_
+    `Pro Python <https://link.springer.com/book/10.1007/978-1-4302-2758-8>`_
 
 
 Expert Python Programming
@@ -263,7 +263,7 @@ This is a collection of blog posts by Rafe Kettler which explain 'magic methods'
 in Python. Magic methods are surrounded by double underscores (i.e. __init__)
 and can make classes and objects behave in different and magical ways.
 
-    `A Guide to Python's Magic Methods <http://www.rafekettler.com/magicmethods.html>`_
+    `A Guide to Python's Magic Methods <https://rszalski.github.io/magicmethods/>`_
 
 .. note:: Rafekettler.com is currently down; you can go to their GitHub version directly. Here you can find a PDF version:
     `A Guide to Python's Magic Methods (repo on GitHub) <https://github.com/RafeKettler/magicmethods/blob/master/magicmethods.pdf>`_
@@ -280,7 +280,7 @@ A Primer on Scientific Programming with Python, written by Hans Petter
 Langtangen, mainly covers Python's usage in the scientific field. In the book,
 examples are chosen from mathematics and the natural sciences.
 
-    `A Primer on Scientific Programming with Python <https://www.springer.com/us/book/9783642302930#otherversion=9783642302923>`_
+    `A Primer on Scientific Programming with Python <https://link.springer.com/book/10.1007/978-3-642-30293-0>`_
 
 Numerical Methods in Engineering with Python
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -313,7 +313,7 @@ learning and data mining methods. The exposition is not very mathematically
 formal, but rather focuses on explaining the underlying intuition and shows
 how to implement the algorithms in Python.
 
-    `Programming Collective Intelligence <http://shop.oreilly.com/product/9780596529321.do>`_
+    `Programming Collective Intelligence <https://www.oreilly.com/library/view/~/9780596529321/>`_
 
 
 Transforming Code into Beautiful, Idiomatic Python
@@ -360,7 +360,7 @@ Python in a Nutshell, written by Alex Martelli, covers most cross-platform
 Python usage, from its syntax to built-in libraries to advanced topics such
 as writing C extensions.
 
-    `Python in a Nutshell <http://shop.oreilly.com/product/9780596001889.do>`_
+    `Python in a Nutshell <https://www.oreilly.com/library/view/~/0596001886/>`_
 
 The Python Language Reference
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -368,7 +368,7 @@ The Python Language Reference
 This is Python's reference manual. It covers the syntax and the core semantics
 of the language.
 
-    `The Python Language Reference <http://docs.python.org/reference/index.html>`_
+    `The Python Language Reference <https://docs.python.org/3/reference/index.html>`_
 
 Python Essential Reference
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -377,7 +377,7 @@ Python Essential Reference, written by David Beazley, is the definitive referenc
 guide to Python. It concisely explains both the core language and the most essential
 parts of the standard library. It covers Python 3 and 2.6 versions.
 
-    `Python Essential Reference <http://www.dabeaz.com/per.html>`_
+    `Python Essential Reference <https://www.dabeaz.com/per.html>`_
 
 Python Pocket Reference
 ~~~~~~~~~~~~~~~~~~~~~~~
@@ -386,7 +386,7 @@ Python Pocket Reference, written by Mark Lutz, is an easy to use reference to
 the core language, with descriptions of commonly used modules and toolkits. It
 covers Python 3 and 2.6 versions.
 
-    `Python Pocket Reference <http://shop.oreilly.com/product/9780596158095.do>`_
+    `Python Pocket Reference <https://www.oreilly.com/library/view/~/9780596802011/>`_
 
 Python Cookbook
 ~~~~~~~~~~~~~~~
@@ -395,7 +395,7 @@ Python Cookbook, written by David Beazley and Brian K. Jones, is packed with
 practical recipes. This book covers the core Python language as well as tasks
 common to a wide variety of application domains.
 
-    `Python Cookbook <http://shop.oreilly.com/product/0636920027072.do>`_
+    `Python Cookbook <https://www.oreilly.com/library/view/~/9781449357337/>`_
 
 Writing Idiomatic Python
 ~~~~~~~~~~~~~~~~~~~~~~~~

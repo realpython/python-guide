@@ -164,7 +164,7 @@ Linking to Sections in The Guide
 ********************************
 
 To cross-reference other parts of this documentation, use the `:ref:
-<https://www.sphinx-doc.org/en/master/usage/restructuredtext/roles.html#role-ref>`_
+<https://www.sphinx-doc.org/en/master/usage/referencing.html#role-ref>`_
 keyword and labels.
 
 To make reference labels more clear and unique, always add a ``-ref`` suffix:

@@ -212,7 +212,7 @@ AMD E-450 1.6 GHz), the measured values are:
     Python time: 0.0566 seconds
 
 
-And here is the output of an embedded `ARM beaglebone <http://beagleboard.org/Products/BeagleBone>`_ machine:
+And here is the output of an embedded `ARM beaglebone <https://beagleboard.org/Products/BeagleBone>`_ machine:
 
 .. code-block:: console
 
@@ -445,12 +445,12 @@ Multiprocessing
 ---------------
 
 
-.. _`PyPy`: http://pypy.org
+.. _`PyPy`: https://pypy.org/
 .. _`The GIL`: https://wiki.python.org/moin/GlobalInterpreterLock
-.. _`guide`: http://www.dabeaz.com/python/UnderstandingGIL.pdf
-.. _`New GIL`: http://www.dabeaz.com/python/NewGIL.pdf
-.. _`Special care`: https://docs.python.org/c-api/init.html#threads
-.. _`David Beazley's`: http://www.dabeaz.com/GIL/gilvis/measure2.py
+.. _`guide`: https://web.archive.org/web/2017/http://www.dabeaz.com/python/UnderstandingGIL.pdf
+.. _`New GIL`: https://web.archive.org/web/2017/http://www.dabeaz.com/python/NewGIL.pdf
+.. _`Special care`: https://docs.python.org/3/c-api/init.html
+.. _`David Beazley's`: https://web.archive.org/web/2017/http://www.dabeaz.com/GIL/gilvis/measure2.py
 .. _`concurrent.futures`: https://docs.python.org/3/library/concurrent.futures.html
 .. _`Future`: https://docs.python.org/3/library/concurrent.futures.html#concurrent.futures.Future
 .. _`threading`: https://docs.python.org/3/library/threading.html

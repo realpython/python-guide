@@ -10,7 +10,7 @@ Systems Administration
 Fabric
 ******
 
-`Fabric <http://docs.fabfile.org>`_ is a library for simplifying system
+`Fabric <https://docs.fabfile.org>`_ is a library for simplifying system
 administration tasks. While Chef and Puppet tend to focus on managing servers
 and system libraries, Fabric is more focused on application level tasks such
 as deployment.
@@ -73,14 +73,14 @@ and we can deploy with:
 Additional features include parallel execution, interaction with remote
 programs, and host grouping.
 
-    `Fabric Documentation <http://docs.fabfile.org>`_
+    `Fabric Documentation <https://docs.fabfile.org>`_
 
 
 ****
 Salt
 ****
 
-`Salt <http://saltstack.org/>`_ is an open source infrastructure management
+`Salt <https://saltproject.io/>`_ is an open source infrastructure management
 tool.  It supports remote command execution from a central point (master host)
 to multiple hosts (minions). It also supports system states which can be used
 to configure multiple servers using simple template files.
@@ -103,7 +103,7 @@ The following command lists all available minion hosts, using the ping module.
 
 The host filtering is accomplished by matching the minion id
 or using the grains system. The
-`grains <http://docs.saltstack.org/en/latest/topics/targeting/grains.html>`_
+`grains <https://docs.saltproject.io/en/latest/topics/grains/index.html>`_
 system uses static host information like the operating system version or the
 CPU architecture to provide a host taxonomy for the Salt modules.
 
@@ -133,7 +133,7 @@ it will install and start the Apache server:
 
 State files can be written using YAML, the Jinja2 template system, or pure Python.
 
-    `Salt Documentation <http://docs.saltstack.com>`_
+    `Salt Documentation <https://docs.saltstack.com/>`_
 
 
 ******
@@ -196,7 +196,7 @@ A full terminal application like a widely extended top is `Glance <https://githu
 Ansible
 *******
 
-`Ansible <http://ansible.com/>`_  is an open source system automation tool.
+`Ansible <https://ansible.com/>`_  is an open source system automation tool.
 Its biggest advantage over Puppet or Chef is that it does not require an agent on
 the client machine. Playbooks are Ansible’s configuration, deployment, and
 orchestration language and are written in YAML with Jinja2 for templating.
@@ -239,7 +239,7 @@ To run the playbook:
 
 The Ansible playbook will ping all of the servers in the :file:`hosts.yml` file.
 You can also select groups of servers using Ansible. For more information
-about Ansible, read the `Ansible Docs <http://docs.ansible.com/>`_.
+about Ansible, read the `Ansible Docs <https://docs.ansible.com/>`_.
 
 `An Ansible tutorial <https://serversforhackers.com/an-ansible-tutorial/>`_ is also a
 great and detailed introduction to getting started with Ansible.
@@ -249,7 +249,7 @@ great and detailed introduction to getting started with Ansible.
 Chef
 ****
 
-`Chef <https://www.chef.io/chef/>`_  is a systems and cloud infrastructure automation
+`Chef <https://www.chef.io/products/chef-infra>`_  is a systems and cloud infrastructure automation
 framework that makes it easy to deploy servers and applications to any physical,
 virtual, or cloud location. In case this is your choice for configuration management,
 you will primarily use Ruby to write your infrastructure code.
@@ -265,7 +265,7 @@ Read the `DigitalOcean tutorial series
 <https://www.digitalocean.com/community/tutorials/how-to-install-a-chef-server-workstation-and-client-on-ubuntu-vps-instances>`_
 on Chef to learn how to create a simple Chef Server.
 
-To create a simple cookbook the `knife <https://docs.chef.io/knife.html>`_ command is used:
+To create a simple cookbook the `knife <https://docs.chef.io/workstation/knife/>`_ command is used:
 
 .. code-block:: console
 
@@ -283,7 +283,7 @@ found on the `Chef Supermarket <https://supermarket.chef.io/cookbooks>`_.
 Puppet
 ******
 
-`Puppet <http://puppetlabs.com>`_ is IT Automation and configuration management
+`Puppet <https://www.puppet.com/>`_ is IT Automation and configuration management
 software from Puppet Labs that allows System Administrators to define the state
 of their IT Infrastructure, thereby providing an elegant way to manage their
 fleet of physical and virtual machines.
@@ -374,14 +374,14 @@ every time the sshd configuration file is changed.
         hasrestart=> true,
     }
 
-For more information, refer to the `Puppet Labs Documentation <http://docs.puppetlabs.com>`_
+For more information, refer to the `Puppet Labs Documentation <https://www.puppet.com/docs>`_
 
 
 ********
 Buildout
 ********
 
-`Buildout <http://www.buildout.org>`_ is an open source software build tool.
+`Buildout <https://www.buildout.org>`_ is an open source software build tool.
 Buildout is created using the Python programming language. It implements a
 principle of separation of configuration from the scripts that do the setting
 up. Buildout is primarily used to download and set up dependencies in `Python
