@@ -98,7 +98,11 @@ div.sphinxsidebar p.github-button a:hover { border-color: var(--fg); border-bott
 div.sphinxsidebar a { border-bottom-color: color-mix(in srgb, currentColor 35%, transparent); }
 div.sphinxsidebar p.logo a, div.sphinxsidebar p.book-cover a,
 div.sphinxsidebar p.book-cover a:hover { border-bottom: none; }
-div.sphinxsidebar p.book-cover img { display: block; width: 100%; height: auto; border-radius: 4px; box-shadow: 0 1px 4px rgb(0 0 0 / 0.18); }
+/* The cover keeps square corners: the art runs to the edges (the top band
+   and the mongoose's tail), so rounding would clip it. A book is square. */
+div.sphinxsidebar p.book-cover img { display: block; width: 100%; height: auto; border-radius: 0; box-shadow: 0 1px 4px rgb(0 0 0 / 0.18); }
+/* Ad slots get the same rounded corners as the chapter photos. */
+.rpad { border-radius: 6px; }
 
 div.sphinxsidebar .sidebar-search { display: block; margin-bottom: 1.1rem; }
 div.sphinxsidebar .sidebar-search input {
