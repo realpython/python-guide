@@ -344,6 +344,17 @@ web app from scratch.
     `Fullstack Python <https://www.fullstackpython.com>`_
 
 
+JavaScript for Pythonistas
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Sooner or later, many Python developers need some JavaScript, usually for the
+front end of a web app. RealJS teaches it through the Python you already know,
+with side-by-side comparisons of syntax, data structures, async code, and
+classes.
+
+    `JavaScript for Beginner Pythonistas <https://realjs.com/learning-paths/pythonistas-beginner/>`_
+
+
 PythonistaCafe
 ~~~~~~~~~~~~~~
 

@@ -53,6 +53,7 @@ For Python Developers
 
 If you're writing an open source Python module, `PyPI <https://pypi.org/>`_
 , more properly known as *The Cheeseshop*, is the place to host it.
+Real Python has a step-by-step `tutorial on publishing a package to PyPI <https://realpython.com/pypi-publish-python-package/>`_.
 
 
 

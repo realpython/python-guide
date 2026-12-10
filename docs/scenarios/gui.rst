@@ -170,6 +170,8 @@ feel on all platforms.
 There's a good multi-language Tk tutorial with Python examples at `TkDocs
 <https://www.tkdocs.com/tutorial/index.html>`_. There's more information
 available on the `Python Wiki <https://docs.python.org/3/library/tkinter.html>`_.
+Real Python's `Tkinter tutorial <https://realpython.com/python-gui-tkinter/>`_
+walks through building complete apps step by step.
 
 
 ********

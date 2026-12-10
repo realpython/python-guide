@@ -31,6 +31,8 @@ your URLs, or to form-encode your POST data. Keep-alive and HTTP connection
 pooling are 100% automatic, powered by urllib3, which is embedded within
 Requests.
 
+For a hands-on introduction, see Real Python's `guide to the Requests library <https://realpython.com/python-requests/>`_.
+
 - `Documentation <https://requests.readthedocs.io/en/latest/>`_
 - `PyPi <https://pypi.org/project/requests>`_
 - `GitHub <https://github.com/kennethreitz/requests>`_
