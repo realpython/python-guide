@@ -86,15 +86,9 @@ div.sphinxsidebarwrapper > * { margin-top: 0; margin-bottom: 1.1rem; }
 div.sphinxsidebar h3 { font-size: 1.3em; margin: 1.8rem 0 0.6rem; line-height: 1.25; }
 div.sphinxsidebar p, div.sphinxsidebar li { line-height: 1.5; }
 div.sphinxsidebar p.logo { margin-bottom: 0.9rem; }
-div.sphinxsidebar p.github-button { margin-bottom: 0.9rem; }
-div.sphinxsidebar p.github-button a {
-  display: inline-flex; align-items: center; gap: 7px;
-  padding: 6px 12px; border: 1px solid #cfcfcf; border-radius: 6px;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-  font-size: 14px; font-weight: 600; line-height: 1.2;
-  color: var(--fg) !important; background: color-mix(in srgb, var(--fg) 4%, var(--bg));
-}
-div.sphinxsidebar p.github-button a:hover { border-color: var(--fg); border-bottom-color: var(--fg); }
+div.sphinxsidebar p.github-button { margin: 0 0 0.9rem; padding: 0; line-height: 0; }
+/* Explicit size so no browser shrinks or clips the star-count widget. */
+div.sphinxsidebar p.github-button iframe { display: block; width: 200px; height: 35px; min-height: 35px; max-width: none; border: 0; overflow: visible; }
 div.sphinxsidebar a { border-bottom-color: color-mix(in srgb, currentColor 35%, transparent); }
 div.sphinxsidebar p.logo a, div.sphinxsidebar p.book-cover a,
 div.sphinxsidebar p.book-cover a:hover { border-bottom: none; }
@@ -219,7 +213,6 @@ div.body table.docutils { display: block; overflow-x: auto; max-width: 100%; }
   hr { border-color: var(--rule); }
   table.docutils td, table.docutils th { border-color: var(--rule); }
   .highlight .hll { background-color: #2d333b; }
-  div.sphinxsidebar p.github-button a { border-color: #4a4b52; }
   div.sphinxsidebar .sidebar-search input, div.body form[action=""] input[type="text"] { border-color: #4a4b52; }
   div.body form[action=""] input[type="submit"] { color: #111; }
   div.sphinxsidebar input {
