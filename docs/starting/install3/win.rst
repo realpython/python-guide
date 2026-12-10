@@ -39,21 +39,19 @@ All supported versions of Python 3 include pip, so just make sure it's up to dat
     py -m pip install -U pip
 
 
-*****************************
-Pipenv & Virtual Environments
-*****************************
+********************
+Virtual Environments
+********************
 
-The next step is to install Pipenv, so you can install dependencies and manage virtual environments.
+The next step is to set up a virtual environment for each project, so you can
+install dependencies without them clashing.
 
-A Virtual Environment is a tool to keep the dependencies required by different projects
-in separate places, by creating virtual Python environments for them. It solves the
-"Project X depends on version 1.x but, Project Y needs 4.x" dilemma, and keeps
-your global site-packages directory clean and manageable.
+A virtual environment keeps the dependencies required by different projects
+in separate places. It solves the "Project X depends on version 1.x but
+Project Y needs 4.x" dilemma, and keeps your global site-packages directory
+clean and manageable.
 
-For example, you can work on a project which requires Django 2.0 while also
-maintaining a project which requires Django 1.8.
-
-So, onward! To the :ref:`Pipenv & Virtual Environments <virtualenvironments-ref>` docs!
+So, onward! To the :ref:`Virtual Environments <virtualenvironments-ref>` docs!
 
 --------------------------------
 
