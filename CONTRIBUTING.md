@@ -9,13 +9,17 @@ https://docs.python-guide.org/notes/contribute/
 How to test your changes
 ------------------------
 
-The html version of this guide is built with [sphinx](http://www.sphinx-doc.org/en/stable/). You may test your revisions locally by having sphinx installed. You can do this easily with pip (as described in the link).
+The html version of this guide is built with [Sphinx](https://www.sphinx-doc.org/). You need Python 3.13 or newer (see `runtime.txt`). Install the pinned dependencies into a virtual environment:
 
 ``` bash
-pip install --user sphinx
+python3 -m venv venv
+source venv/bin/activate
+pip install -r requirements.txt
 ```
 
-Then navigate to the directory of the Makefile and ```make build``` or ```make html```. Sphinx will then generate the HTML in a folder called `_build/html/`
+Then, from the repository root, run ```make html``` (or ```make dirhtml```, which matches the URL layout of the live site). Sphinx will generate the HTML in `docs/_build/html/` (or `docs/_build/dirhtml/`).
+
+To update the pinned dependencies, edit `requirements-to-freeze.txt`, install it into a fresh virtual environment, and run `pip freeze > requirements.txt`.
 
 After navigating to this folder, you can then use Python's built in web server to view your changes locally:
 

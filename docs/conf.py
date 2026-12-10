@@ -286,3 +286,27 @@ todo_include_todos = True
 intersphinx_mapping = {
     'python': ('https://docs.python.org/3', None),
 }
+
+
+# -- Page context hooks ---------------------------------------------------------
+
+import re  # noqa: E402
+
+_META_DESCRIPTION_RE = re.compile(
+    r'<meta\s+(?:content="(?P<c1>[^"]*)"\s+name="description"'
+    r'|name="description"\s+content="(?P<c2>[^"]*)")'
+)
+
+
+def _add_page_description(app, pagename, templatename, context, doctree):
+    """Expose a page's ``.. meta:: :description:`` as ``page_description``.
+
+    Used by ``_templates/layout.html`` for the og:description tag.
+    """
+    match = _META_DESCRIPTION_RE.search(context.get('metatags', ''))
+    if match:
+        context['page_description'] = match.group('c1') or match.group('c2')
+
+
+def setup(app):
+    app.connect('html-page-context', _add_page_description)

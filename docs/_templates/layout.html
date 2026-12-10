@@ -3,9 +3,7 @@
 {%- block extrahead %}
   {# No super() because we want to avoid loading an empty custom.css file #}
 
-  {# <meta name="viewport" content="width=device-width, initial-scale=0.75, maximum-scale=0.75" /> #}
-
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {# Sphinx/Alabaster already emit a viewport meta tag. #}
   <style>
     div.body {
       min-width: initial;
@@ -32,9 +30,8 @@
   <meta property="og:image" content="https://docs.python-guide.org/_static/social-card.jpg">
   <meta property="og:title" content="{{ title }}{{ titlesuffix }}">
   <meta property="og:type" content="article">
-  {%- if metatags is defined %}
-  {# FIXME: For some reason the `meta` dict is always empty. Extract the desc from the `metatags` text.  #}
-  <meta property="og:description" content="{{ metatags[15:-24] }}">
+  {%- if page_description %}
+  <meta property="og:description" content="{{ page_description }}">
   {%- endif %}
 
   <script>window.rp_prop_id = '29182759436';</script>

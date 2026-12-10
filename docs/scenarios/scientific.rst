@@ -47,7 +47,7 @@ Libraries
 NumPy
 -----
 
-`NumPy <https://numpy.org/>`_ is a low level library written in C (and
+`NumPy <https://numpy.org/>`__ is a low level library written in C (and
 Fortran) for high level mathematical functions. NumPy cleverly overcomes the
 problem of running slower algorithms on Python by using multidimensional arrays
 and functions that operate on arrays. Any algorithm can then be expressed as a
@@ -71,7 +71,7 @@ can be natively executed at runtime.
 SciPy
 -----
 
-`SciPy <http://scipy.org/>`_ is a library that uses NumPy for more mathematical
+`SciPy <https://scipy.org/>`__ is a library that uses NumPy for more mathematical
 functions. SciPy uses NumPy arrays as the basic data structure, and comes
 with modules for various commonly used tasks in scientific programming,
 including linear algebra, integration (calculus), ordinary differential equation
@@ -80,7 +80,7 @@ solving, and signal processing.
 Matplotlib
 ----------
 
-`Matplotlib <http://matplotlib.sourceforge.net/>`_ is a flexible plotting
+`Matplotlib <https://matplotlib.org/>`__ is a flexible plotting
 library for creating interactive 2D and 3D plots that can also be saved as
 manuscript-quality figures. The API in many ways reflects that of `MATLAB
 <http://www.mathworks.com/products/matlab/>`_, easing transition of MATLAB

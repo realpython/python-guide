@@ -1,0 +1,25 @@
+name: Docs
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version-file: runtime.txt
+          cache: pip
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Build HTML (warnings are errors)
+        run: make dirhtml SPHINXOPTS="-W --keep-going"
+      - name: Run doctests
+        run: make doctest
