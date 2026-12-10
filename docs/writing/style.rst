@@ -472,119 +472,61 @@ may sway from it from time to time, while others may amend its recommendations.
 
 That being said, conforming your Python code to PEP 8 is generally a good idea
 and helps make code more consistent when working on projects with other
-developers. There is a command-line program, `pycodestyle <https://github.com/PyCQA/pycodestyle>`_
-(previously known as ``pep8``), that can check your code for conformance.
-Install it by running the following command in your terminal:
+developers. Don't do it by hand, though: let a tool check and format your code
+for you.
 
+Ruff
+~~~~
 
-.. code-block:: console
-
-    $ pip install pycodestyle
-
-
-Then run it on a file or series of files to get a report of any violations.
-
-.. code-block:: console
-
-    $ pycodestyle optparse.py
-    optparse.py:69:11: E401 multiple imports on one line
-    optparse.py:77:1: E302 expected 2 blank lines, found 1
-    optparse.py:88:5: E301 expected 1 blank line, found 0
-    optparse.py:222:34: W602 deprecated form of raising exception
-    optparse.py:347:31: E211 whitespace before '('
-    optparse.py:357:17: E201 whitespace after '{'
-    optparse.py:472:29: E221 multiple spaces before operator
-    optparse.py:544:21: W601 .has_key() is deprecated, use 'in'
-
-Auto-Formatting
-~~~~~~~~~~~~~~~
-
-There are several auto-formatting tools that can reformat your code,
-in order to comply with PEP 8.
-
-**autopep8**
-
-The program `autopep8 <https://pypi.org/project/autopep8/>`_ can be used to
-automatically reformat code in the PEP 8 style. Install the program with:
+`Ruff <https://docs.astral.sh/ruff/>`_ is the tool we recommend. It's a
+linter and a formatter in one fast program. The linter covers the checks of
+pycodestyle, Pyflakes, isort, pyupgrade and hundreds of other rules, and the
+formatter produces the same output as black. Add it to your project's
+development dependencies and run it:
 
 .. code-block:: console
 
-    $ pip install autopep8
+    $ uv add --dev ruff
+    $ uv run ruff check .
+    $ uv run ruff format .
 
-Use it to format a file in-place with:
+``ruff check --fix`` fixes many problems automatically, and ``ruff format
+--diff`` shows formatting changes without applying them. Configure both in the
+``[tool.ruff]`` table of your ``pyproject.toml``. Real Python's
+`guide to Ruff <https://realpython.com/ruff-python/>`_ walks through rule
+selection and editor setup.
 
-.. code-block:: console
+Other tools
+~~~~~~~~~~~
 
-    $ autopep8 --in-place optparse.py
+You'll still see these in existing projects. Ruff replaces most of them, and
+mixing them with Ruff can lead to tools fighting over the same lines.
 
-Excluding the ``--in-place`` flag will cause the program to output the modified
-code directly to the console for review. The ``--aggressive`` flag will perform
-more substantial changes and can be applied multiple times for greater effect.
+`black <https://github.com/psf/black>`_
+  The opinionated auto-formatter that popularized "format everything, argue
+  about nothing". Ruff's formatter is designed as a drop-in replacement.
 
-**yapf**
+`pycodestyle <https://github.com/PyCQA/pycodestyle>`_ and `Flake8 <https://flake8.pycqa.org/>`_
+  The classic PEP 8 checker (formerly called ``pep8``) and the linter that
+  bundles it with Pyflakes.
 
-While autopep8 focuses on solving the PEP 8 violations, `yapf <https://github.com/google/yapf>`_
-tries to improve the format of your code aside from complying with PEP 8.
-This formatter aims at providing as good looking code as a programmer who
-writes PEP 8 compliant code.
-It gets installed with:
+`autopep8 <https://pypi.org/project/autopep8/>`_ and `yapf <https://github.com/google/yapf>`_
+  Older formatters. autopep8 fixes only PEP 8 violations; yapf reformats code
+  to its own configurable style.
 
-.. code-block:: console
+`Pylint <https://pylint.readthedocs.io/>`_
+  A slower, stricter linter that also looks for design problems. Some teams
+  run it alongside Ruff.
 
-    $ pip install yapf
-
-Run the auto-formatting of a file with:
-
-.. code-block:: console
-
-    $ yapf --in-place optparse.py
-
-Similar to autopep8, running the command without the ``--in-place`` flag will
-output the diff for review before applying the changes.
-
-**black**
-
-The auto-formatter `black <https://github.com/psf/black>`_ offers an
-opinionated and deterministic reformatting of your code base.
-Its main focus lies in providing a uniform code style without the need of
-configuration throughout its users. Hence, users of black are able to forget
-about formatting altogether. Also, due to the deterministic approach minimal
-git diffs with only the relevant changes are guaranteed. You can install the
-tool as follows:
-
-.. code-block:: console
-
-    $ pip install black
-
-A python file can be formatted with:
-
-.. code-block:: console
-
-    $ black optparse.py
-
-Adding the ``--diff`` flag provides the code modification for review without
-direct application.
-
-**Ruff**
-
-`Ruff <https://docs.astral.sh/ruff/>`_ is a fast linter and formatter that
-covers the checks of pycodestyle, Pyflakes, isort, and many other tools in a
-single program. Its formatter is designed as a drop-in replacement for black.
-Install it and run it like this:
-
-.. code-block:: console
-
-    $ pip install ruff
-    $ ruff check .
-    $ ruff format .
-
-**Running checks automatically**
+Running checks automatically
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 To make sure formatting and linting happen on every commit, you can use
 `pre-commit <https://pre-commit.com/>`_. List the tools you want in a
 :file:`.pre-commit-config.yaml` file at the root of your repository, then run
 ``pre-commit install`` once. From then on, the configured hooks run before
-each commit and stop it if the code doesn't pass.
+each commit and stop it if the code doesn't pass. Run the same checks in CI
+so nothing slips through.
 
 ***********
 Conventions
@@ -858,12 +800,12 @@ and square braces.
 
 .. code-block:: python
 
-    my_very_big_string = """For a long time I used to go to bed early. Sometimes, \
-        when I had put out my candle, my eyes would close so quickly that I had not even \
-        time to say “I’m going to sleep.”"""
+    my_very_big_string = """For a long time I used to go to bed early. \
+        Sometimes, when I had put out my candle, my eyes would close so \
+        quickly that I had not even time to say “I’m going to sleep.”"""
 
-    from some.deep.module.inside.a.module import a_nice_function, another_nice_function, \
-        yet_another_nice_function
+    from some.deep.module.inside.a.module import a_nice_function, \
+        another_nice_function, yet_another_nice_function
 
 **Good**:
 
