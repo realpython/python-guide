@@ -110,6 +110,29 @@ nav.pagetoc ul ul ul { font-size: 0.95em; }
   div.footer { display: block; width: 100%; }
 }
 
+/* Search results page: match the sidebar search box. */
+div.body form[action=""] { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; max-width: 520px; margin: 1.2em 0 1.6em; }
+div.body form[action=""] input[type="text"] {
+  flex: 1 1 240px; box-sizing: border-box; font: inherit; font-size: 1em;
+  padding: 8px 12px; border: 1px solid #cfcfcf; border-radius: 6px;
+  background: var(--bg); color: var(--fg);
+}
+div.body form[action=""] input[type="text"]:focus { outline: 2px solid color-mix(in srgb, var(--link) 45%, transparent); outline-offset: 0; border-color: var(--link); }
+div.body form[action=""] input[type="submit"] {
+  font: inherit; font-size: 0.95em; padding: 8px 18px; border-radius: 6px; cursor: pointer;
+  border: 1px solid var(--link); background: var(--link); color: #fff;
+}
+div.body form[action=""] input[type="submit"]:hover { background: var(--link-hover); border-color: var(--link-hover); }
+div.body form[action=""] #search-progress { padding-left: 0 !important; color: var(--muted); font-size: 0.9em; }
+div.body ul.search { margin: 0; padding: 0; }
+div.body ul.search li { list-style: none; margin: 0; padding: 0.9em 0; border-bottom: 1px solid var(--rule); background: none; }
+div.body ul.search li > a { font-size: 1.1em; border-bottom: none; }
+div.body ul.search li > a:hover { border-bottom: 1px solid currentColor; }
+div.body ul.search li p.context { color: var(--muted); font-size: 0.92em; margin: 0.3em 0 0; }
+@media (prefers-color-scheme: dark) {
+  div.body span.highlighted { background: #5c4d14; color: #fff3c4; }
+}
+
 /* Wide tables scroll instead of overflowing */
 div.body table.docutils { display: block; overflow-x: auto; max-width: 100%; }
 
@@ -161,7 +184,8 @@ div.body table.docutils { display: block; overflow-x: auto; max-width: 100%; }
   hr { border-color: var(--rule); }
   table.docutils td, table.docutils th { border-color: var(--rule); }
   .highlight .hll { background-color: #2d333b; }
-  div.sphinxsidebar .sidebar-search input { border-color: #4a4b52; }
+  div.sphinxsidebar .sidebar-search input, div.body form[action=""] input[type="text"] { border-color: #4a4b52; }
+  div.body form[action=""] input[type="submit"] { color: #111; }
   div.sphinxsidebar input {
     background: #23242a; color: var(--fg); border: 1px solid var(--rule);
   }
