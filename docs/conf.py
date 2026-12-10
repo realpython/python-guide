@@ -160,15 +160,9 @@ class _DecorativePhotos(SphinxPostTransform):
 # -W, so they fail the build.
 CODE_MAX_LINE_LENGTH = 79
 
-# Pages with known long code lines that are being rewritten elsewhere.
-# Remove an entry once its page is fixed.
-CODE_LINE_LENGTH_SKIP = {'writing/style', 'writing/gotchas'}
-
 
 def _check_code_line_length(app, doctree):
     """Warn about code block lines longer than CODE_MAX_LINE_LENGTH."""
-    if app.env.docname in CODE_LINE_LENGTH_SKIP:
-        return
     for node in doctree.findall(nodes.literal_block):
         for offset, line in enumerate(node.astext().splitlines()):
             if len(line) > CODE_MAX_LINE_LENGTH:
