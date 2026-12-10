@@ -68,7 +68,7 @@ html_show_sphinx = False
 
 html_sidebars = {
     'index': ['sidebarintro.html'],
-    '**': ['sidebarlogo.html', 'pagetoc.html', 'relations.html'],
+    '**': ['sidebarlogo.html', 'relations.html'],
 }
 
 # Extra variables passed to the HTML templates.

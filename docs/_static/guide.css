@@ -83,14 +83,6 @@ div.sphinxsidebar ul ul { margin: 0.15rem 0 0.15rem 0.9rem; list-style: none; }
 div.sphinxsidebar li { margin: 0 0 0.3rem; }
 div.sphinxsidebar ul ul li { margin-bottom: 0.2rem; }
 
-/* Per-page table of contents ("On this page"). The top entry is the page's
-   own title, so hide it and show its sections at the first level. */
-nav.pagetoc > ul > li > a { display: none; }
-nav.pagetoc > ul > li > ul { margin-left: 0; }
-nav.pagetoc a { border-bottom: none; }
-nav.pagetoc a:hover { border-bottom: 1px solid currentColor; }
-nav.pagetoc ul ul ul { font-size: 0.95em; }
-
 /* The 941-1100px range: alabaster drops the sidebar under the page (in its
    old dark style) as soon as the window is narrower than page_width. Keep
    the two-column layout down to the mobile breakpoint instead. */
@@ -278,4 +270,52 @@ div.body table.docutils { display: block; overflow-x: auto; max-width: 100%; }
   .highlight .vi { color: #79C0FF } /* Name.Variable.Instance */
   .highlight .vm { color: #79C0FF } /* Name.Variable.Magic */
   .highlight .il { color: #A5D6FF } /* Literal.Number.Integer.Long */
+}
+
+/* "On this page": the per-page table of contents. A sticky right-hand
+   column on wide screens; below 1280px a floating button opens it as a
+   slide-in panel. Markup and script live in _templates/layout.html. */
+.pagetoc-rail h3 { font-size: 0.8em; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin: 0 0 0.7rem; font-weight: 600; }
+.pagetoc-rail ul { list-style: none; margin: 0; padding: 0; }
+/* The top entry is the page title: hide it, and draw one continuous track
+   down the left of the whole list. Depth is shown by indent and weight. */
+.pagetoc-rail > ul > li > a { display: none; }
+.pagetoc-rail > ul > li > ul { border-left: 1px solid var(--rule); }
+.pagetoc-rail li { margin: 0; line-height: 1.35; }
+.pagetoc-rail a {
+  display: block; margin-left: -1px; padding: 4px 0 4px 14px;
+  border: 0; color: var(--fg); font-size: 14px;
+}
+.pagetoc-rail ul ul ul a { padding-left: 26px; color: var(--muted); font-size: 13.5px; }
+.pagetoc-rail ul ul ul ul a { padding-left: 38px; font-size: 13px; }
+.pagetoc-rail > ul > li > ul > li + li { margin-top: 6px; }
+.pagetoc-rail a:hover { color: var(--link); border: 0; }
+.pagetoc-rail a.current { color: var(--link); box-shadow: inset 2px 0 0 var(--link); }
+.pagetoc-toggle, .pagetoc-close, .pagetoc-backdrop { display: none; }
+.pagetoc-rail-head { display: flex; align-items: baseline; justify-content: space-between; }
+
+@media screen and (min-width: 1280px) {
+  div.document, div.footer { width: min(1320px, 100%); }
+  div.bodywrapper.has-rail { display: grid; grid-template-columns: minmax(0, 1fr) 210px; column-gap: 36px; align-items: start; }
+  div.bodywrapper.has-rail > div.body { grid-column: 1; }
+  div.bodywrapper.has-rail > .pagetoc-rail { grid-column: 2; grid-row: 1 / span 3; position: sticky; top: 24px; max-height: calc(100vh - 48px); overflow-y: auto; margin-top: 140px; }
+}
+@media screen and (max-width: 1279px) {
+  .pagetoc-toggle {
+    display: block; position: fixed; right: 18px; bottom: 18px; z-index: 20;
+    font: inherit; font-size: 14px; padding: 9px 14px; border-radius: 999px;
+    background: var(--bg); color: var(--fg); border: 1px solid var(--rule); box-shadow: 0 2px 10px rgb(0 0 0 / 0.15); cursor: pointer;
+  }
+  .pagetoc-rail {
+    position: fixed; top: 0; right: 0; bottom: 0; width: min(320px, 86vw); z-index: 30;
+    background: var(--bg); padding: 24px 20px; overflow-y: auto;
+    box-shadow: -4px 0 24px rgb(0 0 0 / 0.18); transform: translateX(105%); transition: transform 0.2s ease;
+  }
+  .pagetoc-rail.open { transform: none; }
+  .pagetoc-close {
+    display: block; font-size: 24px; line-height: 1; padding: 0 4px; margin: -6px -4px 0 0;
+    background: none; border: 0; color: var(--muted); cursor: pointer;
+  }
+  .pagetoc-close:hover { color: var(--fg); }
+  .pagetoc-backdrop:not([hidden]) { display: block; position: fixed; inset: 0; z-index: 25; background: rgb(0 0 0 / 0.25); }
 }
