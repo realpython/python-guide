@@ -127,6 +127,50 @@
 {%- endblock %}
 
 {%- block footer %}
+{%- if display_toc and pagename != 'index' %}
+<button class="pagetoc-toggle" type="button" aria-controls="pagetoc-rail" aria-expanded="false"><span aria-hidden="true">&#9776;</span> On this page</button>
+<div class="pagetoc-backdrop" hidden></div>
+<aside id="pagetoc-rail" class="pagetoc-rail" aria-labelledby="pagetoc-rail-heading">
+  <div class="pagetoc-rail-head">
+    <h3 id="pagetoc-rail-heading">On this page</h3>
+    <button class="pagetoc-close" type="button" aria-label="Close">&times;</button>
+  </div>
+  {{ toc }}
+</aside>
+<script>
+(function () {
+  var rail = document.getElementById('pagetoc-rail');
+  var btn = document.querySelector('.pagetoc-toggle');
+  var body = document.querySelector('div.body');
+  // Sit next to the article on wide screens.
+  body.parentNode.insertBefore(rail, body.nextSibling);
+  body.parentNode.classList.add('has-rail');
+  var backdrop = document.querySelector('.pagetoc-backdrop');
+  function setOpen(open) {
+    rail.classList.toggle('open', open); btn.setAttribute('aria-expanded', open);
+    backdrop.hidden = !open;
+    if (open) { var c = rail.querySelector('a.current'); if (c) c.scrollIntoView({block: 'nearest'}); }
+  }
+  backdrop.addEventListener('click', function () { setOpen(false); });
+  rail.querySelector('.pagetoc-close').addEventListener('click', function () { setOpen(false); });
+  btn.addEventListener('click', function () { setOpen(!rail.classList.contains('open')); });
+  rail.addEventListener('click', function (e) { if (e.target.tagName === 'A') setOpen(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setOpen(false); });
+  // Highlight the section in view.
+  var links = rail.querySelectorAll('a[href^="#"]');
+  var map = {};
+  links.forEach(function (a) { var id = decodeURIComponent(a.hash.slice(1)); if (id) map[id] = a; });
+  var targets = Object.keys(map).map(function (id) { return document.getElementById(id); }).filter(Boolean);
+  function update() {
+    var cur = null;
+    targets.forEach(function (el) { if (el.getBoundingClientRect().top < window.innerHeight * 0.25) cur = el; });
+    links.forEach(function (a) { a.classList.remove('current'); });
+    if (cur) map[cur.id].classList.add('current');
+  }
+  window.addEventListener('scroll', update, { passive: true }); update();
+})();
+</script>
+{%- endif %}
 <div class="footer">
   {% if show_copyright %}<p>&copy;{{ copyright }}</p>{% endif %}
 </div>
