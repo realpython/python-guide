@@ -42,6 +42,26 @@ On Linux, an alternative to freezing is to
 .. todo:: Fill in "Freezing Your Code" stub
 
 
+******
+Nuitka
+******
+
+`Nuitka <https://nuitka.net/>`_ takes a different approach from the
+freezing tools below: it compiles your Python code to C and then to a native
+executable, instead of bundling the interpreter with your bytecode. It runs
+on Windows, macOS, and Linux, supports current Python 3 versions, and can
+build either a standalone folder or a single file:
+
+.. code-block:: console
+
+    $ pip install nuitka
+    $ python -m nuitka --standalone --onefile myapp.py
+
+Compiled programs often start faster, and the result is harder to reverse
+engineer than bytecode. The trade-offs are longer build times and the need
+for a C compiler on the build machine.
+
+
 ****************************
 Comparison of Freezing Tools
 ****************************
