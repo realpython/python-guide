@@ -19,6 +19,8 @@ pip install -r requirements.txt
 
 Then, from the repository root, run ```make html``` (or ```make dirhtml```, which matches the URL layout of the live site). Sphinx will generate the HTML in `docs/_build/html/` (or `docs/_build/dirhtml/`).
 
+To check the guide's external links for 404s and redirects, run ```make linkcheck``` (results in `docs/_build/linkcheck/output.txt`), or start the "Link check" workflow from the repository's Actions tab. Sites that block automated checks are listed in `linkcheck_ignore` in `docs/conf.py`.
+
 To update the pinned dependencies, edit `requirements-to-freeze.txt`, install it into a fresh virtual environment, and run `pip freeze > requirements.txt`.
 
 After navigating to this folder, you can then use Python's built in web server to view your changes locally:

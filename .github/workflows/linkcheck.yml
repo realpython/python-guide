@@ -1,8 +1,8 @@
 name: Link check
 
+# Manual maintenance sweep: Actions tab -> "Link check" -> "Run workflow".
+# Locally, run "make linkcheck" instead.
 on:
-  schedule:
-    - cron: '0 6 * * 1'  # Mondays 06:00 UTC
   workflow_dispatch:
 
 permissions:
