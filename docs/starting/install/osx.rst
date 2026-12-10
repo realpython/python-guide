@@ -2,25 +2,25 @@
 
 
 ###############################
-Installing Python 2 on Mac OS X
+Installing Python 2 on macOS
 ###############################
 
 .. image:: /_static/photos/34435688560_4cc2a7bcbb_k_d.jpg
 
 .. note::
-    Check out our :ref:`guide for installing Python 3 on OS X<install3-osx>`.
+    Check out our :ref:`guide for installing Python 3 on macOS<install3-osx>`.
 
-**Mac OS X comes with Python 2.7 out of the box between versions 10.8 and 12.3.**
+**macOS comes with Python 2.7 out of the box between versions 10.8 and 12.3.**
 
-If your Mac OS X version is between the above versions,
+If your macOS version is between the above versions,
 you do not need to install or configure anything else to use Python. Having said
 that, I would strongly recommend that you install the tools and libraries
 described in the next section before you start building Python applications for
 real-world use. In particular, you should always install Setuptools, as it makes
 it much easier for you to install and manage other third-party Python libraries.
 
-The version of Python that ships with OS X is great for learning, but it's not
-good for development. The version shipped with OS X may be out of date from the
+The version of Python that ships with macOS is great for learning, but it's not
+good for development. The version shipped with macOS may be out of date from the
 `official current Python release <https://www.python.org/downloads/macos/>`_,
 which is considered the stable production version.
 
@@ -49,12 +49,12 @@ package.
     commandline tools by running ``xcode-select --install`` on the terminal.
 
 
-While OS X comes with a large number of Unix utilities, those familiar with
+While macOS comes with a large number of Unix utilities, those familiar with
 Linux systems will notice one key component missing: a decent package manager.
 `Homebrew <https://brew.sh>`_ fills this void.
 
 To `install Homebrew <https://brew.sh/#install>`_, open :file:`Terminal` or
-your favorite OS X terminal emulator and run
+your favorite macOS terminal emulator and run
 
 .. code-block:: console
 

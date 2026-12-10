@@ -16,7 +16,7 @@ BitTorrent clients do this.
 
 The advantage of distributing this way is that your application will "just work",
 even if the user doesn't already have the required version of Python (or any)
-installed. On Windows, and even on many Linux distributions and OS X, the right
+installed. On Windows, and even on many Linux distributions and macOS, the right
 version of Python will not already be installed.
 
 Besides, end-user software should always be in an executable format. Files
@@ -69,15 +69,15 @@ Comparison of Freezing Tools
 Date of this writing: Oct 5, 2019
 Solutions and platforms/features supported:
 
-=========== ======= ===== ==== ======== ======= ============= ============== ==== ===================== =====================
-Solution    Windows Linux OS X Python 3 License One-file mode Zipfile import Eggs pkg_resources support Latest release date
-=========== ======= ===== ==== ======== ======= ============= ============== ==== ===================== =====================
-bbFreeze    yes     yes   yes  no       MIT     no            yes            yes  yes                   Jan 20, 2014
-py2exe      yes     no    no   yes      MIT     yes           yes            no   no                    Oct 21, 2014
-pyInstaller yes     yes   yes  yes      GPL     yes           no             yes  no                    Jul 9, 2019
-cx_Freeze   yes     yes   yes  yes      PSF     no            yes            yes  no                    Aug 29, 2019
-py2app      no      no    yes  yes      MIT     no            yes            yes  yes                   Mar 25, 2019
-=========== ======= ===== ==== ======== ======= ============= ============== ==== ===================== =====================
+=========== ======= ===== ===== ======== ======= ============= ============== ==== ===================== =====================
+Solution    Windows Linux macOS Python 3 License One-file mode Zipfile import Eggs pkg_resources support Latest release date
+=========== ======= ===== ===== ======== ======= ============= ============== ==== ===================== =====================
+bbFreeze    yes     yes   yes   no       MIT     no            yes            yes  yes                   Jan 20, 2014
+py2exe      yes     no    no    yes      MIT     yes           yes            no   no                    Oct 21, 2014
+pyInstaller yes     yes   yes   yes      GPL     yes           no             yes  no                    Jul 9, 2019
+cx_Freeze   yes     yes   yes   yes      PSF     no            yes            yes  no                    Aug 29, 2019
+py2app      no      no    yes   yes      MIT     no            yes            yes  yes                   Mar 25, 2019
+=========== ======= ===== ===== ======== ======= ============= ============== ==== ===================== =====================
 
 .. note::
     Freezing Python code on Linux into a Windows executable was only once
@@ -179,9 +179,9 @@ Prerequisite is to have installed :ref:`Python, Setuptools and pywin32 dependenc
 - `Manual <https://pyinstaller.readthedocs.io/en/stable/>`_
 
 
-****
-OS X
-****
+*****
+macOS
+*****
 
 
 py2app
@@ -190,7 +190,7 @@ py2app
 PyInstaller
 ~~~~~~~~~~~
 
-PyInstaller can be used to build Unix executables and windowed apps on Mac OS X 10.6 (Snow Leopard) or newer.
+PyInstaller can be used to build Unix executables and windowed apps on macOS 10.6 (Snow Leopard) or newer.
 
 To install PyInstaller, use pip:
 
@@ -224,7 +224,7 @@ Now :code:`script.spec` can be run with :code:`pyinstaller` (instead of using :c
 
   $ pyinstaller script.spec
 
-To create a standalone windowed OS X application, use the :code:`--windowed` option:
+To create a standalone windowed macOS application, use the :code:`--windowed` option:
 
 .. code-block:: console
 
@@ -232,7 +232,7 @@ To create a standalone windowed OS X application, use the :code:`--windowed` opt
 
 This creates a :code:`script.app` in the :code:`dist` folder. Make sure to use GUI packages in your Python code, like `PyQt <https://riverbankcomputing.com/software/pyqt/intro>`_ or `PySide <https://wiki.qt.io/About-PySide>`_, to control the graphical parts of the app.
 
-There are several options in :code:`script.spec` related to Mac OS X app bundles `here <https://pyinstaller.org/en/stable/spec-files.html#spec-file-options-for-a-macos-bundle>`_. For example, to specify an icon for the app, use the :code:`icon=\path\to\icon.icns` option.
+There are several options in :code:`script.spec` related to macOS app bundles `here <https://pyinstaller.org/en/stable/spec-files.html#spec-file-options-for-a-macos-bundle>`_. For example, to specify an icon for the app, use the :code:`icon=\path\to\icon.icns` option.
 
 
 *****
@@ -244,7 +244,7 @@ bbFreeze
 ~~~~~~~~
 .. warning:: bbFreeze will ONLY work in Python 2.x environment, since it's no longer being maintained as stated by it's former maintainer. If you're interested in it, check the repository in `here <https://github.com/schmir/bbfreeze>`_.
 
-bbFreeze can be used with all distributions that has Python installed along with pip2 and/or easy_install.
+bbFreeze can be used with all  distributions that has Python installed along with pip2 and/or easy_install.
 
 For pip2, use the following:
 
@@ -281,6 +281,6 @@ Alternatively, you can create a script that does the freezing for you. An API fo
 
 PyInstaller
 ~~~~~~~~~~~
-PyInstaller can be used in a similar fashion as in OS X. The installation goes in the same manner as shown in the OS X section.
+PyInstaller can be used in a similar fashion as in macOS. The installation goes in the same manner as shown in the macOS section.
 
 Don't forget to have dependencies such as Python and pip installed for usage.
