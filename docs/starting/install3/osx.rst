@@ -4,19 +4,19 @@
 
 
 ###############################
-Installing Python 3 on Mac OS X
+Installing Python 3 on macOS
 ###############################
 
 .. image:: /_static/photos/34435689480_2e6f358510_k_d.jpg
 
-**Mac OS X comes with Python 2.7 out of the box between versions 10.8 and 12.3.**
+**macOS comes with Python 2.7 out of the box between versions 10.8 and 12.3.**
 
-If your Mac OS X version is between the above versions,
+If your macOS version is between the above versions,
 you do not need to install or configure anything else to use Python 2. These
 instructions document the installation of Python 3.
 
-The version of Python that ships with OS X is great for learning, but it's not
-good for development. The version shipped with OS X may be out of date from the
+The version of Python that ships with macOS is great for learning, but it's not
+good for development. The version shipped with macOS may be out of date from the
 `official current Python release <https://www.python.org/downloads/macos/>`_,
 which is considered the stable production version.
 
@@ -42,12 +42,12 @@ package.
     If you perform a fresh install of Xcode, you will also need to add the
     commandline tools by running ``xcode-select --install`` on the terminal.
 
-While OS X comes with a large number of Unix utilities, those familiar with
+While macOS comes with a large number of Unix utilities, those familiar with
 Linux systems will notice one key component missing: a package manager.
 `Homebrew <https://brew.sh>`_ fills this void.
 
 To `install Homebrew <https://brew.sh/#install>`_, open :file:`Terminal` or
-your favorite OS X terminal emulator and run
+your favorite macOS terminal emulator and run
 
 .. code-block:: console
 
@@ -63,7 +63,7 @@ line at the bottom of your :file:`~/.profile` file
 
     export PATH="/usr/local/opt/python/libexec/bin:$PATH"
 
-If you have OS X 10.12 (Sierra) or older use this line instead
+If you have macOS 10.12 (Sierra) or older use this line instead
 
 .. code-block:: console
 
