@@ -1,5 +1,5 @@
 .. meta::
-   :description: Structure your Python project: repository layout, modules, packages, object-oriented code, decorators, context managers, and typing.
+   :description: Structure your Python project: a src/ layout with pyproject.toml, tests and a lockfile, then modules, packages, object-oriented code, decorators, context managers, and typing.
 
 
 
@@ -35,9 +35,8 @@ It's Important.
 :::::::::::::::
 
 Just as Code Style, API Design, and Automation are essential for a
-healthy development cycle. Repository structure is a crucial part of
-your project's
-`architecture <http://www.amazon.com/gp/product/1257638017/ref=as_li_ss_tl?ie=UTF8&tag=bookforkind-20&linkCode=as2&camp=1789&creative=39095&creativeASIN=1257638017>`__.
+healthy development cycle, repository structure is a crucial part of
+your project's architecture.
 
 When a potential user or contributor lands on your repository's page,
 they see a few things:
@@ -62,26 +61,32 @@ becoming intimately familiar with every nook and cranny. The layout is important
 Sample Repository
 :::::::::::::::::
 
-**tl;dr**: This is what `Kenneth Reitz recommended in 2013 <https://kennethreitz.org/essays/2013-01-repository_structure_and_python>`__.
-
-This repository is `available on
-GitHub <https://github.com/navdeep-G/samplemod>`__.
+**tl;dr**: This is the layout we recommend for a library or application
+that you install and import. It's an update of what
+`Kenneth Reitz recommended in 2013 <https://kennethreitz.org/essays/2013-01-repository_structure_and_python>`__,
+with ``pyproject.toml`` in place of ``setup.py`` and the code moved under
+``src/``.
 
 ::
 
-    README.rst
+    README.md
     LICENSE
-    setup.py
-    requirements.txt
-    sample/__init__.py
-    sample/core.py
-    sample/helpers.py
+    pyproject.toml
+    uv.lock
+    src/sample/__init__.py
+    src/sample/core.py
+    src/sample/helpers.py
     docs/conf.py
     docs/index.rst
     tests/test_basic.py
     tests/test_advanced.py
 
-Let's get into some specifics.
+``uv init --package sample`` creates the top of this tree for you. Let's
+get into some specifics.
+
+For more example layouts, from one-off scripts to installable packages and
+web applications, see Real Python's guide to
+`Python application layouts <https://realpython.com/python-application-layouts/>`_.
 
 The Actual Module
 :::::::::::::::::
@@ -89,25 +94,32 @@ The Actual Module
 .. csv-table::
    :widths: 20, 40
 
-   "Location", "``./sample/`` or ``./sample.py``"
+   "Location", "``./src/sample/``"
    "Purpose", "The code of interest"
 
 
-Your module package is the core focus of the repository. It should not
-be tucked away:
+Your package is the core focus of the repository. Put it in a ``src/``
+directory:
 
 ::
 
-    ./sample/
+    ./src/sample/
 
-If your module consists of only a single file, you can place it directly
-in the root of your repository:
+This used to be a matter of taste, and this guide used to say the opposite.
+The ``src`` layout won for a practical reason: with your package one level
+down, Python can't import it straight from the working directory. Your tests
+and tools have to import the *installed* package, the same way your users
+will. If you forget to list a file or a dependency in ``pyproject.toml``, the
+tests fail on your machine instead of on someone else's.
 
-::
+The flat layout, with ``./sample/`` at the root, still works and you'll see
+it in plenty of good projects. It's fine for applications you never
+package, and for small projects where the safety net doesn't matter much.
+Pick one and stay consistent.
 
-    ./sample.py
-
-Your library does not belong in an ambiguous src or python subdirectory.
+If your project is a single script, don't build a package around it. A lone
+``sample.py`` at the root is fine. uv can even record a script's
+dependencies inside the file itself (``uv add --script sample.py requests``).
 
 License
 :::::::
@@ -130,38 +142,85 @@ out `choosealicense.com <https://choosealicense.com/>`_.
 Of course, you are also free to publish code without a license, but this
 would prevent many people from potentially using or contributing to your code.
 
-Setup.py
+pyproject.toml
+::::::::::::::
+
+.. csv-table::
+   :widths: 20, 40
+
+   "Location", "``./pyproject.toml``"
+   "Purpose", "Project metadata, dependencies, and tool configuration."
+
+
+``pyproject.toml`` is the one file that describes your project: its name,
+version, required Python version, dependencies, and how to build it. It
+replaces ``setup.py``, ``setup.cfg`` and, for most projects,
+``requirements.txt``. It's a standard (`PEP 621`_), so pip, uv, Poetry,
+Hatch and every other modern tool read the same file.
+
+A minimal one looks like this:
+
+.. code-block:: toml
+
+    [project]
+    name = "sample"
+    version = "0.1.0"
+    description = "A sample Python project"
+    readme = "README.md"
+    requires-python = ">=3.10"
+    dependencies = [
+        "requests>=2.31",
+    ]
+
+    [dependency-groups]
+    dev = [
+        "pytest",
+        "ruff",
+    ]
+
+    [build-system]
+    requires = ["hatchling"]
+    build-backend = "hatchling.build"
+
+    [tool.ruff]
+    line-length = 88
+
+The ``[project]`` table is what your users get. The ``dependencies`` list
+should hold the loosest version ranges your code actually works with, not
+exact pins. ``[dependency-groups]`` holds what *contributors* need: test
+runners, linters and documentation tools (`PEP 735`_). The ``[tool.*]``
+tables keep configuration for Ruff, pytest, mypy and friends in the same
+file, instead of a scattering of dotfiles.
+
+``[build-system]`` tells installers how to turn your source into a wheel.
+You only need it if your project gets installed as a package, which with the
+``src`` layout it does.
+
+For a full tour of the format, see Real Python's guide to
+`pyproject.toml <https://realpython.com/python-pyproject-toml/>`_.
+
+.. _PEP 621: https://peps.python.org/pep-0621/
+.. _PEP 735: https://peps.python.org/pep-0735/
+
+Lockfile
 ::::::::
 
 .. csv-table::
    :widths: 20, 40
 
-   "Location", "``./setup.py``"
-   "Purpose", "Package and distribution management."
+   "Location", "``./uv.lock`` (or ``poetry.lock``, ``pylock.toml``)"
+   "Purpose", "Exact versions of every dependency, for reproducible installs."
 
 
-If your module package is at the root of your repository, this should
-obviously be at the root as well.
+``pyproject.toml`` says which versions you *accept*. A lockfile records
+which versions you actually *tested with*, including every indirect
+dependency, so everyone on the team and every deployment gets the same
+environment. Your tool writes it; you commit it and never edit it by hand.
+See :ref:`virtualenvironments-ref` for how uv manages it.
 
-Requirements File
-:::::::::::::::::
-
-.. csv-table::
-   :widths: 20, 40
-
-   "Location", "``./requirements.txt``"
-   "Purpose", "Development dependencies."
-
-
-A `pip requirements
-file <https://pip.pypa.io/en/stable/user_guide/#requirements-files>`__
-should be placed at the root of the repository. It should specify the
-dependencies required to contribute to the project: testing, building,
-and generating documentation.
-
-If your project has no development dependencies, or if you prefer
-setting up a development environment via ``setup.py``, this file may be
-unnecessary.
+Older projects use a pinned ``requirements.txt`` for the same job. That still
+works, but it can't tell your direct dependencies from the ones they pulled
+in, which makes upgrades harder.
 
 Documentation
 :::::::::::::
@@ -184,67 +243,46 @@ Test Suite
 .. csv-table::
    :widths: 20, 40
 
-   "Location", "``./test_sample.py`` or ``./tests``"
+   "Location", "``./tests/``"
    "Purpose", "Package integration and unit tests."
 
-Starting out, a small test suite will often exist in a single file:
-
-::
-
-    ./test_sample.py
-
-Once a test suite grows, you can move your tests to a directory, like
-so:
+Keep your tests in a ``tests/`` directory at the root, next to ``src/``,
+not inside your package:
 
 ::
 
     tests/test_basic.py
     tests/test_advanced.py
 
-Obviously, these test modules must import your packaged module to test
-it. You can do this a few ways:
+Your tests import the package the same way your users do:
 
--  Expect the package to be installed in site-packages.
--  Use a simple (but *explicit*) path modification to resolve the
-   package properly.
+.. code-block:: python
 
-I highly recommend the latter. Requiring a developer to run
-``setup.py develop`` to test an actively changing
-codebase also requires them to have an isolated environment setup for
-each instance of the codebase.
+    from sample import core
 
-To give the individual tests import context, create a ``tests/context.py``
-file:
+For that to work, the package must be installed into your project's
+environment. With uv that happens automatically: ``uv run pytest`` installs
+your project in editable mode, so your changes show up immediately without
+reinstalling. With plain pip, run ``pip install -e .`` once in your virtual
+environment.
 
-::
-
-    import os
-    import sys
-    sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
-
-    import sample
-
-Then, within the individual test modules, import the module like so:
-
-::
-
-    from .context import sample
-
-This will always work as expected, regardless of installation method.
+This guide used to recommend a ``tests/context.py`` file that hacked
+``sys.path`` to make the package importable. Don't do that anymore. Testing
+the installed package is exactly what catches packaging mistakes.
 
 Some people will assert that you should distribute your tests within
 your module itself -- I disagree. It often increases complexity for your
 users; many test suites often require additional dependencies and
 runtime contexts.
 
-Makefile
-::::::::
+Task Runner
+:::::::::::
 
 
 .. csv-table::
    :widths: 20, 40
 
-   "Location", "``./Makefile``"
+   "Location", "``./Makefile`` (or ``justfile``, ``noxfile.py``)"
    "Purpose", "Generic management tasks."
 
 
@@ -257,36 +295,35 @@ your project.
 
 ::
 
-    init:
-        pip install -r requirements.txt
-
     test:
-        py.test tests
+        uv run pytest
 
-    .PHONY: init test
+    lint:
+        uv run ruff check .
+        uv run ruff format --check .
 
-Other generic management scripts (e.g. ``manage.py``
-or ``fabfile.py``) belong at the root of the repository as well.
+    .PHONY: test lint
+
+`just <https://just.systems/>`_ is a friendlier alternative with the same
+idea, and `nox <https://nox.thea.codes/>`_ is worth a look when tasks need to
+run against several Python versions. Other generic management scripts (e.g.
+``manage.py``) belong at the root of the repository as well.
 
 Regarding Django Applications
 :::::::::::::::::::::::::::::
 
-I've noticed a new trend in Django applications since the release of
-Django 1.4. Many developers are structuring their repositories poorly
-due to the new bundled application templates.
-
-How? Well, they go to their bare and fresh repository and run the
-following, as they always have:
+Django's ``startproject`` command nests your project one level deeper than
+it needs to. If you go to a bare and fresh repository and run:
 
 ::
 
-    $ django-admin.py startproject samplesite
+    $ django-admin startproject samplesite
 
 The resulting repository structure looks like this:
 
 ::
 
-    README.rst
+    README.md
     samplesite/manage.py
     samplesite/samplesite/settings.py
     samplesite/samplesite/wsgi.py
@@ -302,7 +339,7 @@ Let's do it properly:
 
 ::
 
-    $ django-admin.py startproject samplesite .
+    $ django-admin startproject samplesite .
 
 Note the "``.``".
 
@@ -310,7 +347,7 @@ The resulting structure:
 
 ::
 
-    README.rst
+    README.md
     manage.py
     samplesite/settings.py
     samplesite/wsgi.py
@@ -895,31 +932,16 @@ like above or in cases where you are adding to an existing string, using
     foo += 'ooo'  # This is bad, instead you should do:
     foo = ''.join([foo, 'ooo'])
 
-.. note::
-    You can also use the :ref:`% <python:string-formatting>` formatting operator
-    to concatenate a pre-determined number of strings besides :py:meth:`str.join`
-    and ``+``. However, :pep:`3101` discourages the usage of the ``%`` operator
-    in favor of the :py:meth:`str.format` method.
+For a pre-determined number of strings, an f-string is usually the clearest
+option of all:
 
 .. code-block:: python
 
     foo = 'foo'
     bar = 'bar'
 
-    foobar = '%s%s' % (foo, bar) # It is OK
-    foobar = '{0}{1}'.format(foo, bar) # It is better
-    foobar = '{foo}{bar}'.format(foo=foo, bar=bar) # It is best
-
-
-************************
-Vendorizing Dependencies
-************************
-
-
-
-*******
-Runners
-*******
+    foobar = foo + bar  # It is OK
+    foobar = f'{foo}{bar}'  # It is best
 
 
 ***************
