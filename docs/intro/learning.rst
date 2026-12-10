@@ -1,3 +1,6 @@
+.. meta::
+   :description: Recommended resources for learning Python at every level: beginner, intermediate, and advanced books, courses, and tutorials, plus references.
+
 
 
 ###############

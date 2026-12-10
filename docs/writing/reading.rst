@@ -1,3 +1,6 @@
+.. meta::
+   :description: Become a better Python programmer by reading great code: a list of well-written open source Python projects to study.
+
 
 
 ##################

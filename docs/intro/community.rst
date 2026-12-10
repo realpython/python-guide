@@ -1,3 +1,6 @@
+.. meta::
+   :description: Get to know the Python community: the BDFL, the Python Software Foundation, PEPs, conferences, user groups, online communities, and job boards.
+
 .. _the-community:
 
 

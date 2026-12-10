@@ -1,3 +1,6 @@
+.. meta::
+   :description: The Hitchhiker's Guide to Python is licensed under the Creative Commons Attribution-NonCommercial-ShareAlike 3.0 Unported license.
+
 #######
 License
 #######

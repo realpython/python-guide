@@ -1,3 +1,6 @@
+.. meta::
+   :description: Properly install Python on macOS, Windows, or Linux, plus the tools you need to start developing Python applications.
+
 .. _installation:
 
 
@@ -32,10 +35,3 @@ Python 3 Installation Guides
 - :ref:`Python 3 on macOS <install3-osx>`.
 - :ref:`Python 3 on Windows <install3-windows>`.
 - :ref:`Python 3 on Linux <install3-linux>`.
-
-Legacy Python 2 Installation Guides
-///////////////////////////////////
-
-- :ref:`Python 2 on macOS <install-osx>`.
-- :ref:`Python 2 on Microsoft Windows <install-windows>`.
-- :ref:`Python 2 on Linux <install-linux>`.

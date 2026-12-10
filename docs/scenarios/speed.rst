@@ -1,3 +1,6 @@
+.. meta::
+   :description: Make Python code faster: compare CPython and PyPy, write C extensions with Cython, and use concurrency with threads and processes.
+
 
 #####
 Speed

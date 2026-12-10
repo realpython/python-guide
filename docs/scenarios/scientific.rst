@@ -1,3 +1,6 @@
+.. meta::
+   :description: Python for scientific computing: tools like IPython and libraries like NumPy, SciPy, pandas, and Matplotlib, plus resources.
+
 
 #######################
 Scientific Applications

@@ -1,3 +1,6 @@
+.. meta::
+   :description: How to install Python 3 on Linux, along with setuptools, pip, and virtual environments.
+
 .. _install3-linux:
 
 

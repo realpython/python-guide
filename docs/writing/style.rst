@@ -1,3 +1,6 @@
+.. meta::
+   :description: Write idiomatic, Pythonic code: general concepts, common idioms, the Zen of Python, PEP 8, auto-formatters, and conventions.
+
 .. _code_style:
 
 

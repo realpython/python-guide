@@ -1,3 +1,6 @@
+.. meta::
+   :description: Stay up to date with Python news through newsletters, blogs, podcasts, and communities like PyCoder's Weekly, Real Python, and Planet Python.
+
 
 
 ####

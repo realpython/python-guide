@@ -17,9 +17,6 @@ New to Python? Let's properly setup up your Python environment:
     starting/install3/osx
     starting/install3/win
     starting/install3/linux
-    starting/install/osx
-    starting/install/win
-    starting/install/linux
 
 
 - Using Virtualenvs with Pipenv:

@@ -1,3 +1,6 @@
+.. meta::
+   :description: Work with databases in Python using the DB-API, SQLAlchemy, Records, PugSQL, the Django ORM, peewee, PonyORM, and SQLObject.
+
 
 #########
 Databases

@@ -1,3 +1,6 @@
+.. meta::
+   :description: Scrape data from HTML web pages with Python using Requests and lxml, with XPath examples.
+
 
 #############
 HTML Scraping

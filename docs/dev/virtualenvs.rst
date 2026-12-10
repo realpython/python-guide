@@ -1,3 +1,6 @@
+.. meta::
+   :description: Install and manage Python packages in isolated virtual environments with Pipenv and virtualenv, plus helpers like virtualenvwrapper and direnv.
+
 .. _virtualenvironments-ref:
 
 Pipenv & Virtual Environments

@@ -1,3 +1,6 @@
+.. meta::
+   :description: Python libraries for cryptography: the cryptography package, GPGME bindings, and alternatives.
+
 
 ############
 Cryptography

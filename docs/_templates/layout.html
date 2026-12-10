@@ -1,5 +1,10 @@
 {% extends "!layout.html" %}
 
+{# The home page title is just the site name, not "<h1> — <site name>". #}
+{%- block htmltitle %}
+  <title>{{ page_title|e }}</title>
+{%- endblock %}
+
 {%- block extrahead %}
   {# No super() because we want to avoid loading an empty custom.css file #}
 
@@ -14,11 +19,13 @@
   {% if pagename == 'index' %}
   <link rel="canonical" href="https://docs.python-guide.org/"/>
   <meta property="og:url" content="https://docs.python-guide.org/">
-  {% elif pagename == '404' %}
-  {# No canonical on our 404 template. #}
+  {% elif pagename in noindex_pages %}
+  {# Utility pages (404, index): keep them out of search results.
+     Sphinx already marks the search page noindex on its own. #}
+  {% if pagename != 'search' %}<meta name="robots" content="noindex, follow">{% endif %}
   {% else %}
   <link rel="canonical" href="https://docs.python-guide.org/{{ pagename }}/"/>
-  <meta property="og:url" content="https://docs.python-guide.org/{{ pagename }}">
+  <meta property="og:url" content="https://docs.python-guide.org/{{ pagename }}/">
   {% endif %}
 
   <link rel="icon" type="image/png" href="{{ pathto('_static/favicon.png', 1) }}">
@@ -26,13 +33,32 @@
 
   <meta name="google-site-verification" content="013PxE2_8KX9jdUSC5gr8QsfdxTXr1mFgmD9zplp5II" />
 
-  <meta name="twitter:card" content="summary">
-  <meta property="twitter:image" content="https://docs.python-guide.org/_static/social-card.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://docs.python-guide.org/_static/social-card.jpg">
   <meta property="og:image" content="https://docs.python-guide.org/_static/social-card.jpg">
-  <meta property="og:title" content="{{ title }}{{ titlesuffix }}">
-  <meta property="og:type" content="article">
+  <meta property="og:image:width" content="1600">
+  <meta property="og:image:height" content="900">
+  <meta property="og:site_name" content="{{ docstitle|e }}">
+  <meta property="og:title" content="{{ page_title|e }}">
+  <meta property="og:type" content="{{ 'website' if pagename == 'index' else 'article' }}">
+  <meta property="og:locale" content="en_US">
   {%- if page_description %}
   <meta property="og:description" content="{{ page_description }}">
+  {%- endif %}
+  {%- if pagename == 'index' %}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": {{ docstitle|tojson }},
+    "url": "https://docs.python-guide.org/",
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": "https://docs.python-guide.org/search/?q={search_term_string}",
+      "query-input": "required name=search_term_string"
+    }
+  }
+  </script>
   {%- endif %}
 
   <script>window.rp_prop_id = '29182759436';</script>

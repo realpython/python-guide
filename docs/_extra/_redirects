@@ -15,4 +15,11 @@ https://python-guide.org/*                      https://docs.python-guide.org/:s
 # Redirect Netlify version to primary domain
 https://python-guide.netlify.com/*              https://docs.python-guide.org/:splat       301!
 
+# Python 2 install guides now point to their Python 3 versions.
+# Forced (!) because the old pages still exist in the build. Netlify
+# matches these with or without the trailing slash.
+/starting/install/osx                           /starting/install3/osx/                    301!
+/starting/install/win                           /starting/install3/win/                    301!
+/starting/install/linux                         /starting/install3/linux/                  301!
+
 /guide-book                                     https://www.amazon.com/Hitchhikers-Guide-Python-Practices-Development/dp/1491933178/ref=as_li_ss_il?ie=UTF8&linkCode=li2&tag=bookforkind-20&linkId=804806ebdacaf3b56567347f3afbdbca   302

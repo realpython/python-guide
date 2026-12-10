@@ -1,3 +1,6 @@
+.. meta::
+   :description: Set up continuous integration for Python projects with Jenkins, Buildbot, tox, and hosted CI services.
+
 
 ######################
 Continuous Integration

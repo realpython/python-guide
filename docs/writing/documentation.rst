@@ -1,3 +1,6 @@
+.. meta::
+   :description: Write great documentation for Python projects: READMEs, Sphinx and reStructuredText, docstrings, and code documentation advice.
+
 #############
 Documentation
 #############

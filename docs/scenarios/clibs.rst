@@ -1,3 +1,6 @@
+.. meta::
+   :description: Call C and C++ libraries from Python with CFFI, ctypes, SWIG, and Boost.Python.
+
 
 ################################
 Interfacing with C/C++ Libraries

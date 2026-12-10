@@ -1,3 +1,6 @@
+.. meta::
+   :description: Python web development: frameworks like Django and Flask, web servers, WSGI servers, hosting, and templating.
+
 
 #############################
 Web Applications & Frameworks

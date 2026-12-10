@@ -1,3 +1,6 @@
+.. meta::
+   :description: Common Python gotchas that surprise newcomers, like mutable default arguments, late binding closures, and stray .pyc files.
+
 
 
 ##############

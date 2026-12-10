@@ -1,3 +1,6 @@
+.. meta::
+   :description: Configure pip and virtualenv: require an active virtual environment before pip installs packages, and cache packages for faster future installs.
+
 .. _pip-virtualenv:
 
 Further Configuration of pip and Virtualenv

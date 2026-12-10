@@ -1,3 +1,6 @@
+.. meta::
+   :description: Where to find Python documentation: the official Python docs, Read the Docs, and the built-in pydoc tool.
+
 
 
 #############

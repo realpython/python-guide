@@ -1,3 +1,6 @@
+.. meta::
+   :description: Use Python's logging module effectively, when to log instead of print, and how to configure logging in libraries and applications.
+
 
 
 #######

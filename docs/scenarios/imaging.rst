@@ -1,3 +1,6 @@
+.. meta::
+   :description: Process and manipulate images in Python with Pillow (the Python Imaging Library) and OpenCV.
+
 
 ##################
 Image Manipulation

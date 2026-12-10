@@ -1,3 +1,6 @@
+.. meta::
+   :description: How to contribute to The Hitchhiker's Guide to Python: report issues, suggest features, and send pull requests on GitHub.
+
 ##########
 Contribute
 ##########

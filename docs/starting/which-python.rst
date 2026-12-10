@@ -1,3 +1,6 @@
+.. meta::
+   :description: Which Python should you use? The state of Python 3, our recommendations, and an overview of implementations like CPython and PyPy.
+
 
 
 #####################################

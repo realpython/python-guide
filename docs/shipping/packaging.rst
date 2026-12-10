@@ -1,3 +1,6 @@
+.. meta::
+   :description: Package Python code to share with other developers on PyPI or a private index, and for Linux distributions.
+
 .. _packaging-your-code-ref:
 
 

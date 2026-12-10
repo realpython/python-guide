@@ -1,3 +1,6 @@
+.. meta::
+   :description: Python tools for systems administration and automation: Fabric, Salt, psutil, Ansible, Chef, Puppet, and Buildout.
+
 
 ######################
 Systems Administration

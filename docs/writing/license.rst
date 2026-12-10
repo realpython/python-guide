@@ -1,3 +1,6 @@
+.. meta::
+   :description: Choose an open source license for your Python project, from permissive licenses like MIT and Apache to copyleft licenses like the GPL.
+
 
 
 ##################

@@ -1,3 +1,6 @@
+.. meta::
+   :description: Structure your Python project: repository layout, modules, packages, object-oriented code, decorators, context managers, and typing.
+
 
 
 ########################

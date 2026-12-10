@@ -1,3 +1,6 @@
+.. meta::
+   :description: The style guide for contributions to The Hitchhiker's Guide to Python: structure, headings, prose, code examples, and formatting rules.
+
 .. _guide-style-guide:
 
 #####################

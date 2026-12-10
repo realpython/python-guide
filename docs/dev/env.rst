@@ -1,3 +1,6 @@
+.. meta::
+   :description: Pick a text editor, IDE, and interpreter tools for Python development, from Vim, Emacs, and VS Code to PyCharm, IPython, and more.
+
 Your Development Environment
 ============================
 
