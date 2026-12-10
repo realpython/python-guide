@@ -83,15 +83,6 @@ Python News is the news section in the official Python web site
     `Python News <http://www.python.org/blogs/>`_
 
 
-********************
-Import Python Weekly
-********************
-
-Weekly Python Newsletter containing Python Articles, Projects, Videos, and Tweets
-delivered in your inbox.  Keep Your Python Programming Skills Updated.
-
-    `Import Python Weekly Newsletter <http://www.importpython.com/newsletter/>`_
-
 
 *************************
 Awesome Python Newsletter
