@@ -66,7 +66,7 @@ On macOS and Linux:
 
 On Windows, in PowerShell:
 
-.. code-block:: console
+.. code-block:: ps1con
 
     PS> powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
 
@@ -134,12 +134,17 @@ command, not just scripts, for example ``uv run pytest`` or
 ``uv run python``.
 
 If you prefer an activated shell, that works too. The environment is an
-ordinary virtual environment:
+ordinary virtual environment. On macOS and Linux:
 
 .. code-block:: console
 
-    $ source .venv/bin/activate        # macOS and Linux
-    PS> .venv\Scripts\activate         # Windows
+    $ source .venv/bin/activate
+
+On Windows, in PowerShell:
+
+.. code-block:: ps1con
+
+    PS> .venv\Scripts\activate
 
 Day-to-day commands
 ~~~~~~~~~~~~~~~~~~~
@@ -206,12 +211,17 @@ day to day.
    you, but ``.venv`` is the common convention and most editors and tools
    look for it.
 
-2. Activate it:
+2. Activate it. On macOS and Linux:
 
    .. code-block:: console
 
-       $ source .venv/bin/activate        # macOS and Linux
-       PS> .venv\Scripts\activate         # Windows
+       $ source .venv/bin/activate
+
+   On Windows, in PowerShell:
+
+   .. code-block:: ps1con
+
+       PS> .venv\Scripts\activate
 
    Your prompt now starts with ``(.venv)``. While the environment is active,
    ``python`` and ``pip`` refer to the environment's copies, and anything
