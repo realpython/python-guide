@@ -1,444 +1,300 @@
 .. meta::
-   :description: Install and manage Python packages in isolated virtual environments with Pipenv and virtualenv, plus helpers like virtualenvwrapper and direnv.
+   :description: Isolate each Python project's dependencies in a virtual environment. How to use uv, the built-in venv module and pip, and when to reach for other tools.
 
 .. _virtualenvironments-ref:
 
-Pipenv & Virtual Environments
-=============================
+Virtual Environments
+====================
 
 .. image:: /_static/photos/35294660055_42c02b2316_k_d.jpg
 
-This tutorial walks you through installing and using Python packages.
+A virtual environment is a self-contained directory with its own Python
+interpreter and its own set of installed packages. Give every project one.
 
-It will show you how to install and use the necessary tools and make strong
-recommendations on best practices. Keep in mind that Python is used for a great
-many different purposes, and precisely how you want to manage your dependencies
-may change based on how you decide to publish your software. The guidance
-presented here is most directly applicable to the development and deployment of
-network services (including web applications), but is also very well suited to
-managing development and testing environments for any kind of project.
+Without virtual environments, every project on your machine shares one set of
+packages. Sooner or later two projects need different versions of the same
+library, or an upgrade for one project quietly breaks another. On many Linux
+distributions and on Homebrew's Python, ``pip install`` into the system Python
+is refused outright (`PEP 668`_) for exactly this reason.
 
-.. Note:: This guide is written for Python 3, however, these instructions
-    should work fine on Python 2.7—if you are still using it, for some reason.
+This page makes a strong recommendation, then shows the standard-library
+tools underneath it:
 
+- **For projects, use** `uv`_. It installs Python, creates the environment,
+  tracks your dependencies in ``pyproject.toml`` and pins them in a lockfile,
+  with one fast tool.
+- **Know how** ``venv`` **and** ``pip`` **work.** They ship with Python, every
+  other tool builds on the same ideas, and you'll meet them in tutorials,
+  CI scripts and servers.
 
-Make sure you've got Python & pip
----------------------------------
-
-Before you go any further, make sure you have Python and that it's available
-from your command line. You can check this by simply running:
-
-.. code-block:: console
-
-    $ python --version
-
-You should get some output like ``3.6.2``. If you do not have Python, please
-install the latest 3.x version from `python.org`_ or refer to the
-`Installing Python`_ section of this guide.
-
-.. Note:: If you're newcomer and you get an error like this:
-
-    .. code-block:: python
-
-        >>> python
-        Traceback (most recent call last):
-          File "<stdin>", line 1, in <module>
-        NameError: name 'python' is not defined
-
-    It's because this command is intended to be run in a *shell* (also called
-    a *terminal* or *console*). See the Python for Beginners
-    `getting started tutorial`_ for an introduction to using your operating
-    system's shell and interacting with Python.
-
-Additionally, you'll need to make sure you have `pip`_ available. You can
-check this by running:
-
-.. code-block:: console
-
-    $ pip --version
-
-If you installed Python from source, with an installer from `python.org`_, or
-via `Homebrew`_ you should already have pip. If you're on Linux and installed
-using your OS package manager, you may have to `install pip <https://pip.pypa.io/en/stable/installing/>`_ separately.
-
-.. _getting started tutorial: https://opentechschool.github.io/python-beginners/en/getting_started.html#what-is-python-exactly
-.. _python.org: https://www.python.org/
-.. _pip: https://pypi.org/project/pip/
-.. _Homebrew: https://brew.sh
-.. _Installing Python: https://docs.python-guide.org/starting/installation/
+.. _PEP 668: https://peps.python.org/pep-0668/
+.. _uv: https://docs.astral.sh/uv/
 
 
-Installing Pipenv
------------------
+Make sure you have a terminal
+-----------------------------
 
-`Pipenv`_ is a dependency manager for Python projects. If you're familiar
-with Node.js' `npm`_ or Ruby's `bundler`_, it is similar in spirit to those
-tools. While `pip`_ can install Python packages, Pipenv is recommended as
-it's a higher-level tool that simplifies dependency management for common use
-cases.
+Every command on this page runs in a *shell* (also called a *terminal* or
+*console*), not inside the Python interpreter. If you type ``uv`` or ``python``
+at a ``>>>`` prompt and get a ``NameError``, you're in the interpreter: exit
+it with ``exit()`` and try again.
 
-Use ``pip`` to install Pipenv:
-
-.. code-block:: console
-
-    $ pip install --user pipenv
+If you don't have Python yet, see :ref:`install3-linux`, :ref:`install3-osx`
+or :ref:`install3-windows`. With uv you can skip that step, because uv can
+install Python for you.
 
 
-.. Note:: This does a `user installation`_ to prevent breaking any system-wide
-    packages. If ``pipenv`` isn't available in your shell after installation,
-    you'll need to add the `user base`_'s binary directory to your ``PATH``.
+Recommended: uv
+---------------
 
-    On Linux and macOS you can find the user base binary directory by running
-    ``python -m site --user-base`` and adding ``bin`` to the end. For example,
-    this will typically print ``~/.local`` (with ``~`` expanded to the
-    absolute path to your home directory) so you'll need to add
-    ``~/.local/bin`` to your ``PATH``. You can set your ``PATH`` permanently by
-    `modifying ~/.profile`_.
+`uv`_ is a project and package manager for Python. If you've used Node.js'
+`npm`_ or Rust's `cargo`_, it plays the same role: one command line tool that
+manages the interpreter, the environment and the dependencies for a project.
+It's also very fast, which makes creating and rebuilding environments cheap.
 
-    On Windows you can find the user base binary directory by running
-    ``py -m site --user-site`` and replacing ``site-packages`` with
-    ``Scripts``. For example, this could return
-    ``C:\Users\Username\AppData\Roaming\Python36\site-packages`` so you would
-    need to set your ``PATH`` to include
-    ``C:\Users\Username\AppData\Roaming\Python36\Scripts``. You can set your
-    user ``PATH`` permanently in the `Control Panel`_. You may need to log
-    out for the ``PATH`` changes to take effect.
-
-.. _Pipenv: https://kennethreitz.org/software/pipenv
 .. _npm: https://www.npmjs.com/
-.. _bundler: https://bundler.io/
-.. _user base: https://docs.python.org/3/library/site.html#site.USER_BASE
-.. _user installation: https://pip.pypa.io/en/stable/user_guide/#user-installs
-.. _modifying ~/.profile: https://stackoverflow.com/a/14638025
-.. _Control Panel: https://msdn.microsoft.com/en-us/library/windows/desktop/bb776899(v=vs.85).aspx
+.. _cargo: https://doc.rust-lang.org/cargo/
 
-Installing packages for your project
-------------------------------------
+Installing uv
+~~~~~~~~~~~~~
 
-Pipenv manages dependencies on a per-project basis. To install packages,
-change into your project's directory (or just an empty directory for this
-tutorial) and run:
+On macOS and Linux:
 
 .. code-block:: console
 
-    $ cd project_folder
-    $ pipenv install requests
+    $ curl -LsSf https://astral.sh/uv/install.sh | sh
 
-Pipenv will install the excellent `Requests`_ library and create a ``Pipfile``
-for you in your project's directory. The `Pipfile`_ is used to track which
-dependencies your project needs in case you need to re-install them, such as
-when you share your project with others. You should get output similar to this
-(although the exact paths shown will vary):
+On Windows, in PowerShell:
 
-.. _Pipfile: https://github.com/pypa/pipfile
+.. code-block:: console
 
-.. code-block:: text
+    PS> powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
 
-    Creating a Pipfile for this project...
-    Creating a virtualenv for this project...
-    Using base prefix '/usr/local/Cellar/python3/3.6.2/Frameworks/Python.framework/Versions/3.6'
-    New python executable in ~/.local/share/virtualenvs/tmp-agwWamBd/bin/python3.6
-    Also creating executable in ~/.local/share/virtualenvs/tmp-agwWamBd/bin/python
-    Installing setuptools, pip, wheel...done.
+You can also install it with Homebrew (``brew install uv``), WinGet
+(``winget install --id=astral-sh.uv -e``) or ``pipx install uv``. See the
+`uv installation docs`_ for all options, and run ``uv self update`` later to
+upgrade it.
 
-    Virtualenv location: ~/.local/share/virtualenvs/tmp-agwWamBd
-    Installing requests...
-    Collecting requests
-      Using cached requests-2.18.4-py2.py3-none-any.whl
-    Collecting idna<2.7,>=2.5 (from requests)
-      Using cached idna-2.6-py2.py3-none-any.whl
-    Collecting urllib3<1.23,>=1.21.1 (from requests)
-      Using cached urllib3-1.22-py2.py3-none-any.whl
-    Collecting chardet<3.1.0,>=3.0.2 (from requests)
-      Using cached chardet-3.0.4-py2.py3-none-any.whl
-    Collecting certifi>=2017.4.17 (from requests)
-      Using cached certifi-2017.7.27.1-py2.py3-none-any.whl
-    Installing collected packages: idna, urllib3, chardet, certifi, requests
-    Successfully installed certifi-2017.7.27.1 chardet-3.0.4 idna-2.6 requests-2.18.4 urllib3-1.22
+.. _uv installation docs: https://docs.astral.sh/uv/getting-started/installation/
 
-    Adding requests to Pipfile's [packages]...
-    P.S. You have excellent taste! ✨ 🍰 ✨
+Starting a project
+~~~~~~~~~~~~~~~~~~
 
-.. _Requests: https://requests.readthedocs.io/en/latest/
+Create a project and move into it:
 
+.. code-block:: console
 
-Using installed packages
-------------------------
+    $ uv init my-project
+    $ cd my-project
 
-Now that Requests is installed you can create a simple ``main.py`` file to
-use it:
+``uv init`` writes a ``pyproject.toml``, which describes your project and its
+dependencies, a ``.python-version`` file and a small starter module. It also
+sets up a Git repository if you don't already have one.
+
+To add a dependency, use ``uv add``:
+
+.. code-block:: console
+
+    $ uv add requests
+
+This does three things at once:
+
+- adds ``requests`` to the ``dependencies`` list in ``pyproject.toml``,
+- resolves exact versions for it and everything it depends on, and records
+  them in ``uv.lock``,
+- installs them into a virtual environment in ``.venv/`` inside the project,
+  creating it (and downloading a Python interpreter) if needed.
+
+Commit ``pyproject.toml``, ``uv.lock`` and ``.python-version``. Don't commit
+``.venv/``; ``uv init`` adds it to ``.gitignore`` for you.
+
+Running code
+~~~~~~~~~~~~
+
+Create a ``main.py`` that uses Requests:
 
 .. code-block:: python
 
     import requests
 
-    response = requests.get('https://httpbin.org/ip')
+    response = requests.get("https://httpbin.org/ip")
+    print(f"Your IP is {response.json()['origin']}")
 
-    print('Your IP is {0}'.format(response.json()['origin']))
-
-Then you can run this script using ``pipenv run``:
+Then run it with ``uv run``:
 
 .. code-block:: console
 
-    $ pipenv run python main.py
-
-You should get output similar to this:
-
-.. code-block:: text
-
+    $ uv run main.py
     Your IP is 8.8.8.8
 
-Using ``$ pipenv run`` ensures that your installed packages are available to
-your script. It's also possible to spawn a new shell that ensures all commands
-have access to your installed packages with ``$ pipenv shell``.
+``uv run`` checks that the environment matches the lockfile, fixes it if it
+doesn't, and runs the command inside it. You never have to activate anything,
+and you can't accidentally run against stale packages. It works for any
+command, not just scripts, for example ``uv run pytest`` or
+``uv run python``.
 
-
-Next steps
-----------
-
-Congratulations, you now know how to install and use Python packages! ✨ 🍰 ✨
-
-
-
-Lower level: virtualenv
-=======================
-
-`virtualenv <https://virtualenv.pypa.io/en/latest/>`_ is a tool to create
-isolated Python environments. virtualenv creates a folder which contains all the
-necessary executables to use the packages that a Python project would need.
-
-It can be used standalone, in place of Pipenv.
-
-Install virtualenv via pip:
+If you prefer an activated shell, that works too. The environment is an
+ordinary virtual environment:
 
 .. code-block:: console
 
-  $ pip install virtualenv
+    $ source .venv/bin/activate        # macOS and Linux
+    PS> .venv\Scripts\activate         # Windows
 
-Test your installation:
+Day-to-day commands
+~~~~~~~~~~~~~~~~~~~
+
+``uv add --dev pytest``
+  Add a development-only dependency, such as a test runner or linter.
+
+``uv remove requests``
+  Remove a dependency.
+
+``uv sync``
+  Make ``.venv`` match ``uv.lock`` exactly. Run this after cloning a project
+  or pulling someone else's changes.
+
+``uv lock --upgrade``
+  Upgrade every locked dependency to the newest versions your constraints
+  allow. Use ``--upgrade-package requests`` to upgrade just one.
+
+``uv python install 3.14``
+  Install a specific Python version. Change ``.python-version`` (or run
+  ``uv python pin``) to switch the project to it.
+
+``uvx ruff check .``
+  Run a command line tool in a throwaway environment, without adding it to
+  the project. ``uv tool install ruff`` installs it permanently instead.
+
+Projects that use requirements.txt
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Plenty of existing projects don't have a ``pyproject.toml``. uv works with
+them too, through a pip-compatible interface:
 
 .. code-block:: console
 
-   $ virtualenv --version
+    $ uv venv
+    $ uv pip install -r requirements.txt
 
-Basic Usage
+``uv venv`` creates ``.venv`` in the current directory, and ``uv pip`` accepts
+the same commands and options as ``pip``, only faster.
+
+
+The standard library: venv and pip
+----------------------------------
+
+Python has shipped the `venv`_ module since 3.3, and every Python
+installation includes `pip`_. Together they're all you need to work with
+virtual environments, and it's worth knowing how they work even if you use uv
+day to day.
+
+.. _venv: https://docs.python.org/3/library/venv.html
+.. _pip: https://pip.pypa.io/
+
+1. Create a virtual environment in your project folder:
+
+   .. code-block:: console
+
+       $ cd my-project
+       $ python3 -m venv .venv
+
+   On Windows, use the ``py`` launcher: ``py -m venv .venv``.
+
+   This creates a ``.venv`` folder with its own copy of the Python
+   interpreter and an empty ``site-packages`` directory. The name is up to
+   you, but ``.venv`` is the common convention and most editors and tools
+   look for it.
+
+2. Activate it:
+
+   .. code-block:: console
+
+       $ source .venv/bin/activate        # macOS and Linux
+       PS> .venv\Scripts\activate         # Windows
+
+   Your prompt now starts with ``(.venv)``. While the environment is active,
+   ``python`` and ``pip`` refer to the environment's copies, and anything
+   you install goes into ``.venv``.
+
+3. Install packages:
+
+   .. code-block:: console
+
+       (.venv) $ python -m pip install requests
+
+4. Record your dependencies so someone else (or a future you) can recreate
+   the environment:
+
+   .. code-block:: console
+
+       (.venv) $ python -m pip freeze > requirements.txt
+
+   and later, in a fresh environment:
+
+   .. code-block:: console
+
+       (.venv) $ python -m pip install -r requirements.txt
+
+5. When you're done, deactivate it:
+
+   .. code-block:: console
+
+       (.venv) $ deactivate
+
+A virtual environment is disposable. To start over, delete the folder and
+create it again. Never commit it to version control; add it to your ignore
+file instead (see :ref:`Version Control Ignores <version_control_ignores>`).
+
+``pip freeze`` lists every installed package with its exact version, which
+makes it a simple lockfile. It doesn't separate the packages you asked for
+from the ones they pulled in, though, and it has no way to upgrade them
+safely. That bookkeeping is what ``pyproject.toml`` plus a lockfile, as uv
+manages them, gives you.
+
+
+Other tools
 -----------
 
-1. Create a virtual environment for a project:
+You'll run into these in existing projects and older tutorials. They all work,
+but for a new project uv covers what they do.
 
-.. code-block:: console
+`Poetry`_
+  A project and dependency manager that predates uv and fills the same role,
+  with its own lockfile (``poetry.lock``). If a project already uses it,
+  keep using it.
 
-   $ cd project_folder
-   $ virtualenv venv
+`Pipenv`_
+  An earlier dependency manager built around a ``Pipfile`` and
+  ``Pipfile.lock``. This guide used to recommend it. It's still maintained,
+  but uv and Poetry have largely replaced it for new projects.
 
-``virtualenv venv`` will create a folder in the current directory which will
-contain the Python executable files, and a copy of the ``pip`` library which you
-can use to install other packages. The name of the virtual environment (in this
-case, it was ``venv``) can be anything; omitting the name will place the files
-in the current directory instead.
+`pipx`_
+  Installs command line tools written in Python, each in its own isolated
+  environment. ``uv tool install`` and ``uvx`` do the same job.
 
-.. note::
-    'venv' is the general convention used globally. As it is readily available in ignore files (eg: .gitignore')
-
-This creates a copy of Python in whichever directory you ran the command in,
-placing it in a folder named :file:`venv`.
-
-You can also use the Python interpreter of your choice (like
-``python2.7``).
-
-.. code-block:: console
-
-   $ virtualenv -p /usr/bin/python2.7 venv
-
-or change the interpreter globally with an env variable in ``~/.bashrc``:
-
-.. code-block:: console
-
-   $ export VIRTUALENV_PYTHON=/usr/bin/python2.7
-
-2. To begin using the virtual environment, it needs to be activated:
-
-.. code-block:: console
-
-   $ source venv/bin/activate
-
-The name of the current virtual environment will now appear on the left of
-the prompt (e.g. ``(venv)Your-Computer:project_folder UserName$``) to let you know
-that it's active. From now on, any package that you install using pip will be
-placed in the ``venv`` folder, isolated from the global Python installation.
-
-For Windows, the same command mentioned in step 1 can be used to create a virtual environment. However, activating the environment requires a slightly different command.
-
-Assuming that you are in your project directory:
-
-.. code-block:: console
-
-    C:\Users\SomeUser\project_folder> venv\Scripts\activate
-
-Install packages using the ``pip`` command:
-
-.. code-block:: console
-
-    $ pip install requests
-
-3. If you are done working in the virtual environment for the moment, you can
-   deactivate it:
-
-.. code-block:: console
-
-    $ deactivate
-
-This puts you back to the system's default Python interpreter with all its
-installed libraries.
-
-To delete a virtual environment, just delete its folder. (In this case,
-it would be ``rm -rf venv``.)
-
-After a while, though, you might end up with a lot of virtual environments
-littered across your system, and it's possible you'll forget their names or
-where they were placed.
-
-.. note::
-    Python has included venv module from version 3.3. For more details: `venv <https://docs.python.org/3/library/venv.html>`_.
-
-Other Notes
------------
-
-Running ``virtualenv`` with the option ``--no-site-packages`` will not
-include the packages that are installed globally. This can be useful
-for keeping the package list clean in case it needs to be accessed later.
-[This is the default behavior for ``virtualenv`` 1.7 and later.]
-
-In order to keep your environment consistent, it's a good idea to "freeze"
-the current state of the environment packages. To do this, run:
-
-.. code-block:: console
-
-    $ pip freeze > requirements.txt
-
-This will create a :file:`requirements.txt` file, which contains a simple
-list of all the packages in the current environment, and their respective
-versions. You can see the list of installed packages without the requirements
-format using ``pip list``. Later it will be easier for a different developer
-(or you, if you need to re-create the environment) to install the same packages
-using the same versions:
-
-.. code-block:: console
-
-    $ pip install -r requirements.txt
-
-This can help ensure consistency across installations, across deployments,
-and across developers.
-
-Lastly, remember to exclude the virtual environment folder from source
-control by adding it to the ignore list (see :ref:`Version Control Ignores<version_control_ignores>`).
+`virtualenv`_
+  The third-party tool that ``venv`` was based on. It's a little faster and
+  has a few more options, and it's still used under the hood by tools like
+  tox and Hatch.
 
 .. _virtualenvwrapper-ref:
 
-virtualenvwrapper
------------------
+`virtualenvwrapper`_
+  Shell commands (``mkvirtualenv``, ``workon``) that keep all your
+  environments in one central folder instead of inside each project. Handy if
+  you switch between many projects from the shell. On Windows, use
+  `virtualenvwrapper-win`_.
 
-`virtualenvwrapper <https://virtualenvwrapper.readthedocs.io/en/latest/index.html>`_
-provides a set of commands which makes working with virtual environments much
-more pleasant. It also places all your virtual environments in one place.
+`direnv`_
+  Loads and unloads environment settings when you ``cd`` into or out of a
+  directory. With a ``.envrc`` containing ``source .venv/bin/activate``, it
+  activates your project's environment automatically.
 
-To install (make sure **virtualenv** is already installed):
-
-.. code-block:: console
-
-  $ pip install virtualenvwrapper
-  $ export WORKON_HOME=~/Envs
-  $ source /usr/local/bin/virtualenvwrapper.sh
-
-(`Full virtualenvwrapper install instructions <https://virtualenvwrapper.readthedocs.io/en/latest/install.html>`_.)
-
-For Windows, you can use the `virtualenvwrapper-win <https://github.com/davidmarble/virtualenvwrapper-win/>`_.
-
-To install (make sure **virtualenv** is already installed):
-
-.. code-block:: console
-
-  $ pip install virtualenvwrapper-win
-
-In Windows, the default path for WORKON_HOME is %USERPROFILE%\\Envs
-
-Basic Usage
-~~~~~~~~~~~
-
-1. Create a virtual environment:
-
-.. code-block:: console
-
-   $ mkvirtualenv project_folder
-
-This creates the :file:`project_folder` folder inside :file:`~/Envs`.
-
-2. Work on a virtual environment:
-
-.. code-block:: console
-
-   $ workon project_folder
-
-Alternatively, you can make a project, which creates the virtual environment,
-and also a project directory inside ``$WORKON_HOME``, which is ``cd``-ed into
-when you ``workon project_folder``.
-
-.. code-block:: console
-
-   $ mkproject project_folder
-
-**virtualenvwrapper** provides tab-completion on environment names. It really
-helps when you have a lot of environments and have trouble remembering their
-names.
-
-``workon`` also deactivates whatever environment you are currently in, so you
-can quickly switch between environments.
-
-3. Deactivating is still the same:
-
-.. code-block:: console
-
-   $ deactivate
-
-4. To delete:
-
-.. code-block:: console
-
-   $ rmvirtualenv venv
-
-Other useful commands
-~~~~~~~~~~~~~~~~~~~~~
-
-``lsvirtualenv``
-  List all of the environments.
-
-``cdvirtualenv``
-  Navigate into the directory of the currently activated virtual environment,
-  so you can browse its :file:`site-packages`, for example.
-
-``cdsitepackages``
-  Like the above, but directly into :file:`site-packages` directory.
-
-``lssitepackages``
-  Shows contents of :file:`site-packages` directory.
-
-`Full list of virtualenvwrapper commands <https://virtualenvwrapper.readthedocs.io/en/latest/command_ref.html>`_.
-
-virtualenv-burrito
-------------------
-
-With `virtualenv-burrito <https://github.com/brainsik/virtualenv-burrito>`_, you
-can have a working virtualenv + virtualenvwrapper environment in a single command.
-
-direnv
--------
-When you ``cd`` into a directory containing a :file:`.env`, `direnv <https://direnv.net>`_
-automagically activates the environment.
-
-Install it on macOS using ``brew``:
-
-.. code-block:: console
-
-   $ brew install direnv
-
-On Linux follow the instructions at `direnv.net <https://direnv.net>`_
+.. _Poetry: https://python-poetry.org/
+.. _Pipenv: https://pipenv.pypa.io/
+.. _pipx: https://pipx.pypa.io/
+.. _virtualenv: https://virtualenv.pypa.io/
+.. _virtualenvwrapper: https://virtualenvwrapper.readthedocs.io/en/latest/
+.. _virtualenvwrapper-win: https://github.com/davidmarble/virtualenvwrapper-win/
+.. _direnv: https://direnv.net/
