@@ -1,70 +1,38 @@
 .. meta::
-   :description: Which Python should you use? The state of Python 3, our recommendations, and an overview of implementations like CPython and PyPy.
+   :description: Which Python should you use? Pick the newest Python 3 release, and know when an alternative implementation like PyPy or GraalPy makes sense.
 
 
 
-#####################################
-Picking a Python Interpreter (3 vs 2)
-#####################################
+############################
+Picking a Python Interpreter
+############################
 
 .. image:: /_static/photos/34484834733_5b80f65ab1_k_d.jpg
 
 .. _which-python:
 
 
-***************************
-The State of Python (3 & 2)
-***************************
+***********************
+Which Version of Python
+***********************
 
-When choosing a Python interpreter, one looming question is always present:
-"Should I choose Python 2 or Python 3"? The answer is a bit more subtle than
-one might think.
+Use the newest Python 3 release for new projects.
 
+Python gets a new feature release every October, and each one is supported
+with bug fixes and then security fixes for about five years. Newer versions
+are faster, have better error messages, and bring standard library
+improvements. The `Python release status page
+<https://devguide.python.org/versions/>`_ shows which versions are current
+and when each one reaches end of life.
 
-The basic gist of the state of things is as follows:
+When you depend on a library that hasn't caught up with the latest release
+yet, use the newest version it supports. That usually only happens for a few
+weeks after a new release.
 
-1. Most production applications today use Python 3.
-2. Python 3 is ready for the production deployment of applications today.
-3. Python 2 reached the end of its life on January 1, 2020 [#pep373_eol]_.
-4. The brand name "Python" encapsulates both Python 3 and Python 2.
-
-
-***************
-Recommendations
-***************
-
-
-.. note:: The use of **Python 3** is *highly* recommended over Python 2. Consider upgrading your applications and infrastructure if you find yourself *still* using Python 2 in production today. If you are using Python 3, congratulations — you are indeed a person of excellent taste.
-  —*Kenneth Reitz*
-
-I'll be blunt:
-
-- Use Python 3 for new Python applications.
-- If you're learning Python for the first time, familiarizing yourself with Python 2.7 will be very
-  useful, but not more useful than learning Python 3.
-- Learn both. They are both "Python".
-
-
-*********
-So.... 3?
-*********
-
-If you're choosing a Python interpreter to use, I
-recommend you use the newest Python 3.x, since every version brings new and
-improved standard library modules, security and bug fixes.
-
-Given such, only use Python 2 if you have a strong reason to, such as a
-pre-existing code-base, a Python 2 exclusive library, simplicity/familiarity,
-or, of course, you absolutely love and are inspired by Python 2. No harm in that.
-
-
-`Further Reading <https://wiki.python.org/moin/Python2orPython3>`_
-
-It is possible to `write code that works on Python 2.6, 2.7, and Python 3
-<https://docs.python.org/3/howto/pyporting.html>`_. This
-ranges from trivial to hard depending upon the kind of software
-you are writing; if you're a beginner there are far more important things to
-worry about.
+Python 2 reached end of life on January 1, 2020 [#pep373_eol]_ and gets no
+security fixes. If you maintain code that still runs on it, plan the move to
+Python 3; the `porting guide <https://docs.python.org/3/howto/pyporting.html>`_
+is the place to start.
 
 
 ***************
@@ -95,16 +63,18 @@ PyPy
 
 `PyPy <https://pypy.org/>`_ is a Python interpreter implemented in a restricted
 statically-typed subset of the Python language called RPython. The interpreter
-features a just-in-time compiler and supports multiple back-ends (C, CLI, JVM).
+features a just-in-time compiler.
 
 PyPy aims for maximum compatibility with the reference CPython implementation
 while improving performance.
 
-If you are looking to increase performance of your Python code, it's
-worth giving PyPy a try. On a suite of benchmarks, it's currently `over 5 times
-faster than CPython <https://speed.pypy.org/>`_.
+If you are looking to increase performance of long-running, pure-Python code,
+it's worth giving PyPy a try. On its benchmark suite it's
+`several times faster than CPython <https://speed.pypy.org/>`_.
 
-PyPy supports Python 2.7. PyPy3 [#pypy_ver]_, released in beta, targets Python 3.
+PyPy's Python 3 support usually trails CPython by a few versions, and
+packages with C extensions may run slower or not at all. Check the
+`compatibility page <https://pypy.org/compat.html>`_ before you switch.
 
 Jython
 ------
@@ -117,7 +87,8 @@ module.
 If you need to interface with an existing Java codebase or have other reasons to
 need to write Python code for the JVM, Jython is the best choice.
 
-Jython currently supports up to Python 2.7. [#jython_ver]_
+Jython still targets Python 2.7 [#jython_ver]_, so for new JVM projects look at
+GraalPy below first.
 
 IronPython
 ----------
@@ -126,11 +97,9 @@ IronPython
 framework. It can use both Python and .NET framework libraries, and can also
 expose Python code to other languages in the .NET framework.
 
-`Python Tools for Visual Studio <https://ironpython.net/tools/>`_ integrates
-IronPython directly into the Visual Studio development environment, making it
-an ideal choice for Windows developers.
-
-IronPython supports Python 2.7. [#iron_ver]_ IronPython 3 supports Python 3.4. [#iron_ver3]_ 
+IronPython 3 targets Python 3.4 [#iron_ver3]_, well behind CPython, so most
+modern packages won't run on it. For calling .NET from current Python, look
+at Python.NET below instead.
 
 PythonNet
 ---------
@@ -141,18 +110,28 @@ installation with the .NET Common Language Runtime (CLR).  This is the
 inverse approach to that taken by IronPython (see above), to which it
 is more complementary than competing with.
 
-In conjunction with Mono, pythonnet enables native Python
-installations on non-Windows operating systems, such as macOS and
-Linux, to operate within the .NET framework.  It can be run in
-addition to IronPython without conflict.
+Because it runs on a regular CPython, it works with the rest of the Python
+ecosystem, and with .NET on Windows, macOS and Linux. Check the project page
+for the Python versions it currently supports. [#pythonnet_ver1]_
 
-Pythonnet is compatible with Python 2.7 and 3.7-3.11. [#pythonnet_ver1]_
+GraalPy
+-------
 
-.. [#pypy_ver] https://pypy.org/compat.html
+`GraalPy <https://www.graalvm.org/python/>`_ is a Python 3 implementation on
+Oracle's GraalVM. Like Jython, it can call Java classes directly, but it
+tracks modern Python 3 and can run many packages with C extensions. If you
+need Python inside a Java application, start here.
+
+MicroPython
+-----------
+
+`MicroPython <https://micropython.org/>`_ is a lean Python 3 implementation
+for microcontrollers and other small devices. It implements most of the
+language and a small subset of the standard library, so it's its own world
+rather than a drop-in replacement, but it's the standard choice for running
+Python on hardware like the Raspberry Pi Pico.
 
 .. [#jython_ver] https://github.com/jython/jython/blob/master/NEWS
-
-.. [#iron_ver] https://ironpython.net/download/
 
 .. [#iron_ver3] https://github.com/IronLanguages/ironpython3
 

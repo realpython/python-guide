@@ -1,12 +1,7 @@
 Getting Started with Python
 ---------------------------
 
-New to Python? Let's properly setup up your Python environment:
-
-.. toctree::
-   :maxdepth: 2
-
-   starting/which-python
+New to Python? Let's properly set up your Python environment:
 
 - Properly Install Python on your system:
 
@@ -19,7 +14,15 @@ New to Python? Let's properly setup up your Python environment:
     starting/install3/linux
 
 
-- Using Virtualenvs with Pipenv:
+- Pick a Python version and interpreter:
+
+ .. toctree::
+    :maxdepth: 2
+
+    starting/which-python
+
+
+- Give each project its own virtual environment:
 
  .. toctree::
     :maxdepth: 2
