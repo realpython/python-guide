@@ -1,5 +1,5 @@
 .. meta::
-   :description: Test your Python code with unittest, doctest, pytest, Hypothesis, tox, and mock, plus the basics of writing good tests.
+   :description: Test your Python code with pytest, unittest, doctest, Hypothesis and unittest.mock, plus the basics of writing good tests.
 
 
 
@@ -84,6 +84,74 @@ The Basics
 **********
 
 
+pytest
+------
+
+`pytest`_ is the de facto standard for testing Python code, and the place to
+start. Tests are plain functions that use plain ``assert`` statements, with no
+boilerplate classes to inherit from.
+
+Add it as a development dependency of your project:
+
+.. code-block:: console
+
+    $ uv add --dev pytest
+
+(or ``python -m pip install pytest`` in an activated virtual environment).
+
+Creating a test suite is as easy as writing a module with a couple of
+functions:
+
+.. code-block:: python
+
+    # content of test_sample.py
+    def func(x):
+        return x + 1
+
+    def test_answer():
+        assert func(3) == 5
+
+and then running ``pytest``:
+
+.. code-block:: console
+
+    $ uv run pytest
+    ============================= test session starts ==============================
+    collected 1 item
+
+    test_sample.py F                                                         [100%]
+
+    =================================== FAILURES ===================================
+    _________________________________ test_answer __________________________________
+
+        def test_answer():
+    >       assert func(3) == 5
+    E       assert 4 == 5
+    E        +  where 4 = func(3)
+
+    test_sample.py:6: AssertionError
+    =========================== short test summary info ============================
+    FAILED test_sample.py::test_answer - assert 4 == 5
+    ============================== 1 failed in 0.01s ===============================
+
+pytest finds every ``test_*.py`` file and every ``test_*`` function on its
+own, and when an assertion fails it shows you the values involved. Beyond
+that, its `fixtures`_ give tests the setup they need (a temporary directory, a
+database connection, a fake client) without copy-paste, and
+``@pytest.mark.parametrize`` runs one test against many inputs. A large
+plugin ecosystem covers coverage reports, Django, async code and more.
+
+pytest also runs existing ``unittest`` test cases unchanged, so you can
+switch an older test suite over without rewriting it.
+
+For a longer walkthrough of fixtures, parametrization and plugins, see Real
+Python's guide to `effective testing with pytest
+<https://realpython.com/pytest-python-testing/>`_.
+
+.. _pytest: https://docs.pytest.org/
+.. _fixtures: https://docs.pytest.org/en/stable/how-to/fixtures.html
+
+
 unittest
 --------
 
@@ -104,7 +172,11 @@ Creating test cases is accomplished by subclassing :class:`unittest.TestCase`.
         def test(self):
             self.assertEqual(fun(3), 4)
 
-As of Python 2.7 unittest also includes its own test discovery mechanisms.
+Run every test in the current directory and below with
+``python -m unittest``.
+
+It's a good choice when you can't add dependencies, for example in a small
+script or in code that ships with Python itself. Otherwise, prefer pytest.
 
     `unittest in the standard library documentation <https://docs.python.org/3/library/unittest.html>`_
 
@@ -143,62 +215,13 @@ A simple doctest in a function:
 
 When running this module from the command line as in ``python module.py``, the
 doctests will run and complain if anything is not behaving as described in the
-docstrings.
+docstrings. pytest can run them along with the rest of your tests with
+``pytest --doctest-modules``.
 
 
 *****
 Tools
 *****
-
-
-py.test
--------
-
-py.test is a no-boilerplate alternative to Python's standard unittest module.
-
-.. code-block:: console
-
-    $ pip install pytest
-
-Despite being a fully-featured and extensible test tool, it boasts a simple
-syntax. Creating a test suite is as easy as writing a module with a couple of
-functions:
-
-.. code-block:: python
-
-    # content of test_sample.py
-    def func(x):
-        return x + 1
-
-    def test_answer():
-        assert func(3) == 5
-
-and then running the `py.test` command:
-
-.. code-block:: console
-
-    $ py.test
-    =========================== test session starts ============================
-    platform darwin -- Python 2.7.1 -- pytest-2.2.1
-    collecting ... collected 1 items
-
-    test_sample.py F
-
-    ================================= FAILURES =================================
-    _______________________________ test_answer ________________________________
-
-        def test_answer():
-    >       assert func(3) == 5
-    E       assert 4 == 5
-    E        +  where 4 = func(3)
-
-    test_sample.py:5: AssertionError
-    ========================= 1 failed in 0.02 seconds =========================
-
-is far less work than would be required for the equivalent functionality with
-the unittest module!
-
-    `py.test <https://docs.pytest.org/en/latest/>`_
 
 
 Hypothesis
@@ -210,17 +233,20 @@ that make your tests fail, letting you find more bugs with less work.
 
 .. code-block:: console
 
-    $ pip install hypothesis
+    $ uv add --dev hypothesis
 
 For example, testing lists of floats will try many examples, but report the
 minimal example of each bug (distinguished exception type and location):
 
 .. code-block:: python
 
+    from hypothesis import given
+    from hypothesis.strategies import floats, lists
+
     @given(lists(floats(allow_nan=False, allow_infinity=False), min_size=1))
     def test_mean(xs):
         mean = sum(xs) / len(xs)
-        assert min(xs) <= mean(xs) <= max(xs)
+        assert min(xs) <= mean <= max(xs)
 
 .. code-block:: none
 
@@ -229,49 +255,38 @@ minimal example of each bug (distinguished exception type and location):
     )
 
 Hypothesis is practical as well as very powerful and will often find bugs
-that escaped all other forms of testing.  It integrates well with py.test,
+that escaped all other forms of testing.  It integrates well with pytest,
 and has a strong focus on usability in both simple and advanced scenarios.
 
     `hypothesis <https://hypothesis.readthedocs.io/en/latest/>`_
 
 
-tox
----
+tox and nox
+-----------
 
-tox is a tool for automating test environment management and testing against
-multiple interpreter configurations.
+`tox <https://tox.wiki/>`_ and `nox <https://nox.thea.codes/>`_ automate
+running your test suite against several Python versions and dependency sets.
+tox is configured in ``tox.toml`` (or a section of ``pyproject.toml``); nox
+uses a plain Python file, ``noxfile.py``. Reach for one when you maintain a
+library that has to support more than one Python version.
 
-.. code-block:: console
-
-    $ pip install tox
-
-tox allows you to configure complicated multi-parameter test matrices via a
-simple INI-style configuration file.
-
-    `tox <https://tox.readthedocs.io/en/latest/>`_
+For a single application on a single Python, ``uv run pytest`` is all you
+need, and ``uv run --python 3.13 pytest`` quickly checks one other version.
 
 
-mock
-----
+unittest.mock
+-------------
 
-:mod:`unittest.mock` is a library for testing in Python. As of Python 3.3, it is
-available in the
-`standard library <https://docs.python.org/3/library/unittest.mock.html>`_.
-
-For older versions of Python:
-
-.. code-block:: console
-
-    $ pip install mock
-
-It allows you to replace parts of your system under test with mock objects and
-make assertions about how they have been used.
+:mod:`unittest.mock` is part of the standard library. It lets you replace
+parts of your system under test with mock objects and make assertions about
+how they have been used.
 
 For example, you can monkey-patch a method:
 
 .. code-block:: python
 
-    from mock import MagicMock
+    from unittest.mock import MagicMock
+
     thing = ProductionClass()
     thing.method = MagicMock(return_value=3)
     thing.method(3, 4, 5, key='value')
@@ -284,6 +299,8 @@ always returns the same result (but only for the duration of the test).
 
 .. code-block:: python
 
+    from unittest import mock
+
     def mock_search(self):
         class MockSearchQuerySet(SearchQuerySet):
             def __iter__(self):
@@ -293,10 +310,13 @@ always returns the same result (but only for the duration of the test).
     # SearchForm here refers to the imported class reference in myapp,
     # not where the SearchForm class itself is imported from
     @mock.patch('myapp.SearchForm.search', mock_search)
-    def test_new_watchlist_activities(self):
+    def test_new_watchlist_activities():
         # get_search_results runs a search and iterates over the result
-        self.assertEqual(len(myapp.get_search_results(q="fish")), 3)
+        assert len(myapp.get_search_results(q="fish")) == 3
 
-Mock has many other ways with which you can configure and control its behaviour.
+With pytest, the built-in ``monkeypatch`` fixture is often simpler for
+replacing attributes and environment variables, and the
+`pytest-mock <https://pytest-mock.readthedocs.io/>`_ plugin wraps
+``unittest.mock`` in a fixture.
 
-    `mock <https://docs.python.org/3/library/unittest.mock.html>`_
+    `unittest.mock <https://docs.python.org/3/library/unittest.mock.html>`_

@@ -144,7 +144,9 @@ Five functions are created; instead all of them just multiply ``x`` by 4.
 
 Python's closures are *late binding*.
 This means that the values of variables used in closures are looked
-up at the time the inner function is called.
+up at the time the inner function is called. Real Python's
+`guide to closures <https://realpython.com/python-closure/>`_ covers how
+closures capture variables in more depth.
 
 Here, whenever *any* of the returned functions are called, the value of ``i``
 is looked up in the surrounding scope at call time. By then, the loop has
@@ -203,68 +205,45 @@ where they can cause hiccups.
 Bytecode (.pyc) Files Everywhere!
 *********************************
 
-By default, when executing Python code from files, the Python interpreter
-will automatically write a bytecode version of that file to disk, e.g.
-``module.pyc``.
+When Python imports a module, it caches a compiled bytecode version of it in
+a ``__pycache__`` directory next to the source file, for example
+``__pycache__/module.cpython-315.pyc``. The next import can skip compiling
+and load the cached file instead.
 
-These ``.pyc`` files should not be checked into your source code repositories.
-
-Theoretically, this behavior is on by default for performance reasons.
-Without these bytecode files, Python would re-generate the bytecode
-every time the file is loaded.
-
-
-Disabling Bytecode (.pyc) Files
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Luckily, the process of generating the bytecode is extremely fast, and isn't
-something you need to worry about while developing your code.
-
-Those files are annoying, so let's get rid of them!
-
-::
-
-    $ export PYTHONDONTWRITEBYTECODE=1
-
-With the ``$PYTHONDONTWRITEBYTECODE`` environment variable set, Python will
-no longer write these files to disk, and your development environment will
-remain nice and clean.
-
-I recommend setting this environment variable in your ``~/.profile``.
-
-Removing Bytecode (.pyc) Files
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Here's nice trick for removing all of these files, if they already exist::
-
-    $ find . -type f -name "*.py[co]" -delete -or -type d -name "__pycache__" -delete
-
-Run that from the root directory of your project, and all ``.pyc`` files
-will suddenly vanish. Much better.
+These files are harmless and Python keeps them up to date by itself, but they
+should never be checked into your source code repository.
 
 .. _version_control_ignores:
 
 Version Control Ignores
 ~~~~~~~~~~~~~~~~~~~~~~~
 
-If you still need the ``.pyc`` files for performance reasons, you can always add them
-to the ignore files of your version control repositories. Popular version control
-systems have the ability to use wildcards defined in a file to apply special
-rules.
-
-An ignore file will make sure the matching files don't get checked into the repository.
-Git_ uses ``.gitignore`` while Mercurial_ uses ``.hgignore``.
-
-.. _Git: https://git-scm.com/
-.. _Mercurial: https://www.mercurial-scm.org/
-
-At the minimum your ignore files should look like this.
+Tell your version control system to ignore them. With Git_, add these lines
+to a ``.gitignore`` file at the root of your repository:
 
 ::
 
-    syntax:glob   # This line is not needed for .gitignore files.
-    *.py[cod]     # Will match .pyc, .pyo and .pyd files.
-    __pycache__/  # Exclude the whole folder
+    __pycache__/
+    *.py[cod]
+    .venv/
 
-You may wish to include more files and directories depending on your needs.
-The next time you commit to the repository, these files will not be included.
+The last line keeps your :ref:`virtual environment <virtualenvironments-ref>`
+out of the repository too. ``uv init`` writes a ``.gitignore`` like this for
+you, and GitHub's `Python .gitignore template
+<https://github.com/github/gitignore/blob/main/Python.gitignore>`_ is a good
+starting point for anything more.
+
+.. _Git: https://git-scm.com/
+
+Removing Bytecode (.pyc) Files
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+If you want to clean them up, for example before packaging a release by
+hand, run this from the root of your project::
+
+    $ find . -type d -name "__pycache__" -prune -exec rm -rf {} +
+
+If you'd rather Python never write them at all, set the
+``PYTHONDONTWRITEBYTECODE`` environment variable to ``1``. There's rarely a
+reason to: they make imports faster and stay out of your way once they're
+ignored.
