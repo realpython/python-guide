@@ -1,7 +1,7 @@
 :orphan: This article should not be added to a toctree for now
 
 .. meta::
-   :description: How to install Python 3 on macOS with Homebrew, along with setuptools, pip, and virtual environments.
+   :description: How to install Python 3 on macOS with the python.org installer, Homebrew, or uv, and avoid the system Python.
 
 .. _install3-osx:
 
@@ -12,130 +12,81 @@ Installing Python 3 on macOS
 
 .. image:: /_static/photos/34435689480_2e6f358510_k_d.jpg
 
-**macOS comes with Python 2.7 out of the box between versions 10.8 and 12.3.**
+macOS doesn't include a usable Python out of the box anymore. The
+``python3`` command in a fresh install is a stub that offers to install
+Apple's Command Line Tools, which come with a Python 3 that Apple controls
+and updates on its own schedule. It's fine for a quick script, but not for
+development: it's usually behind the `current Python release
+<https://www.python.org/downloads/macos/>`_, and you can't upgrade it.
 
-If your macOS version is between the above versions,
-you do not need to install or configure anything else to use Python 2. These
-instructions document the installation of Python 3.
-
-The version of Python that ships with macOS is great for learning, but it's not
-good for development. The version shipped with macOS may be out of date from the
-`official current Python release <https://www.python.org/downloads/macos/>`_,
-which is considered the stable production version.
+Install your own Python 3 with one of the options below. If you just want
+the quickest route, :ref:`uv <installation>` works on macOS too.
 
 
-**************
-Doing it Right
-**************
+*************************************
+Option 1: The python.org Installer
+*************************************
 
-Let's install a real version of Python.
+Download the latest macOS installer from
+`python.org <https://www.python.org/downloads/macos/>`_ and run it. It
+installs a universal build that runs natively on both Apple silicon and Intel
+Macs, and adds ``python3`` and ``pip3`` to your ``PATH``.
 
-Before installing Python, you'll need to install GCC. GCC can be obtained
-by downloading `Xcode <https://developer.apple.com/xcode/>`_, the smaller
-`Command Line Tools <https://developer.apple.com/download/>`_ (must have an
-Apple account) or the even smaller `OSX-GCC-Installer <https://github.com/kennethreitz/osx-gcc-installer#readme>`_
-package.
+When it finishes, double-click **Install Certificates.command** in the
+``/Applications/Python 3.x`` folder it opens. That sets up the SSL root
+certificates Python needs to make HTTPS requests.
 
-.. note::
-    If you already have Xcode installed, do not install OSX-GCC-Installer.
-    In combination, the software can cause issues that are difficult to
-    diagnose.
+This is the simplest choice if you don't otherwise use a package manager.
 
-.. note::
-    If you perform a fresh install of Xcode, you will also need to add the
-    commandline tools by running ``xcode-select --install`` on the terminal.
 
-While macOS comes with a large number of Unix utilities, those familiar with
-Linux systems will notice one key component missing: a package manager.
-`Homebrew <https://brew.sh>`_ fills this void.
+*******************
+Option 2: Homebrew
+*******************
 
-To `install Homebrew <https://brew.sh/#install>`_, open :file:`Terminal` or
-your favorite macOS terminal emulator and run
-
-.. code-block:: console
-
-    $ /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install.sh)"
-
-The script will explain what changes it will make and prompt you before the
-installation begins.
-Once you've installed Homebrew, insert the Homebrew directory at the top
-of your :envvar:`PATH` environment variable. You can do this by adding the following
-line at the bottom of your :file:`~/.profile` file
-
-.. code-block:: console
-
-    export PATH="/usr/local/opt/python/libexec/bin:$PATH"
-
-If you have macOS 10.12 (Sierra) or older use this line instead
-
-.. code-block:: console
-
-    export PATH=/usr/local/bin:/usr/local/sbin:$PATH
-
-Now, we can install Python 3:
+If you already use `Homebrew <https://brew.sh>`_, install Python with it:
 
 .. code-block:: console
 
     $ brew install python
 
-This will take a minute or two.
+Homebrew's Python is upgraded along with everything else when you run
+``brew upgrade``. That's convenient, but it also means a minor-version bump
+(say, from 3.14 to 3.15) can arrive unannounced and break existing virtual
+environments. Recreate them when that happens; they're disposable.
 
-***
-Pip
-***
+Homebrew marks its Python as externally managed, so ``pip install`` outside a
+virtual environment is refused. That's on purpose: install project packages
+into a :ref:`virtual environment <virtualenvironments-ref>`, and command line
+tools with ``uv tool install`` or ``pipx``.
 
-Homebrew installs ``pip`` pointing to the Homebrew'd Python 3 for you.
+To install Homebrew itself, see the instructions at `brew.sh
+<https://brew.sh>`_.
 
 
 *********************
 Working with Python 3
 *********************
 
-At this point, you have the system Python 2.7 available, potentially the
-Homebrew version of Python 2 installed, and the Homebrew
-version of Python 3 as well.
+On macOS, the command is ``python3``, not ``python``:
 
 .. code-block:: console
 
-    $ python
+    $ python3 --version
+    Python 3.x.y
 
-will launch the Homebrew-installed Python 3 interpreter.
-
-.. code-block:: console
-
-    $ python2
-
-will launch the Homebrew-installed Python 2 interpreter (if any).
-
-.. code-block:: console
-
-    $ python3
-
-will launch the Homebrew-installed Python 3 interpreter.
-
-If the Homebrew version of Python 2 is installed then ``pip2`` will point to Python 2.
-If the Homebrew version of Python 3 is installed then ``pip`` will point to Python 3.
-
-The rest of the guide will assume that ``python`` references Python 3.
-
-.. code-block:: console
-
-    # Do I have a Python 3 installed?
-    $ python --version
-    Python 3.7.1 # Success!
+Inside an activated virtual environment, ``python`` and ``pip`` work too and
+point to the environment's interpreter. If ``python3`` still reports Apple's
+version, check that the new install comes first on your ``PATH``
+(``which -a python3`` lists every match in order).
 
 
 ********************
 Virtual Environments
 ********************
 
-The next step is to set up a virtual environment for each project, so you can
-install dependencies without them clashing.
-
-A virtual environment keeps the dependencies required by different projects
-in separate places. It solves the "Project X depends on version 1.x but
-Project Y needs 4.x" dilemma, and keeps your global site-packages directory
-clean and manageable.
+Whichever way you installed Python, the next step is to set up a virtual
+environment for each project, so you can install dependencies without them
+clashing.
 
 So, onward! To the :ref:`Virtual Environments <virtualenvironments-ref>` docs!
 
