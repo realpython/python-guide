@@ -153,6 +153,9 @@ MIT licensed.
 IDEs
 ::::
 
+Real Python's `guide to Python IDEs and code editors <https://realpython.com/python-ides-code-editors-guide/>`_
+compares the popular options in more depth.
+
 PyCharm / IntelliJ IDEA
 -----------------------
 

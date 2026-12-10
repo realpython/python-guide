@@ -66,6 +66,7 @@ Example
 
 There are more examples of the Pillow library in the
 `Pillow tutorial <https://pillow.readthedocs.io/en/stable/handbook/tutorial.html>`_.
+Real Python also has a `tutorial on image processing with Pillow <https://realpython.com/image-processing-with-the-python-pillow-library/>`_.
 
 
 ***************************

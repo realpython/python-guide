@@ -194,6 +194,8 @@ PyInstaller
 ~~~~~~~~~~~
 
 PyInstaller can be used to build Unix executables and windowed apps on macOS 10.6 (Snow Leopard) or newer.
+For a full walkthrough, including common pitfalls, see Real Python's
+`PyInstaller tutorial <https://realpython.com/pyinstaller-python/>`_.
 
 To install PyInstaller, use pip:
 

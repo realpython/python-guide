@@ -8,6 +8,9 @@ Interfacing with C/C++ Libraries
 
 .. image:: /_static/photos/34725951345_c8f5959a2e_k_d.jpg
 
+Real Python's `overview of Python bindings <https://realpython.com/python-bindings-overview/>`_
+compares ctypes, CFFI, PyBind11 and Cython with worked examples.
+
 
 ****************************
 C Foreign Function Interface

@@ -30,6 +30,8 @@ SQLAlchemy
 `SQLAlchemy <https://www.sqlalchemy.org/>`_ is a commonly used database toolkit.
 Unlike many database libraries it not only provides an ORM layer but also a
 generalized API for writing database-agnostic code without SQL.
+Real Python's `guide to SQLite and SQLAlchemy <https://realpython.com/python-sqlite-sqlalchemy/>`_
+shows both in action.
 
 .. code-block:: console
 

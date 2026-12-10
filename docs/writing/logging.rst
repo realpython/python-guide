@@ -12,6 +12,8 @@ Logging
 The :mod:`logging` module has been a part of Python's Standard Library since
 version 2.3.  It is succinctly described in :pep:`282`.  The documentation
 is notoriously hard to read, except for the `basic logging tutorial`_.
+Real Python's `guide to logging in Python <https://realpython.com/python-logging/>`_
+is another readable way in.
 
 As an alternative, `loguru <https://github.com/Delgan/loguru>`_ provides an approach for logging, nearly as simple as using a simple ``print`` statement.
 

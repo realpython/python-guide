@@ -165,6 +165,8 @@ It includes tools and utilities for security and authentication (including OAuth
 tokens), a dependency injection system, automatic generation of interactive API
 documentation, and other features.
 
+To try it out, follow Real Python's `introduction to FastAPI <https://realpython.com/get-started-with-fastapi/>`_.
+
 
 ***********
 Web Servers
@@ -318,7 +320,9 @@ dynamic content to the template engine, and to the templates themselves.
 - It is often necessary to mix JavaScript templates with
   HTML templates. A sane approach to this design is to isolate
   the parts where the HTML template passes some variable content
-  to the JavaScript code.
+  to the JavaScript code. If you're picking up JavaScript for this, RealJS
+  teaches `JavaScript for Pythonistas <https://realjs.com/tutorials/py/>`_
+  through side-by-side comparisons with the Python you already know.
 
 
 
