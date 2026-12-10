@@ -27,6 +27,13 @@ If you're using another version of Ubuntu (e.g. the latest LTS release) or you w
     $ sudo apt-get update
     $ sudo apt-get install python3.8
 
+.. note::
+    The deadsnakes PPA is maintained by volunteers, not by Canonical or the
+    Python core team, and its description says there's no guarantee of timely
+    security updates. It's fine for development machines. For production
+    servers, prefer the Python that ships with your distribution, or build and
+    patch your own.
+
 If you are using other Linux distribution, chances are you already have Python 3
 pre-installed as well. If not, use your distribution's package manager.
 For example on Fedora, you would use `dnf`:
