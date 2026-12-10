@@ -22,6 +22,26 @@ div.body { background: var(--bg); color: var(--fg); }
 div.document, div.footer { width: min(1100px, 100%); }
 div.body h1, div.body h2, div.body h3, div.body h4 { color: var(--fg); }
 div.body h1 { font-size: 2.4em; margin-top: 0.4em; }
+
+/* Type scale and rhythm. Headings get more space above than below so each
+   one sits with the text it introduces, and the steps between levels are
+   clear (alabaster's h2 and h3 were only 30.6px vs 25.5px). Body text is
+   capped at about 80 characters a line; it ran to ~100 on wide screens. */
+div.bodywrapper div.body { max-width: 680px; }
+div.body h1, div.body h2, div.body h3, div.body h4 { line-height: 1.25; }
+div.body h1 { margin-bottom: 0.5em; }
+div.body h2 { font-size: 1.75em; margin: 2.2em 0 0.5em; }
+div.body h3 { font-size: 1.35em; margin: 1.9em 0 0.45em; }
+div.body h4 { font-size: 1.12em; margin: 1.6em 0 0.4em; font-weight: 600; }
+div.body h1 + h2, div.body h2 + h3, div.body h3 + h4,
+div.body section:first-child > h2:first-child { margin-top: 0.8em; }
+div.body p { margin: 0 0 1.1em; }
+div.body ul, div.body ol { margin: 0 0 1.1em; padding-left: 1.4em; }
+div.body li { margin-bottom: 0.35em; }
+div.body li > p { margin-bottom: 0.35em; }
+div.body li > ul, div.body li > ol { margin: 0.35em 0 0; }
+div.body div.highlight, div.body div.admonition, div.body blockquote { margin: 0 0 1.3em; }
+div.body blockquote { margin-left: 1.4em; }
 div.body p, div.body dd, div.body li { line-height: 1.6; }
 
 /* Text wrapping: balanced headings, no orphaned last words in body text
@@ -163,6 +183,8 @@ div.body table.docutils { display: block; overflow-x: auto; max-width: 100%; }
   div.sphinxsidebarwrapper { padding: 0; }
   div.sphinxsidebar p.book-cover img { max-width: 240px; }
   div.body h1 { font-size: 2em; }
+  div.body pre { font-size: 13.5px; }
+  div.body h2 { margin-top: 1.8em; }
   div.footer { display: block; }
 }
 
@@ -313,8 +335,8 @@ div.body table.docutils { display: block; overflow-x: auto; max-width: 100%; }
 .pagetoc-rail-head { display: flex; align-items: baseline; justify-content: space-between; }
 
 @media screen and (min-width: 1280px) {
-  div.document, div.footer { width: min(1320px, 100%); }
-  div.bodywrapper.has-rail { display: grid; grid-template-columns: minmax(0, 1fr) 210px; column-gap: 36px; align-items: start; }
+  div.document, div.footer { width: min(1260px, 100%); }
+  div.bodywrapper.has-rail { display: grid; grid-template-columns: minmax(0, 740px) 210px; column-gap: 56px; align-items: start; }
   div.bodywrapper.has-rail > div.body { grid-column: 1; }
   div.bodywrapper.has-rail > .pagetoc-rail { grid-column: 2; grid-row: 1 / span 3; position: sticky; top: 24px; max-height: calc(100vh - 48px); overflow-y: auto; margin-top: 140px; }
 }
