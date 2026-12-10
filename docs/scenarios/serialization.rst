@@ -234,4 +234,4 @@ Protobuf
 
 If you're looking for a serialization module that has support in multiple
 languages, Google's `Protobuf
-<https://developers.google.com/protocol-buffers>`_ library is an option.
+<https://protobuf.dev/>`_ library is an option.

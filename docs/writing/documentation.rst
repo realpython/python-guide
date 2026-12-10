@@ -85,7 +85,7 @@ structured and easily readable documentation for your project.
     Sphinx_ and is hosted on `Read The Docs`_
 
 .. _Sphinx: https://www.sphinx-doc.org
-.. _Read The Docs: http://readthedocs.org
+.. _Read The Docs: https://readthedocs.org
 
 .. _restructuredtext-ref:
 
@@ -98,9 +98,9 @@ Markdown, but with all the optional extensions built in.
 The `reStructuredText Primer`_ and the `reStructuredText Quick
 Reference`_ should help you familiarize yourself with its syntax.
 
-.. _reStructuredText: http://docutils.sourceforge.net/rst.html
+.. _reStructuredText: https://docutils.sourceforge.io/rst.html
 .. _reStructuredText Primer: https://www.sphinx-doc.org/en/master/usage/restructuredtext/basics.html
-.. _reStructuredText Quick Reference: http://docutils.sourceforge.net/docs/user/rst/quickref.html
+.. _reStructuredText Quick Reference: https://docutils.sourceforge.io/docs/user/rst/quickref.html
 
 
 *************************
@@ -252,9 +252,9 @@ do.
 
 For further reading on docstrings, feel free to consult :pep:`257`
 
-.. _thomas-cokelaer.info: http://thomas-cokelaer.info/tutorials/sphinx/docstring_python.html
+.. _thomas-cokelaer.info: https://thomas-cokelaer.info/tutorials/sphinx/docstring_python.html
 .. _sphinx.ext.napoleon: https://sphinxcontrib-napoleon.readthedocs.io/
-.. _`NumPy style`: http://sphinxcontrib-napoleon.readthedocs.io/en/latest/example_numpy.html
+.. _`NumPy style`: https://sphinxcontrib-napoleon.readthedocs.io/en/latest/example_numpy.html
 
 
 ***********
@@ -269,7 +269,7 @@ Pycco_
     side-by-side HTML code and documentation.
 
 .. _Pycco: https://pycco-docs.github.io/pycco/
-.. _Docco: http://jashkenas.github.com/docco
+.. _Docco: https://ashkenas.com/docco/
 
 Ronn_
     Ronn builds Unix manuals. It converts human readable textfiles to roff
@@ -280,13 +280,13 @@ Ronn_
 Epydoc_
     Epydoc is discontinued. Use :ref:`sphinx-ref` instead.
 
-.. _Epydoc: http://epydoc.sourceforge.net
+.. _Epydoc: https://epydoc.sourceforge.net/
 
 MkDocs_
     MkDocs is a fast and simple static site generator that's geared towards
     building project documentation with Markdown.
 
-.. _MkDocs: http://www.mkdocs.org/
+.. _MkDocs: https://www.mkdocs.org/
 
 *************************
 Code Documentation Advice

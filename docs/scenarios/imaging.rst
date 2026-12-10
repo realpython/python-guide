@@ -16,12 +16,12 @@ A brief description of both is given below.
 Python Imaging Library
 **********************
 
-The `Python Imaging Library <http://www.pythonware.com/products/pil/>`_, or PIL
+The `Python Imaging Library <https://www.pythonware.com/products/pil/>`_, or PIL
 for short, is one of the core libraries for image manipulation in Python. Unfortunately,
 its development has stagnated, with its last release in 2009.
 
 Luckily for you, there's an actively-developed fork of PIL called
-`Pillow <http://python-pillow.github.io/>`_ -- it's easier to install, runs on
+`Pillow <https://python-pillow.org/>`_ -- it's easier to install, runs on
 all major operating systems, and supports Python 3.
 
 Installation
@@ -29,7 +29,7 @@ Installation
 
 Before installing Pillow, you'll have to install Pillow's prerequisites. Find
 the instructions for your platform in the
-`Pillow installation instructions <https://pillow.readthedocs.io/en/3.0.0/installation.html>`_.
+`Pillow installation instructions <https://pillow.readthedocs.io/en/stable/installation/basic-installation.html>`_.
 
 After that, it's straightforward:
 
@@ -78,7 +78,7 @@ Installation
 
 In Python, image processing using OpenCV is implemented using the ``cv2`` and
 ``NumPy`` modules.  The `installation instructions for OpenCV
-<http://docs.opencv.org/2.4/doc/tutorials/introduction/table_of_content_introduction/table_of_content_introduction.html#table-of-content-introduction>`_
+<https://docs.opencv.org/2.4/doc/tutorials/introduction/table_of_content_introduction/table_of_content_introduction.html#table-of-content-introduction>`_
 should guide you through configuring the project for yourself.
 
 NumPy can be downloaded from the Python Package Index(PyPI):

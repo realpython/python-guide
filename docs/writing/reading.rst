@@ -19,7 +19,7 @@ reading. Each of these projects is a paragon of Python coding.
 - `Howdoi <https://github.com/gleitz/howdoi>`_
   Howdoi is a code search tool, written in Python.
 
-- `Flask <https://github.com/mitsuhiko/flask>`_
+- `Flask <https://github.com/pallets/flask>`_
   Flask is a microframework for Python based on Werkzeug and Jinja2.
   It's intended for getting started very quickly and was developed with
   best intentions in mind.
@@ -31,7 +31,7 @@ reading. Each of these projects is a paragon of Python coding.
   Additionally, it features an API for implementing custom collectors
   for gathering metrics from almost any source.
 
-- `Werkzeug <https://github.com/mitsuhiko/werkzeug>`_
+- `Werkzeug <https://github.com/pallets/werkzeug>`_
   Werkzeug started as a simple collection of various utilities for WSGI
   applications and has become one of the most advanced WSGI utility modules.
   It includes a powerful debugger, full-featured request and response objects,

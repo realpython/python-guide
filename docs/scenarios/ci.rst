@@ -13,7 +13,7 @@ Continuous Integration
 Why?
 ****
 
-Martin Fowler, who first wrote about `Continuous Integration <http://martinfowler.com/articles/continuousIntegration.html>`_
+Martin Fowler, who first wrote about `Continuous Integration <https://martinfowler.com/articles/continuousIntegration.html>`_
 (short: CI) together with Kent Beck, describes CI as follows:
 
     Continuous Integration is a software development practice where members of
@@ -29,14 +29,14 @@ Martin Fowler, who first wrote about `Continuous Integration <http://martinfowle
 Jenkins
 *******
 
-`Jenkins CI <http://jenkins-ci.org>`_ is an extensible Continuous Integration engine. Use it.
+`Jenkins CI <https://www.jenkins.io/>`_ is an extensible Continuous Integration engine. Use it.
 
 
 ********
 Buildbot
 ********
 
-`Buildbot <http://docs.buildbot.net/current/>`_ is a Python system to
+`Buildbot <https://docs.buildbot.net/current/>`_ is a Python system to
 automate the compile/test cycle to validate code changes.
 
 
@@ -61,7 +61,7 @@ which provides the following features:
 Travis-CI
 *********
 
-`Travis-CI <https://travis-ci.org/>`_ is a distributed CI server which builds
+`Travis-CI <https://www.travis-ci.com/>`_ is a distributed CI server which builds
 tests for open source projects for free. It provides multiple workers to run
 Python tests on and seamlessly integrates with GitHub. You can even have it
 comment on your Pull Requests whether this particular changeset breaks the
@@ -90,7 +90,7 @@ lot more options you can enable, like notifications, before and after steps,
 and much more. The `Travis-CI docs <https://docs.travis-ci.com/user/languages/python/>`_
 explain all of these options, and are very thorough.
 
-In order to activate testing for your project, go to `the Travis-CI site <https://travis-ci.org/>`_
+In order to activate testing for your project, go to `the Travis-CI site <https://www.travis-ci.com/>`_
 and login with your GitHub account. Then activate your project in your
 profile settings and you're ready to go. From now on, your project's tests
 will be run on every push to GitHub.

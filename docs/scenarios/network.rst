@@ -10,19 +10,19 @@ Networking
 Twisted
 *******
 
-`Twisted <https://twistedmatrix.com/trac/>`_ is an event-driven networking
+`Twisted <https://twisted.org/>`_ is an event-driven networking
 engine. It can be used to build applications around many different networking
 protocols, including HTTP servers and clients, applications using SMTP, POP3,
 IMAP, or SSH protocols, instant messaging,
-and `much more <https://twistedmatrix.com/trac/wiki/Documentation>`_.
+and `much more <https://docs.twisted.org/>`_.
 
 
 *****
 PyZMQ
 *****
 
-`PyZMQ <https://zeromq.github.com/pyzmq/>`_ is the Python binding for
-`ZeroMQ <http://zeromq.org/>`_, which is a high-performance asynchronous
+`PyZMQ <https://pyzmq.readthedocs.io/>`_ is the Python binding for
+`ZeroMQ <https://zeromq.org/>`_, which is a high-performance asynchronous
 messaging library. One great advantage of ZeroMQ is that it can be used for
 message queuing without a message broker. The basic patterns for this are:
 
@@ -34,13 +34,13 @@ message queuing without a message broker. The basic patterns for this are:
   can have multiple steps and loops. This is a parallel task distribution
   and collection pattern.
 
-For a quick start, read the `ZeroMQ guide <http://zguide.zeromq.org/page:all>`_.
+For a quick start, read the `ZeroMQ guide <https://zguide.zeromq.org/>`_.
 
 
 ******
 gevent
 ******
 
-`gevent <http://www.gevent.org/>`_ is a coroutine-based Python networking
+`gevent <https://www.gevent.org/>`_ is a coroutine-based Python networking
 library that uses greenlets to provide a high-level synchronous API on top of
 the libev event loop.

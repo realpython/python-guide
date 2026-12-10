@@ -13,13 +13,12 @@ Alphabetical list of GUI Applications.
 Camelot
 *******
 
-`Camelot <http://www.python-camelot.com>`_ provides components for building
+Camelot provides components for building
 applications on top of Python, SQLAlchemy, and Qt.  It is inspired by the Django
 admin interface.
 
-The main resource for information is the website:
-http://www.python-camelot.com
-and the mailing list https://groups.google.com/forum/#!forum/project-camelot.
+The main resource for information is the mailing list
+https://groups.google.com/forum/#!forum/project-camelot.
 
 
 *****
@@ -45,14 +44,14 @@ bindings which gives access to the entire GNOME software platform. It is fully
 compatible with GTK+ 3. Here is a tutorial to get started with `Python GTK+ 3
 Tutorial <https://python-gtk-3-tutorial.readthedocs.io/en/latest/>`_.
 
-`API Reference <http://lazka.github.io/pgi-docs/>`_
+`API Reference <https://lazka.github.io/pgi-docs/>`_
 
 
 ****
 Kivy
 ****
 
-`Kivy <http://kivy.org>`_ is a Python library for development of multi-touch
+`Kivy <https://kivy.org/>`_ is a Python library for development of multi-touch
 enabled media rich applications. The aim is to allow for quick and easy
 interaction design and rapid prototyping, while making your code reusable and
 deployable.
@@ -64,7 +63,7 @@ and so on.
 Kivy is actively being developed by a community and is free to use. It operates
 on all major platforms (Linux, OS X, Windows, Android).
 
-The main resource for information is the website: http://kivy.org
+The main resource for information is the website: https://kivy.org/
 
 
 ******
@@ -81,13 +80,13 @@ PySide
 PySide is a Python binding of the cross-platform GUI toolkit Qt.
 The package name depends on the major Qt version (`PySide` for Qt4,
 `PySide2` for Qt5, and `PySide6` for Qt6).
-This set of bindings is developed by `The Qt Company <https://qt.io>`_.
+This set of bindings is developed by `The Qt Company <https://www.qt.io/>`_.
 
 .. code-block:: console
 
   $ pip install pyside6
 
-https://pyside.org
+https://doc.qt.io/qtforpython-6/
 
 
 ****
@@ -98,7 +97,7 @@ PyQt
 
 PyQt provides Python bindings for the Qt Framework (see below).
 
-http://www.riverbankcomputing.co.uk/software/pyqt/download
+https://riverbankcomputing.com/software/pyqt/download
 
 
 ***************************************
@@ -110,14 +109,14 @@ framework. It allows the exact same Python web application source code to be
 executed as a standalone desktop application.
 
 
-The main website: `pyjs <http://pyjs.org/>`_.
+The main website: `pyjs <https://pyjs.org/>`_.
 
 
 **
 Qt
 **
 
-`Qt <http://qt-project.org/>`_ is a cross-platform application framework that is
+`Qt <https://www.qt.io/>`_ is a cross-platform application framework that is
 widely used for developing software with a GUI but can also be used for non-GUI
 applications.
 
@@ -166,8 +165,8 @@ and Macintosh systems. Starting with the 8.0 release, Tk offers native look and
 feel on all platforms.
 
 There's a good multi-language Tk tutorial with Python examples at `TkDocs
-<http://www.tkdocs.com/tutorial/index.html>`_. There's more information
-available on the `Python Wiki <http://wiki.python.org/moin/TkInter>`_.
+<https://www.tkdocs.com/tutorial/index.html>`_. There's more information
+available on the `Python Wiki <https://docs.python.org/3/library/tkinter.html>`_.
 
 
 ********

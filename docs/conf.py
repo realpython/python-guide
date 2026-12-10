@@ -110,8 +110,24 @@ linkcheck_timeout = 20
 linkcheck_retries = 2
 linkcheck_workers = 10
 linkcheck_ignore = [
-    # Rate-limits or blocks automated clients.
-    r'https://(www\.)?amazon\.com/.*',
+    # These sites block or rate-limit automated clients, so they report
+    # 403/429 even though the pages work in a browser.
+    r'https?://(www\.)?amazon\.com/.*',
+    r'https://(www\.)?(stackoverflow|softwareengineering\.stackexchange)\.com/.*',
+    r'https://stackoverflow\.com/.*',
+    r'https://(www\.)?reddit\.com/.*',
+    r'https://(www\.)?oreilly\.com/.*',
+    r'https://(www\.)?packtpub\.com/.*',
+    r'https://(www\.)?cambridge\.org/.*',
+    r'https://(www\.)?npmjs\.com/.*',
+    r'https://(www\.)?mathworks\.com/.*',
+    r'https://[a-z0-9.-]*sourceforge\.(net|io)/.*',
+    r'https://(www\.)?pythonjobshq\.com.*',
+    r'https://web\.archive\.org/.*',
+    # Unreachable from GitHub Actions runners, but fine in a browser.
+    r'https://dev\.gnupg\.org/.*',
+    r'https://(www\.)?emacswiki\.org/.*',
+    r'https://macromates\.com/.*',
 ]
 linkcheck_anchors_ignore_for_url = [
     # GitHub renders README anchors client-side.

@@ -12,7 +12,7 @@ Furthermore, people can't contribute to your code unless you tell them what
 rules to play by. Choosing a license is complicated, so here are some pointers:
 
 Open source. There are plenty of `open source licenses
-<http://opensource.org/licenses/alphabetical>`_ available to choose
+<https://opensource.org/licenses>`_ available to choose
 from.
 
 In general, these licenses tend to fall into one of two categories:
@@ -30,7 +30,7 @@ The latter are less permissive in the sense that they don't permit
 someone to add code to the software and distribute it without also
 including the source code for their changes.
 
-To help you choose one for your project, there's a `license chooser <http://choosealicense.com/>`_;
+To help you choose one for your project, there's a `license chooser <https://choosealicense.com/>`_;
 **use it**.
 
 **More Permissive**
@@ -54,4 +54,4 @@ To help you choose one for your project, there's a `license chooser <http://choo
 
 A good overview of licenses with explanations of what one can, cannot,
 and must do using a particular software can be found at
-`tl;drLegal <https://tldrlegal.com/>`_.
+`tl;drLegal <https://www.tldrlegal.com/>`_.

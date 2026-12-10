@@ -19,22 +19,22 @@ The SciPy stack consists of a bunch of core helper packages used in data science
 
 The Stack consists of the following packages (link to documentation given):
 
-1. `NumPy <http://www.numpy.org/>`_
-2. `SciPy library <https://www.scipy.org/>`_
-3. `Matplotlib <http://matplotlib.org/>`_
+1. `NumPy <https://numpy.org/>`_
+2. `SciPy library <https://scipy.org/>`_
+3. `Matplotlib <https://matplotlib.org/>`_
 4. `IPython <https://ipython.org/>`_
-5. `pandas <http://pandas.pydata.org/>`_
-6. `Sympy <http://www.sympy.org/en/index.html>`_
-7. `nose <http://nose.readthedocs.io/en/latest/>`_
+5. `pandas <https://pandas.pydata.org/>`_
+6. `Sympy <https://www.sympy.org/en/index.html>`_
+7. `nose <https://nose.readthedocs.io/en/latest/>`_
 
 The stack also comes with Python bundled in, but has been excluded from the above list.
 
 Installation
 ~~~~~~~~~~~~
 
-For installing the full stack, or individual packages, you can refer to the instructions given `here <https://www.scipy.org/install.html>`_.
+For installing the full stack, or individual packages, you can refer to the instructions given `here <https://scipy.org/install/>`_.
 
-**NB:** `Anaconda <https://www.continuum.io/anaconda-overview>`_ is highly preferred and recommended for installing and maintaining data science packages seamlessly.
+**NB:** `Anaconda <https://www.anaconda.com/>`_ is highly preferred and recommended for installing and maintaining data science packages seamlessly.
 
 
 ************
@@ -60,12 +60,12 @@ Through conda:
 
 	conda install scikit-learn
 
-scikit-learn also comes shipped with Anaconda (mentioned above). For more installation instructions, refer to `this link <http://scikit-learn.org/stable/install.html>`_.
+scikit-learn also comes shipped with Anaconda (mentioned above). For more installation instructions, refer to `this link <https://scikit-learn.org/stable/install.html>`_.
 
 Example
 ~~~~~~~
 
-For this example, we train a simple classifier on the `Iris dataset <http://en.wikipedia.org/wiki/Iris_flower_data_set>`_, which comes bundled in with scikit-learn.
+For this example, we train a simple classifier on the `Iris dataset <https://en.wikipedia.org/wiki/Iris_flower_data_set>`_, which comes bundled in with scikit-learn.
 
 The dataset takes four features of flowers: sepal length, sepal width, petal length, and petal width, and classifies them into three flower species (labels): setosa, versicolor, or virginica. The labels have been represented as numbers in the dataset: 0 (setosa), 1 (versicolor), and 2 (virginica).
 
@@ -122,4 +122,4 @@ Since we're splitting randomly and the classifier trains on every iteration, the
 
 The first line contains the labels (i.e. flower species) of the testing data as predicted by our classifier, and the second line contains the actual flower species as given in the dataset. We thus get an accuracy of 100% this time.
 
-More on scikit-learn can be read in the `documentation <http://scikit-learn.org/stable/user_guide.html>`_.
+More on scikit-learn can be read in the `documentation <https://scikit-learn.org/stable/user_guide.html>`_.

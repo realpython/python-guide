@@ -85,13 +85,13 @@ SuperTab
 SuperTab_ is a small Vim plugin that makes code completion more convenient by
 using ``<Tab>`` key or any other customized keys.
 
-.. _indent: http://www.vim.org/scripts/script.php?script_id=974
-.. _syntax: http://www.vim.org/scripts/script.php?script_id=790
-.. _Pyflakes: http://pypi.org/project/pyflakes/
+.. _indent: https://www.vim.org/scripts/script.php?script_id=974
+.. _syntax: https://www.vim.org/scripts/script.php?script_id=790
+.. _Pyflakes: https://pypi.org/project/pyflakes/
 .. _pycodestyle: https://pypi.org/project/pycodestyle/
 .. _syntastic: https://github.com/vim-syntastic/syntastic
 .. _Python-mode: https://github.com/python-mode/python-mode
-.. _SuperTab: http://www.vim.org/scripts/script.php?script_id=1643
+.. _SuperTab: https://www.vim.org/scripts/script.php?script_id=1643
 .. _vim-flake8: https://github.com/nvie/vim-flake8
 
 Emacs
@@ -108,7 +108,7 @@ Emacs user is `Python Programming in Emacs`_ at EmacsWiki.
 TextMate
 --------
 
-    `TextMate <http://macromates.com/>`_ brings Apple's approach to operating
+    `TextMate <https://macromates.com/>`_ brings Apple's approach to operating
     systems into the world of text editors. By bridging Unix underpinnings and
     GUI, TextMate cherry-picks the best of both worlds to the benefit of expert
     scripters and novice users alike.
@@ -116,7 +116,7 @@ TextMate
 Sublime Text
 ------------
 
-    `Sublime Text <http://www.sublimetext.com/>`_ is a sophisticated text
+    `Sublime Text <https://www.sublimetext.com/>`_ is a sophisticated text
     editor for code, markup, and prose. You'll love the slick user interface,
     extraordinary features, and amazing performance.
 
@@ -153,17 +153,17 @@ IDEs
 PyCharm / IntelliJ IDEA
 -----------------------
 
-`PyCharm <http://www.jetbrains.com/pycharm/>`_ is developed by JetBrains, also
+`PyCharm <https://www.jetbrains.com/pycharm/>`_ is developed by JetBrains, also
 known for IntelliJ IDEA. Both share the same code base and most of PyCharm's
 features can be brought to IntelliJ with the free
-`Python Plug-In <https://plugins.jetbrains.com/plugin/?idea&pluginId=631>`_.  There are two
+`Python Plug-In <https://plugins.jetbrains.com/plugin/631-python>`_.  There are two
 versions of PyCharm: Professional Edition (Free 30-day trial) and Community
 Edition (Apache 2.0 License) with fewer features.
 
 
 Enthought Canopy
 ----------------
-`Enthought Canopy <https://www.enthought.com/product/canopy/>`_ is a Python
+`Enthought Canopy <https://web.archive.org/web/2020/https://www.enthought.com/product/canopy/>`_ is a Python
 IDE which is focused towards Scientists and Engineers as it provides pre
 installed libraries for data analysis.
 
@@ -171,13 +171,13 @@ Eclipse
 -------
 
 The most popular Eclipse plugin for Python development is Aptana's
-`PyDev <https://pydev.org>`_.
+`PyDev <https://www.pydev.org/>`_.
 
 
 Komodo IDE
 ----------
 
-`Komodo IDE <https://www.activestate.com/products/komodo-ide/>`_ is developed by
+`Komodo IDE <https://web.archive.org/web/2021/https://www.activestate.com/products/komodo-ide/>`_ is developed by
 ActiveState and is a commercial IDE for Windows, Mac, and Linux.
 `KomodoEdit <https://github.com/Komodo/KomodoEdit>`_ is the open source
 alternative.
@@ -188,8 +188,8 @@ Spyder
 
 `Spyder <https://github.com/spyder-ide/spyder>`_ is an IDE specifically geared
 toward working with scientific Python libraries (namely
-`SciPy <https://www.scipy.org/>`_). It includes integration with pyflakes_,
-`pylint <https://www.logilab.org/857>`_ and
+`SciPy <https://scipy.org/>`_). It includes integration with pyflakes_,
+`pylint <https://pylint.readthedocs.io/>`_ and
 `rope <https://github.com/python-rope/rope>`_.
 
 Spyder is open source (free), offers code completion, syntax highlighting,
@@ -199,7 +199,7 @@ a class and function browser, and object inspection.
 WingIDE
 -------
 
-`WingIDE <http://wingware.com/>`_ is a Python specific IDE. It runs on Linux,
+`WingIDE <https://wingware.com/>`_ is a Python specific IDE. It runs on Linux,
 Windows, and Mac (as an X11 application, which frustrates some Mac users).
 
 WingIDE offers code completion, syntax highlighting, source browser, graphical
@@ -209,7 +209,7 @@ debugger and support for version control systems.
 NINJA-IDE
 ---------
 
-`NINJA-IDE <http://www.ninja-ide.org/>`_ (from the recursive acronym: "Ninja-IDE
+`NINJA-IDE <https://ninja-ide.org/>`_ (from the recursive acronym: "Ninja-IDE
 Is Not Just Another IDE") is a cross-platform IDE, specially designed to build
 Python applications, and runs on Linux/X11, Mac OS X, and Windows desktop
 operating systems. Installers for these platforms can be downloaded from the
@@ -223,7 +223,7 @@ in Python and Qt. The source files can be downloaded from
 Eric (The Eric Python IDE)
 --------------------------
 
-`Eric <http://eric-ide.python-projects.org/>`_ is a full featured Python IDE
+`Eric <https://eric-ide.python-projects.org/>`_ is a full featured Python IDE
 offering source code autocompletion, syntax highlighting, support for version
 control systems, Python 3 support, integrated web browser, python shell,
 integrated debugger, and a flexible plug-in system. Written in Python, it is

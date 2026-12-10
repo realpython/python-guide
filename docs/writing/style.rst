@@ -124,7 +124,7 @@ possibilities are better avoided without any strong reason to not follow the
 syntax that is the closest to the function definition:
 ``send('Hello', 'World', cc='Cthulhu', bcc='God')``.
 
-As a side note, following the `YAGNI <http://en.wikipedia.org/wiki/You_ain't_gonna_need_it>`_
+As a side note, following the `YAGNI <https://en.wikipedia.org/wiki/You_ain't_gonna_need_it>`_
 principle, it is often harder to remove an optional argument (and its logic
 inside the function) that was added "just in case" and is seemingly never used,
 than to add a new optional argument and its logic when needed.
@@ -270,7 +270,7 @@ Idioms
 ******
 
 A programming idiom, put simply, is a *way* to write code. The notion of
-programming idioms is discussed amply at `c2 <http://c2.com/cgi/wiki?ProgrammingIdiom>`_
+programming idioms is discussed amply at `c2 <https://c2.com/cgi/wiki?ProgrammingIdiom>`_
 and at `Stack Overflow <https://stackoverflow.com/questions/302459/what-is-a-programming-idiom>`_.
 
 Idiomatic Python code is often referred to as being *Pythonic*.
@@ -461,7 +461,7 @@ PEP 8
 *****
 
 :pep:`8` is the de facto code style guide for Python. A high quality,
-easy-to-read version of PEP 8 is also available at `pep8.org <http://pep8.org/>`_.
+easy-to-read version of PEP 8 is also available at `pep8.org <https://pep8.org/>`_.
 
 This is highly recommended reading. The entire Python community does their
 best to adhere to the guidelines laid out within this document. Some project
@@ -594,7 +594,7 @@ Check if a variable equals a constant
 
 You don't need to explicitly compare a value to True, or None, or 0 -- you can
 just add it to the if statement. See `Truth Value Testing
-<http://docs.python.org/library/stdtypes.html#truth-value-testing>`_ for a
+<https://docs.python.org/3/library/stdtypes.html#truth-value-testing>`_ for a
 list of what is considered false.
 
 **Bad**:
@@ -656,11 +656,11 @@ Short Ways to Manipulate Lists
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 `List comprehensions
-<http://docs.python.org/tutorial/datastructures.html#list-comprehensions>`_
+<https://docs.python.org/3/tutorial/datastructures.html#list-comprehensions>`_
 provides a powerful, concise way to work with lists.
 
 `Generator expressions
-<http://docs.python.org/tutorial/classes.html#generator-expressions>`_
+<https://docs.python.org/3/tutorial/classes.html#generator-expressions>`_
 follows almost the same syntax as list comprehensions but return a generator
 instead of a list.
 

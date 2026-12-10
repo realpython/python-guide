@@ -14,7 +14,7 @@ C Foreign Function Interface
 mechanism for interfacing with C from both CPython and PyPy. It supports two
 modes: an inline `ABI <https://stackoverflow.com/questions/2171177/what-is-an-application-binary-interface-abi>`_ compatibility mode (example provided below), which allows
 you to dynamically load and run functions from executable modules (essentially
-exposing the same functionality as `LoadLibrary <https://docs.microsoft.com/en-us/windows/desktop/api/libloaderapi/nf-libloaderapi-loadlibrarya>`_ or `dlopen <https://www.tldp.org/HOWTO/C++-dlopen/index.html>`_), and an API mode,
+exposing the same functionality as `LoadLibrary <https://learn.microsoft.com/en-us/windows/win32/api/libloaderapi/nf-libloaderapi-loadlibrarya>`_ or `dlopen <https://www.tldp.org/HOWTO/C++-dlopen/index.html>`_), and an API mode,
 which allows you to build C extension modules.
 
 ABI Interaction
@@ -77,7 +77,7 @@ Struct Equivalents
 SWIG
 ****
 
-`SWIG <http://www.swig.org>`_, though not strictly Python focused (it supports a
+`SWIG <https://www.swig.org>`_, though not strictly Python focused (it supports a
 large number of scripting languages), is a tool for generating bindings for
 interpreted languages from C/C++ header files. It is extremely simple to use:
 the consumer simply needs to define an interface file (detailed in the
@@ -134,7 +134,7 @@ Example: Overloading __repr__
 Boost.Python
 ************
 
-`Boost.Python <http://www.boost.org/doc/libs/1_59_0/libs/python/doc/>`_
+`Boost.Python <https://www.boost.org/doc/libs/1_59_0/libs/python/doc/>`_
 requires a bit more manual work to expose C++ object functionality, but
 it is capable of providing all the same features SWIG does and then some,
 to include providing wrappers to access PyObjects in C++, extracting SWIG

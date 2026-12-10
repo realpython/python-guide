@@ -62,11 +62,11 @@ to make it possible to build complex, database-backed web applications quickly,
 while encouraging best practices in code written using it.
 
 Django has a large and active community, and many pre-built `re-usable
-modules <http://djangopackages.com/>`_ that can be incorporated into a new
+modules <https://djangopackages.org/>`_ that can be incorporated into a new
 project as-is, or customized to fit your needs.
 
 There are annual Django conferences `in the United States
-<http://djangocon.us>`_, `Europe <http://djangocon.eu>`_, and `Australia <http://djangocon.com.au>`_.
+<https://djangocon.us/>`_, `Europe <https://djangocon.eu>`_, and `Australia <https://djangocon.com.au/>`_.
 
 The majority of new Python web applications today are built with Django.
 
@@ -112,7 +112,7 @@ These responders receive intuitive request and response objects.
 Tornado
 --------
 
-`Tornado <http://www.tornadoweb.org/>`_ is an asynchronous web framework
+`Tornado <https://www.tornadoweb.org/>`_ is an asynchronous web framework
 for Python that has its own event loop. This allows it to natively support
 WebSockets, for example. Well-written Tornado applications are known to
 have excellent performance characteristics.
@@ -150,8 +150,8 @@ FastAPI
 `FastAPI <https://fastapi.tiangolo.com>`_ is a modern web framework for building
 APIs with Python 3.6+.
 
-It has very high performance as it is based on `Starlette <https://www.starlette.io>`_
-and `Pydantic <https://pydantic-docs.helpmanual.io>`_.
+It has very high performance as it is based on `Starlette <https://github.com/encode/starlette>`_
+and `Pydantic <https://docs.pydantic.dev/>`_.
 
 FastAPI takes advantage of standard Python type declarations in function parameters
 to declare request parameters and bodies, perform data conversion (serialization,
@@ -172,7 +172,7 @@ Web Servers
 Nginx
 -----
 
-`Nginx <http://nginx.org/>`_ (pronounced "engine-x") is a web server and
+`Nginx <https://nginx.org/>`_ (pronounced "engine-x") is a web server and
 reverse-proxy for HTTP, SMTP, and other protocols. It is known for its
 high performance, relative simplicity, and compatibility with many
 application servers (like WSGI servers). It also includes handy features
@@ -321,7 +321,7 @@ dynamic content to the template engine, and to the templates themselves.
 
 Jinja2
 ------
-`Jinja2 <http://jinja.pocoo.org/>`_ is a very well-regarded template engine.
+`Jinja2 <https://jinja.palletsprojects.com/>`_ is a very well-regarded template engine.
 
 It uses a text-based template language and can thus be used to generate any
 type of markup, not just HTML. It allows customization of filters, tags, tests,
@@ -503,10 +503,10 @@ Being from the Pyramid world, Chameleon is not widely used.
 Mako
 ----
 
-`Mako <http://www.makotemplates.org/>`_ is a template language that compiles to Python
+`Mako <https://www.makotemplates.org/>`_ is a template language that compiles to Python
 for maximum performance. Its syntax and API are borrowed from the best parts of other
 templating languages like Django and Jinja2 templates. It is the default template
-language included with the `Pylons and Pyramid <http://www.pylonsproject.org/>`_ web
+language included with the `Pylons and Pyramid <https://www.pylonsproject.org/>`_ web
 frameworks.
 
 An example template in Mako looks like:
@@ -542,4 +542,4 @@ Mako is well respected within the Python web community.
 
 .. rubric:: References
 
-.. [1] `Benchmark of Python WSGI Servers <http://nichol.as/benchmark-of-python-web-servers>`_
+.. [1] `Benchmark of Python WSGI Servers <https://web.archive.org/web/2018/http://nichol.as/benchmark-of-python-web-servers>`_

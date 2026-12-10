@@ -59,10 +59,10 @@ becoming intimately familiar with every nook and cranny. The layout is important
 Sample Repository
 :::::::::::::::::
 
-**tl;dr**: This is what `Kenneth Reitz recommended in 2013 <https://kennethreitz.org/essays/2013/repository_structure_and_python>`__.
+**tl;dr**: This is what `Kenneth Reitz recommended in 2013 <https://kennethreitz.org/essays/2013-01-repository_structure_and_python>`__.
 
 This repository is `available on
-GitHub <https://github.com/kennethreitz/samplemod>`__.
+GitHub <https://github.com/navdeep-G/samplemod>`__.
 
 ::
 
@@ -122,7 +122,7 @@ the source code itself. The full license text and copyright claims
 should exist in this file.
 
 If you aren't sure which license you should use for your project, check
-out `choosealicense.com <http://choosealicense.com>`_.
+out `choosealicense.com <https://choosealicense.com/>`_.
 
 Of course, you are also free to publish code without a license, but this
 would prevent many people from potentially using or contributing to your code.
@@ -394,7 +394,7 @@ will interfere with the way Python looks for modules.
 
 In the case of `my.spam.py` Python expects to find a :file:`spam.py` file in a
 folder named :file:`my` which is not the case. There is an
-`example <http://docs.python.org/tutorial/modules.html#packages>`_ of how the
+`example <https://docs.python.org/3/tutorial/modules.html#packages>`_ of how the
 dot notation should be used in the Python docs.
 
 If you like, you could name your module :file:`my_spam.py`, but even our trusty
@@ -923,5 +923,5 @@ Runners
 Further Reading
 ***************
 
-- http://docs.python.org/3/library/
+- https://docs.python.org/3/library/
 - https://diveintopython3.net/

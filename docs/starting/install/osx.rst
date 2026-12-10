@@ -21,7 +21,7 @@ it much easier for you to install and manage other third-party Python libraries.
 
 The version of Python that ships with OS X is great for learning, but it's not
 good for development. The version shipped with OS X may be out of date from the
-`official current Python release <https://www.python.org/downloads/mac-osx/>`_,
+`official current Python release <https://www.python.org/downloads/macos/>`_,
 which is considered the stable production version.
 
 
@@ -105,7 +105,7 @@ capability to your own Python software with very little work.
 
 ``pip`` is a tool for easily installing and managing Python packages,
 that is recommended over ``easy_install``. It is superior to ``easy_install``
-in `several ways <https://python-packaging-user-guide.readthedocs.io/pip_easy_install/#pip-vs-easy-install>`_,
+in several ways,
 and is actively maintained.
 
 .. code-block:: console
@@ -130,5 +130,5 @@ To start using this and see more information: :ref:`Virtual Environments <virtua
 
 --------------------------------
 
-This page is a remixed version of `another guide <https://www.stuartellis.name/articles/python-development-windows/>`_,
+This page is a remixed version of `another guide <https://web.archive.org/web/2019/https://www.stuartellis.name/articles/python-development-windows/>`_,
 which is available under the same license.

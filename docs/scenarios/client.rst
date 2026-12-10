@@ -29,7 +29,7 @@ pooling are 100% automatic, powered by urllib3, which is embedded within
 Requests.
 
 - `Documentation <https://requests.readthedocs.io/en/latest/>`_
-- `PyPi <http://pypi.org/project/requests>`_
+- `PyPi <https://pypi.org/project/requests>`_
 - `GitHub <https://github.com/kennethreitz/requests>`_
 
 
@@ -56,5 +56,5 @@ programming language and is built on the Open Telecom Platform framework for
 clustering and failover. Client libraries to interface with the broker are
 available for all major programming languages.
 
-- `Homepage <http://www.rabbitmq.com/>`_
+- `Homepage <https://www.rabbitmq.com/>`_
 - `GitHub Organization <https://github.com/rabbitmq?page=1>`_

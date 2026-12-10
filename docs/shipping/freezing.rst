@@ -145,9 +145,9 @@ py2exe
 
 Prerequisite is to install :ref:`Python on Windows <install-windows>`. The last release of py2exe is from the year 2014. There is not active development.
 
-1. Download and install http://sourceforge.net/projects/py2exe/files/py2exe/
+1. Download and install https://github.com/py2exe/py2exe/releases
 
-2. Write :file:`setup.py` (`List of configuration options <http://www.py2exe.org/index.cgi/ListOfOptions>`_):
+2. Write :file:`setup.py` (`List of configuration options <https://py2exe.org/index.cgi/ListOfOptions/>`_):
 
 .. code-block:: python
 
@@ -158,7 +158,7 @@ Prerequisite is to install :ref:`Python on Windows <install-windows>`. The last 
         windows=[{'script': 'foobar.py'}],
     )
 
-3. (Optionally) `include icon <http://www.py2exe.org/index.cgi/CustomIcons>`_
+3. (Optionally) `include icon <https://py2exe.org/index.cgi/CustomIcons/>`_
 
 4. (Optionally) `one-file mode <https://stackoverflow.com/questions/112698/py2exe-generate-single-executable-file#113014>`_
 
@@ -168,14 +168,14 @@ Prerequisite is to install :ref:`Python on Windows <install-windows>`. The last 
 
    $ python setup.py py2exe
 
-6. Provide the Microsoft Visual C++ runtime DLL. Two options: `globally install dll on target machine <https://www.microsoft.com/en-us/download/details.aspx?id=29>`_ or `distribute dll alongside with .exe <http://www.py2exe.org/index.cgi/Tutorial#Step52>`_.
+6. Provide the Microsoft Visual C++ runtime DLL. Two options: `globally install dll on target machine <https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist>`_ or `distribute dll alongside with .exe <https://www.py2exe.org/index.cgi/Tutorial>`_.
 
 PyInstaller
 ~~~~~~~~~~~
 
 Prerequisite is to have installed :ref:`Python, Setuptools and pywin32 dependency on Windows <install-windows>`.
 
-- `Most basic tutorial <http://bojan-komazec.blogspot.com/2011/08/how-to-create-windows-executable-from.html>`_
+- `Most basic tutorial <https://bojan-komazec.blogspot.com/2011/08/how-to-create-windows-executable-from.html>`_
 - `Manual <https://pyinstaller.readthedocs.io/en/stable/>`_
 
 
@@ -212,7 +212,7 @@ This creates:
 
 all in the same folder as :code:`script.py`. PyInstaller puts all the Python libraries used in :code:`script.py` into the :code:`dist` folder, so when distributing the executable, distribute the whole :code:`dist` folder.
 
-The :code:`script.spec` file can be edited to `customise the build <http://pythonhosted.org/PyInstaller/#spec-file-operation>`_, with options such as:
+The :code:`script.spec` file can be edited to `customise the build <https://pyinstaller.org/en/stable/spec-files.html>`_, with options such as:
 
 - bundling data files with the executable
 - including run-time libraries (:code:`.dll` or :code:`.so` files) that PyInstaller can't infer automatically
@@ -230,9 +230,9 @@ To create a standalone windowed OS X application, use the :code:`--windowed` opt
 
  $ pyinstaller --windowed script.spec
 
-This creates a :code:`script.app` in the :code:`dist` folder. Make sure to use GUI packages in your Python code, like `PyQt <https://riverbankcomputing.com/software/pyqt/intro>`_ or `PySide <http://wiki.qt.io/About-PySide>`_, to control the graphical parts of the app.
+This creates a :code:`script.app` in the :code:`dist` folder. Make sure to use GUI packages in your Python code, like `PyQt <https://riverbankcomputing.com/software/pyqt/intro>`_ or `PySide <https://wiki.qt.io/About-PySide>`_, to control the graphical parts of the app.
 
-There are several options in :code:`script.spec` related to Mac OS X app bundles `here <http://pythonhosted.org/PyInstaller/spec-files.html#spec-file-options-for-a-mac-os-x-bundle>`_. For example, to specify an icon for the app, use the :code:`icon=\path\to\icon.icns` option.
+There are several options in :code:`script.spec` related to Mac OS X app bundles `here <https://pyinstaller.org/en/stable/spec-files.html#spec-file-options-for-a-macos-bundle>`_. For example, to specify an icon for the app, use the :code:`icon=\path\to\icon.icns` option.
 
 
 *****

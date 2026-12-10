@@ -6,7 +6,7 @@ Introduction
 
 .. image:: /_static/photos/34725946825_0f85497e60_k_d.jpg
 
-From the `official Python website <http://python.org/about/>`_:
+From the `official Python website <https://www.python.org/about/>`_:
 
 Python is a general-purpose, high-level programming language similar
 to Tcl, Perl, Ruby, Scheme, or Java. Some of its main key features
@@ -23,7 +23,7 @@ include:
 
   Python is sometimes described with the words "batteries included"
   because of its extensive
-  `standard library <http://docs.python.org/library/>`_, which includes
+  `standard library <https://docs.python.org/3/library/>`_, which includes
   modules for regular expressions, file IO, fraction handling,
   object serialization, and much more.
 
@@ -37,10 +37,10 @@ include:
 
 * **integration with other systems**
 
-  Python can integrate with `Java libraries <http://www.jython.org>`_,
+  Python can integrate with `Java libraries <https://www.jython.org/>`_,
   enabling it to be used with the rich Java environment that corporate
   programmers are used to. It can also be
-  `extended by C or C++ modules <http://docs.python.org/extending/>`_
+  `extended by C or C++ modules <https://docs.python.org/3/extending/>`_
   when speed is of the essence.
 
 * **ubiquity on computers**
