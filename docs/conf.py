@@ -52,9 +52,12 @@ html_theme_options = {
     'github_banner': True,
     'show_related': False,
     'note_bg': '#FFF59C',
+    'page_width': '1100px',
+    'sidebar_width': '240px',
 }
 html_title = "The Hitchhiker's Guide to Python"
 html_static_path = ['_static']
+html_css_files = ['guide.css']
 html_show_sourcelink = False
 html_show_sphinx = False
 
