@@ -562,6 +562,27 @@ A python file can be formatted with:
 Adding the ``--diff`` flag provides the code modification for review without
 direct application.
 
+**Ruff**
+
+`Ruff <https://docs.astral.sh/ruff/>`_ is a fast linter and formatter that
+covers the checks of pycodestyle, Pyflakes, isort, and many other tools in a
+single program. Its formatter is designed as a drop-in replacement for black.
+Install it and run it like this:
+
+.. code-block:: console
+
+    $ pip install ruff
+    $ ruff check .
+    $ ruff format .
+
+**Running checks automatically**
+
+To make sure formatting and linting happen on every commit, you can use
+`pre-commit <https://pre-commit.com/>`_. List the tools you want in a
+:file:`.pre-commit-config.yaml` file at the root of your repository, then run
+``pre-commit install`` once. From then on, the configured hooks run before
+each commit and stop it if the code doesn't pass.
+
 ***********
 Conventions
 ***********
