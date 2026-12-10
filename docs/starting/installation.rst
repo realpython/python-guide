@@ -39,7 +39,8 @@ On Windows, in PowerShell:
 
 .. code-block:: ps1con
 
-    PS> powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
+    PS> powershell -ExecutionPolicy ByPass `
+    >>     -c "irm https://astral.sh/uv/install.ps1 | iex"
 
 Then install the latest Python:
 

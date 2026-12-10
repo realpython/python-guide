@@ -50,5 +50,6 @@ You can also convert the following to JSON:
         'titles': ['BDFL', 'Developer'],
     }
 
-    print(json.dumps(d))
-    '{"first_name": "Guido", "last_name": "Rossum", "titles": ["BDFL", "Developer"]}'
+    json.dumps(d)
+    # '{"first_name": "Guido", "second_name": "Rossum",
+    #   "titles": ["BDFL", "Developer"]}'

@@ -69,7 +69,7 @@ div.highlight, pre {
   border: 1px solid var(--code-border);
   border-radius: 6px;
 }
-div.highlight pre { border: 0; background: transparent; padding: 12px 16px; overflow-x: auto; line-height: 1.45; }
+div.highlight pre { border: 0; background: transparent; padding: 12px 16px; overflow-x: auto; line-height: 1.45; font-size: 13.5px; }
 code.literal, tt { background: var(--code-bg); border-radius: 4px; padding: 0.1em 0.3em; font-size: 0.88em; }
 
 /* Admonitions */

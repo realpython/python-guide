@@ -67,7 +67,8 @@ The repr method in Python takes a single object parameter and returns a printabl
 .. code-block:: python
 
         # input as flat text
-        a =  { "Type" : "A", "field1": "value1", "field2": "value2", "field3": "value3" }
+        a = {"Type": "A", "field1": "value1",
+             "field2": "value2", "field3": "value3"}
 
         # the same input can also be read from a file
         a = open('/tmp/file.py', 'r')

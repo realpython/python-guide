@@ -156,7 +156,8 @@ Externally Linking
 
   .. code-block:: rest
 
-      Read the `Sphinx Tutorial <https://www.sphinx-doc.org/en/master/usage/quickstart.html>`_
+      Read the `Sphinx Tutorial
+      <https://www.sphinx-doc.org/en/master/usage/quickstart.html>`_
 
 * Avoid using labels such as "click here", "this", etc., preferring
   descriptive labels (SEO worthy) instead.
