@@ -106,6 +106,7 @@ This part of the guide focuses on sharing and deploying your Python code.
    shipping/publishing
    shipping/packaging
    shipping/freezing
+   shipping/docker
 
 
 Additional Notes
