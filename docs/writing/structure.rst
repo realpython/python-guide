@@ -827,6 +827,7 @@ compute x + 1, you have to create another integer and give it a name.
 
     x = 6
     x = x + 1  # The new x is another object
+
 One consequence of this difference in behavior is that mutable
 types are not "stable", and therefore cannot be used as dictionary
 keys.
