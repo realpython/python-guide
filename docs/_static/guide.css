@@ -38,6 +38,10 @@ a.headerlink, a.reference.image-reference, p.logo a { border-bottom: none; }
 
 /* Photos at the top of each chapter: softer corners. */
 div.body img { border-radius: 6px; }
+/* Reserve the photo's space before it loads, so the text below doesn't
+   jump down. All chapter photos (docs/_static/photos/*_k_d.jpg) are
+   1024x683; Sphinx copies them to _images/ under the same name. */
+div.body img[src$="_k_d.jpg"] { display: block; width: 100%; height: auto; aspect-ratio: 1024 / 683; background: var(--code-bg); }
 
 /* Code */
 div.highlight, pre {
