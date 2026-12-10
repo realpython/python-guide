@@ -61,7 +61,7 @@ div.body img { border-radius: 6px; }
 /* Reserve the photo's space before it loads, so the text below doesn't
    jump down. All chapter photos (docs/_static/photos/*_k_d.jpg) are
    1024x683; Sphinx copies them to _images/ under the same name. */
-div.body img[src$="_k_d.jpg"] { display: block; width: 100%; height: auto; aspect-ratio: 1024 / 683; background: var(--code-bg); }
+div.body img[src$="_k_d.jpg"] { display: block; width: 100%; height: auto; aspect-ratio: 1024 / 683; background: var(--code-bg); margin: 0 0 1.6em; }
 
 /* Code */
 div.highlight, pre {
