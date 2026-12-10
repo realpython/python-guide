@@ -51,6 +51,8 @@ Recommended: uv
 `npm`_ or Rust's `cargo`_, it plays the same role: one command line tool that
 manages the interpreter, the environment and the dependencies for a project.
 It's also very fast, which makes creating and rebuilding environments cheap.
+For a longer walkthrough of uv's project workflow, see Real Python's
+`guide to managing Python projects with uv <https://realpython.com/python-uv/>`_.
 
 .. _npm: https://www.npmjs.com/
 .. _cargo: https://doc.rust-lang.org/cargo/
@@ -192,7 +194,9 @@ The standard library: venv and pip
 Python has shipped the `venv`_ module since 3.3, and every Python
 installation includes `pip`_. Together they're all you need to work with
 virtual environments, and it's worth knowing how they work even if you use uv
-day to day.
+day to day. Real Python's
+`primer on virtual environments <https://realpython.com/python-virtual-environments-a-primer/>`_
+explains what happens under the hood when you create and activate one.
 
 .. _venv: https://docs.python.org/3/library/venv.html
 .. _pip: https://pip.pypa.io/
