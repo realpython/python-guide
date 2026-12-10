@@ -4,7 +4,6 @@ on:
   schedule:
     - cron: '0 6 * * 1'  # Mondays 06:00 UTC
   workflow_dispatch:
-  pull_request:  # TEMPORARY: to collect results for this PR
 
 permissions:
   contents: read
