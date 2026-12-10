@@ -66,6 +66,7 @@ html_theme_options = {
 html_title = "The Hitchhiker's Guide to Python"
 html_static_path = ['_static']
 html_css_files = ['guide.css']
+html_js_files = [('quicksearch.js', {'defer': 'defer'})]
 html_show_sourcelink = False
 html_show_sphinx = False
 
