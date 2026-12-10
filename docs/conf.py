@@ -67,8 +67,8 @@ html_show_sourcelink = False
 html_show_sphinx = False
 
 html_sidebars = {
-    'index': ['sidebarintro.html', 'searchbox.html'],
-    '**': ['sidebarlogo.html', 'localtoc.html', 'relations.html', 'searchbox.html'],
+    'index': ['sidebarintro.html'],
+    '**': ['sidebarlogo.html', 'pagetoc.html', 'relations.html'],
 }
 
 # Extra variables passed to the HTML templates.

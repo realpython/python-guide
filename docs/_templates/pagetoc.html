@@ -1,0 +1,9 @@
+{#- Per-page table of contents. Replaces alabaster's localtoc.html: the
+    heading says what it is, and the page's own title (the top entry) is
+    hidden in CSS so the list starts with the first section. -#}
+{%- if display_toc %}
+<nav class="pagetoc" aria-labelledby="pagetoc-heading">
+  <h3 id="pagetoc-heading">On this page</h3>
+  {{ toc }}
+</nav>
+{%- endif %}

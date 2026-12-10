@@ -34,7 +34,7 @@ div.body p, div.body li, div.body dd { hyphens: manual; -webkit-hyphens: manual;
 
 a, a:visited { color: var(--link); text-decoration: none; border-bottom: 1px solid color-mix(in srgb, var(--link) 25%, transparent); }
 a:hover { color: var(--link-hover); border-bottom-color: currentColor; }
-a.headerlink, a.reference.image-reference, p.logo a, div.sphinxsidebar a.reference { border-bottom: none; }
+a.headerlink, a.reference.image-reference, p.logo a { border-bottom: none; }
 
 /* Photos at the top of each chapter: softer corners. */
 div.body img { border-radius: 6px; }
@@ -52,10 +52,63 @@ code.literal, tt { background: var(--code-bg); border-radius: 4px; padding: 0.1e
 div.admonition { border-radius: 6px; border: 1px solid var(--rule); }
 div.note { background: var(--note-bg); border-color: var(--note-border); }
 
-/* Sidebar */
-div.sphinxsidebar h3 { font-size: 1.3em; }
-div.sphinxsidebar ul li.toctree-l1 > a { font-size: 1em; }
-div.sphinxsidebar input { border-radius: 4px; border: 1px solid var(--rule); padding: 4px 6px; }
+/* Sidebar
+   One vertical rhythm for every block, no horizontal overflow (that 4px
+   overflow from the old search box gave the sidebar a scrollbar), and no
+   dotted underlines on image links. */
+div.sphinxsidebar { overflow-x: hidden; }
+div.sphinxsidebarwrapper { padding: 18px 0 18px 10px; }
+div.sphinxsidebarwrapper > * { margin-top: 0; margin-bottom: 1.1rem; }
+div.sphinxsidebar h3 { font-size: 1.3em; margin: 1.8rem 0 0.6rem; line-height: 1.25; }
+div.sphinxsidebar p, div.sphinxsidebar li { line-height: 1.5; }
+div.sphinxsidebar p.logo { margin-bottom: 0.9rem; }
+div.sphinxsidebar p.github-button { margin-bottom: 0.9rem; height: 35px; }
+div.sphinxsidebar p.github-button iframe { display: block; }
+div.sphinxsidebar a { border-bottom-color: color-mix(in srgb, currentColor 35%, transparent); }
+div.sphinxsidebar p.logo a, div.sphinxsidebar p.book-cover a,
+div.sphinxsidebar p.book-cover a:hover { border-bottom: none; }
+div.sphinxsidebar p.book-cover img { display: block; width: 100%; height: auto; border-radius: 4px; box-shadow: 0 1px 4px rgb(0 0 0 / 0.18); }
+
+div.sphinxsidebar .sidebar-search { display: block; margin-bottom: 1.1rem; }
+div.sphinxsidebar .sidebar-search input {
+  box-sizing: border-box; width: 100%; margin: 0;
+  font: inherit; font-size: 0.95em;
+  border-radius: 6px; border: 1px solid #cfcfcf; padding: 7px 10px;
+  background: var(--bg); color: var(--fg);
+}
+div.sphinxsidebar .sidebar-search input:focus { outline: 2px solid color-mix(in srgb, var(--link) 45%, transparent); outline-offset: 0; border-color: var(--link); }
+
+div.sphinxsidebar ul { margin: 0; padding: 0; list-style: none; }
+div.sphinxsidebar ul ul { margin: 0.15rem 0 0.15rem 0.9rem; list-style: none; }
+div.sphinxsidebar li { margin: 0 0 0.3rem; }
+div.sphinxsidebar ul ul li { margin-bottom: 0.2rem; }
+
+/* Per-page table of contents ("On this page"). The top entry is the page's
+   own title, so hide it and show its sections at the first level. */
+nav.pagetoc > ul > li > a { display: none; }
+nav.pagetoc > ul > li > ul { margin-left: 0; }
+nav.pagetoc a { border-bottom: none; }
+nav.pagetoc a:hover { border-bottom: 1px solid currentColor; }
+nav.pagetoc ul ul ul { font-size: 0.95em; }
+
+/* The 941-1100px range: alabaster drops the sidebar under the page (in its
+   old dark style) as soon as the window is narrower than page_width. Keep
+   the two-column layout down to the mobile breakpoint instead. */
+@media screen and (min-width: 941px) and (max-width: 1100px) {
+  body { padding: 20px 24px; }
+  div.document { width: 100%; margin: 0; }
+  div.documentwrapper { float: left; width: 100%; background: transparent; }
+  div.bodywrapper { margin: 0 0 0 250px; }
+  div.body { padding: 0 0 0 24px; }
+  div.sphinxsidebar {
+    float: left; width: 240px; margin: 0 0 0 -100%; padding: 0;
+    background: transparent; color: inherit; font-size: 14px;
+  }
+  div.sphinxsidebar h3, div.sphinxsidebar h4, div.sphinxsidebar p, div.sphinxsidebar h3 a { color: var(--fg); }
+  div.sphinxsidebar a { color: var(--link); }
+  div.sphinxsidebar p.logo { display: block; }
+  div.footer { display: block; width: 100%; }
+}
 
 /* Wide tables scroll instead of overflowing */
 div.body table.docutils { display: block; overflow-x: auto; max-width: 100%; }
@@ -75,6 +128,8 @@ div.body table.docutils { display: block; overflow-x: auto; max-width: 100%; }
   div.sphinxsidebar p.logo { display: block; text-align: center; }
   div.sphinxsidebar p.logo img { max-width: 160px; }
   div.sphinxsidebar li { padding: 4px 0; }
+  div.sphinxsidebarwrapper { padding: 0; }
+  div.sphinxsidebar p.book-cover img { max-width: 240px; }
   div.body h1 { font-size: 2em; }
   div.footer { display: block; }
 }
@@ -106,7 +161,8 @@ div.body table.docutils { display: block; overflow-x: auto; max-width: 100%; }
   hr { border-color: var(--rule); }
   table.docutils td, table.docutils th { border-color: var(--rule); }
   .highlight .hll { background-color: #2d333b; }
-  div.sphinxsidebar input, #doc_search {
+  div.sphinxsidebar .sidebar-search input { border-color: #4a4b52; }
+  div.sphinxsidebar input {
     background: #23242a; color: var(--fg); border: 1px solid var(--rule);
   }
   table.docutils, table.docutils td, table.docutils th { background: var(--bg); color: var(--fg); }
