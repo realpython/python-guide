@@ -1,3 +1,6 @@
+.. meta::
+   :description: An introduction to Python and to The Hitchhiker's Guide to Python: what the language offers and what this opinionated guide covers.
+
 
 
 ############

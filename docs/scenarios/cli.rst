@@ -1,3 +1,6 @@
+.. meta::
+   :description: Build command-line applications in Python with libraries like Click, docopt, Plac, Cliff, Cement, and Python Fire.
+
 
 #########################
 Command-line Applications

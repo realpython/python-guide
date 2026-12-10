@@ -1,5 +1,8 @@
 :orphan: This article should not be added to a toctree for now
 
+.. meta::
+   :description: How to install Python 3 on macOS with Homebrew, along with setuptools, pip, and virtual environments.
+
 .. _install3-osx:
 
 
@@ -89,7 +92,7 @@ Working with Python 3
 *********************
 
 At this point, you have the system Python 2.7 available, potentially the
-:ref:`Homebrew version of Python 2 <install-osx>` installed, and the Homebrew
+Homebrew version of Python 2 installed, and the Homebrew
 version of Python 3 as well.
 
 .. code-block:: console

@@ -1,3 +1,6 @@
+.. meta::
+   :description: Test your Python code with unittest, doctest, pytest, Hypothesis, tox, and mock, plus the basics of writing good tests.
+
 
 
 #################

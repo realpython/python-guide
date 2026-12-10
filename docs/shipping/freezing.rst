@@ -1,3 +1,6 @@
+.. meta::
+   :description: Freeze Python code into standalone executables for Windows, macOS, and Linux, and compare freezing tools like PyInstaller and cx_Freeze.
+
 .. _freezing-your-code-ref:
 
 
@@ -97,7 +100,7 @@ Windows
 bbFreeze
 ~~~~~~~~
 
-Prerequisite is to install :ref:`Python, Setuptools and pywin32 dependency on Windows <install-windows>`.
+Prerequisite is to install :ref:`Python, Setuptools and pywin32 dependency on Windows <install3-windows>`.
 
 1. Install :code:`bbfreeze`:
 
@@ -143,7 +146,7 @@ resides.
 py2exe
 ~~~~~~
 
-Prerequisite is to install :ref:`Python on Windows <install-windows>`. The last release of py2exe is from the year 2014. There is not active development.
+Prerequisite is to install :ref:`Python on Windows <install3-windows>`. The last release of py2exe is from the year 2014. There is not active development.
 
 1. Download and install https://github.com/py2exe/py2exe/releases
 
@@ -173,7 +176,7 @@ Prerequisite is to install :ref:`Python on Windows <install-windows>`. The last 
 PyInstaller
 ~~~~~~~~~~~
 
-Prerequisite is to have installed :ref:`Python, Setuptools and pywin32 dependency on Windows <install-windows>`.
+Prerequisite is to have installed :ref:`Python, Setuptools and pywin32 dependency on Windows <install3-windows>`.
 
 - `Most basic tutorial <https://bojan-komazec.blogspot.com/2011/08/how-to-create-windows-executable-from.html>`_
 - `Manual <https://pyinstaller.readthedocs.io/en/stable/>`_

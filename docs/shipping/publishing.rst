@@ -1,3 +1,6 @@
+.. meta::
+   :description: Publish an open source Python project: create a GitHub repository, add the essential files, and grow the project over time.
+
 .. _publishing-your-code-ref:
 
 

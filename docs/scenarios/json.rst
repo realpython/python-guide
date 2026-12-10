@@ -1,3 +1,6 @@
+.. meta::
+   :description: Parse and generate JSON in Python with the standard library json module, and when to use simplejson.
+
 
 ####
 JSON

@@ -6,6 +6,11 @@ import datetime
 import os
 import re
 import sys
+from xml.sax.saxutils import escape as xml_escape
+
+from docutils import nodes
+from markupsafe import Markup
+from sphinx.transforms.post_transforms import SphinxPostTransform
 
 # Makes flask_theme_support (the Pygments style below) importable.
 sys.path.append(os.path.abspath('_themes'))
@@ -70,7 +75,21 @@ html_sidebars = {
 html_context = {
     # Google Analytics 4 measurement ID, used in _templates/layout.html.
     'ga4_measurement_id': 'G-63YP4B48JR',
+    # Pages that get <meta name="robots" content="noindex"> and are left out
+    # of sitemap.xml. Used by _templates/layout.html and _write_sitemap().
+    'noindex_pages': ('404', 'search', 'genindex'),
 }
+
+# Production URL of the site, used for sitemap.xml.
+SITE_URL = 'https://docs.python-guide.org/'
+
+# Pages that _extra/_redirects sends elsewhere with a 301. They are still
+# built, but must not be listed in sitemap.xml.
+REDIRECTED_PAGES = (
+    'starting/install/osx',
+    'starting/install/win',
+    'starting/install/linux',
+)
 
 # -- PDF (LaTeX) and ePub output, used by the Read the Docs downloads ----------
 
@@ -103,8 +122,72 @@ def _add_page_description(app, pagename, templatename, context, doctree):
         context['page_description'] = match.group('c1') or match.group('c2')
 
 
+def _add_page_title(app, pagename, templatename, context, doctree):
+    """Expose a plain-text ``page_title`` for <title> and og:title.
+
+    The home page uses just the site name instead of repeating it as
+    "<h1> — <site name>".
+    """
+    docstitle = Markup(context.get('docstitle') or '').striptags()
+    if pagename == root_doc or not context.get('title'):
+        context['page_title'] = docstitle
+    else:
+        title = Markup(context['title']).striptags()
+        context['page_title'] = '{} \u2014 {}'.format(title, docstitle)
+
+
+class _DecorativePhotos(SphinxPostTransform):
+    """Give the decorative header photos an empty alt text.
+
+    Without an explicit ``:alt:``, docutils uses the image path as the alt
+    text, so screen readers and image search see "../../_images/3390...jpg".
+    """
+
+    default_priority = 200
+
+    def run(self):
+        for node in self.document.findall(nodes.image):
+            if 'alt' not in node and '_static/photos/' in node['uri']:
+                node['alt'] = ''
+
+
+def _page_url(pagename):
+    """Return the dirhtml URL path of a page, e.g. ``writing/style/``."""
+    if pagename == root_doc:
+        return ''
+    if pagename.endswith('/index'):
+        return pagename[:-len('index')]
+    return pagename + '/'
+
+
+def _write_sitemap(app, exception):
+    """Write sitemap.xml with every indexable page of the HTML build."""
+    if exception or app.builder.format != 'html':
+        return
+    skip = set(app.config.html_context.get('noindex_pages', ()))
+    skip.update(REDIRECTED_PAGES)
+    pages = sorted(
+        name for name in app.env.found_docs
+        if name not in skip
+    )
+    lines = [
+        '<?xml version="1.0" encoding="UTF-8"?>',
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+    ]
+    for name in pages:
+        url = SITE_URL + _page_url(name)
+        lines.append('  <url><loc>{}</loc></url>'.format(xml_escape(url)))
+    lines.append('</urlset>')
+    path = os.path.join(app.outdir, 'sitemap.xml')
+    with open(path, 'w', encoding='utf-8') as f:
+        f.write('\n'.join(lines) + '\n')
+
+
 def setup(app):
     app.connect('html-page-context', _add_page_description)
+    app.connect('html-page-context', _add_page_title)
+    app.connect('build-finished', _write_sitemap)
+    app.add_post_transform(_DecorativePhotos)
 
 
 # -- Link checking (make linkcheck) --------------------------------------------

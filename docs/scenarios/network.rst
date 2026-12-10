@@ -1,3 +1,6 @@
+.. meta::
+   :description: Python libraries for asynchronous and event-driven networking: Twisted, PyZMQ, and gevent.
+
 
 ##########
 Networking

@@ -1,3 +1,6 @@
+.. meta::
+   :description: Serialize Python data to text and binary formats, including CSV, YAML, JSON, XML, pickle, and Protocol Buffers.
+
 
 ##################
 Data Serialization

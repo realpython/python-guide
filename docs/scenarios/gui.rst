@@ -1,3 +1,6 @@
+.. meta::
+   :description: Compare Python GUI frameworks for desktop applications, including Tkinter, PyQt, PySide, Kivy, wxPython, Toga, and PySimpleGUI.
+
 
 ################
 GUI Applications

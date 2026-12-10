@@ -1,3 +1,6 @@
+.. meta::
+   :description: Python libraries for machine learning and data science, including the SciPy stack and scikit-learn, with a worked example.
+
 
 
 ################

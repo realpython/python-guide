@@ -18,11 +18,11 @@ Or, try `searching <https://docs.python-guide.org/search/>`_.
 .. raw:: html
 
     <script>
-    ga('send', {
-        hitType: 'event',
-        eventCategory: 'error',
-        eventAction: '404',
-        eventLabel: document.referrer,
-        nonInteraction: true
+    // Record the broken URL and where the visitor came from in GA4.
+    if (typeof gtag === 'function') {
+      gtag('event', 'page_not_found', {
+        page_location: window.location.href,
+        page_referrer: document.referrer
       });
+    }
     </script>

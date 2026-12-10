@@ -1,3 +1,6 @@
+.. meta::
+   :description: Write network client applications in Python, from HTTP requests with Requests to distributed systems with ZeroMQ and RabbitMQ.
+
 
 ####################
 Network Applications
