@@ -303,7 +303,7 @@ It provides the following features:
 IPython
 -------
 
-`IPython <http://ipython.org/>`_ provides a rich toolkit to help you make the
+`IPython <https://ipython.org/>`__ provides a rich toolkit to help you make the
 most out of using Python interactively. Its main components are:
 
 * Powerful Python shells (terminal- and Qt-based)
@@ -326,7 +326,7 @@ To download and install IPython with all its optional dependencies for the noteb
 BPython
 -------
 
-`bpython <https://bpython-interpreter.org/>`_ is an alternative interface to the
+`bpython <https://bpython-interpreter.org/>`__ is an alternative interface to the
 Python interpreter for Unix-like operating systems. It has the following
 features:
 
