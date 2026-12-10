@@ -142,6 +142,12 @@ html_title = 'The Hitchhiker\'s Guide to Python'
 # so a file named "default.css" will overwrite the builtin "default.css".
 html_static_path = ['_static']
 
+# Extra variables passed to the HTML templates.
+html_context = {
+    # Google Analytics 4 measurement ID, used in _templates/layout.html.
+    'ga4_measurement_id': 'G-63YP4B48JR',
+}
+
 # If not '', a 'Last updated on:' timestamp is inserted at every page bottom,
 # using the given strftime format.
 #html_last_updated_fmt = '%b %d, %Y'
