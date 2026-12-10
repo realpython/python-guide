@@ -157,15 +157,32 @@ class _DecorativePhotos(SphinxPostTransform):
 # Longest code line that fits a code block without a horizontal scrollbar
 # on a desktop screen: the text column is 680px and code is set at 13.5px.
 # Same limit as PEP 8. Longer lines are a build warning, and CI builds with
-# -W, so they fail the build.
+# -W, so they fail the build. Lines that are long only because of a URL
+# (one-line install commands) are allowed.
 CODE_MAX_LINE_LENGTH = 79
+
+
+_URL_RE = re.compile(r'https?://\S+')
+
+
+def _code_line_too_long(line):
+    """Return True if a code line is over the limit for a fixable reason.
+
+    A line that is only long because of a URL is allowed: one-line install
+    commands like ``curl -fsSL https://... | sh`` read worse when wrapped,
+    and readers copy them as they are.
+    """
+    if len(line) <= CODE_MAX_LINE_LENGTH:
+        return False
+    without_urls = _URL_RE.sub('', line)
+    return len(without_urls) > CODE_MAX_LINE_LENGTH
 
 
 def _check_code_line_length(app, doctree):
     """Warn about code block lines longer than CODE_MAX_LINE_LENGTH."""
     for node in doctree.findall(nodes.literal_block):
         for offset, line in enumerate(node.astext().splitlines()):
-            if len(line) > CODE_MAX_LINE_LENGTH:
+            if _code_line_too_long(line):
                 line_no = (node.line or 0) + offset or None
                 logger.warning(
                     'code line is %d characters long (limit %d): %s',
