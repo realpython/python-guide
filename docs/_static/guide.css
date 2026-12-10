@@ -66,8 +66,15 @@ div.sphinxsidebarwrapper > * { margin-top: 0; margin-bottom: 1.1rem; }
 div.sphinxsidebar h3 { font-size: 1.3em; margin: 1.8rem 0 0.6rem; line-height: 1.25; }
 div.sphinxsidebar p, div.sphinxsidebar li { line-height: 1.5; }
 div.sphinxsidebar p.logo { margin-bottom: 0.9rem; }
-div.sphinxsidebar p.github-button { margin-bottom: 0.9rem; height: 35px; }
-div.sphinxsidebar p.github-button iframe { display: block; }
+div.sphinxsidebar p.github-button { margin-bottom: 0.9rem; }
+div.sphinxsidebar p.github-button a {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 6px 12px; border: 1px solid #cfcfcf; border-radius: 6px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  font-size: 14px; font-weight: 600; line-height: 1.2;
+  color: var(--fg) !important; background: color-mix(in srgb, var(--fg) 4%, var(--bg));
+}
+div.sphinxsidebar p.github-button a:hover { border-color: var(--fg); border-bottom-color: var(--fg); }
 div.sphinxsidebar a { border-bottom-color: color-mix(in srgb, currentColor 35%, transparent); }
 div.sphinxsidebar p.logo a, div.sphinxsidebar p.book-cover a,
 div.sphinxsidebar p.book-cover a:hover { border-bottom: none; }
@@ -129,6 +136,12 @@ div.body ul.search li p.context { color: var(--muted); font-size: 0.92em; margin
   div.body span.highlighted { background: #5c4d14; color: #fff3c4; }
 }
 
+/* Long unbroken strings (bare URLs in footnotes, long identifiers) wrap
+   instead of pushing the page wider than a phone screen. */
+div.body p, div.body li, div.body dd, div.body dt, aside.footnote, div.admonition { overflow-wrap: break-word; }
+aside.footnote a, div.body p a.reference.external, div.body p code.literal, div.body li code.literal { overflow-wrap: anywhere; }
+div.body p code.literal span.pre, div.body li code.literal span.pre { white-space: pre-wrap; }
+
 /* Wide tables scroll instead of overflowing */
 div.body table.docutils { display: block; overflow-x: auto; max-width: 100%; }
 
@@ -180,6 +193,7 @@ div.body table.docutils { display: block; overflow-x: auto; max-width: 100%; }
   hr { border-color: var(--rule); }
   table.docutils td, table.docutils th { border-color: var(--rule); }
   .highlight .hll { background-color: #2d333b; }
+  div.sphinxsidebar p.github-button a { border-color: #4a4b52; }
   div.sphinxsidebar .sidebar-search input, div.body form[action=""] input[type="text"] { border-color: #4a4b52; }
   div.body form[action=""] input[type="submit"] { color: #111; }
   div.sphinxsidebar input {
@@ -313,9 +327,10 @@ div.body table.docutils { display: block; overflow-x: auto; max-width: 100%; }
   .pagetoc-rail {
     position: fixed; top: 0; right: 0; bottom: 0; width: min(320px, 86vw); z-index: 30;
     background: var(--bg); padding: 24px 20px; overflow-y: auto;
-    box-shadow: -4px 0 24px rgb(0 0 0 / 0.18); transform: translateX(105%); transition: transform 0.2s ease;
+    box-shadow: -4px 0 24px rgb(0 0 0 / 0.18); transform: translateX(105%); visibility: hidden;
+    transition: transform 0.2s ease, visibility 0s linear 0.2s;
   }
-  .pagetoc-rail.open { transform: none; }
+  .pagetoc-rail.open { transform: none; visibility: visible; transition: transform 0.2s ease; }
   .pagetoc-close {
     display: block; font-size: 24px; line-height: 1; padding: 0 4px; margin: -6px -4px 0 0;
     background: none; border: 0; color: var(--muted); cursor: pointer;
