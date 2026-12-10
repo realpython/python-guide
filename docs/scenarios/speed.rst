@@ -58,7 +58,8 @@ David Beazley has a great `guide`_ on how the GIL operates. He also covers the
 `new GIL`_ in Python 3.2. His results show that maximizing performance in a
 Python application requires a strong understanding of the GIL, how it affects
 your specific application, how many cores you have, and where your application
-bottlenecks are.
+bottlenecks are. Real Python's `explanation of the GIL <https://realpython.com/python-gil/>`_
+is a gentler introduction.
 
 C Extensions
 ------------

@@ -8,6 +8,11 @@ XML parsing
 
 .. image:: /_static/photos/33888714601_a1f7d020a2_k_d.jpg
 
+Python's standard library can parse XML on its own. Real Python's
+`roadmap to XML parsers in Python <https://realpython.com/python-xml-parser/>`_
+compares it with third-party options. The libraries below make common cases
+simpler.
+
 
 ********
 untangle

@@ -33,7 +33,8 @@ Click
 `click <https://click.palletsprojects.com>`_ is a Python package for creating
 command-line interfaces in a composable way with as little code as possible.
 This “Command-Line Interface Creation Kit” is highly configurable but comes
-with good defaults out of the box.
+with good defaults out of the box. Real Python has a
+`tutorial on building command-line interfaces with Click <https://realpython.com/python-click/>`_.
 
 
 ******

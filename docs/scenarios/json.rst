@@ -11,6 +11,9 @@ JSON
 The `json <https://docs.python.org/3/library/json.html>`_ library can parse
 JSON from strings or files. The library parses JSON into a Python dictionary
 or list. It can also convert Python dictionaries or lists into JSON strings.
+Real Python's `guide to working with JSON in Python <https://realpython.com/python-json/>`_
+goes further. If the other end is a browser, RealJS covers
+`JSON on the JavaScript side <https://realjs.com/ref/builtins/json/>`_.
 
 
 ************

@@ -21,7 +21,8 @@ provide their data in comfortable formats such as CSV or JSON.
 This is where web scraping comes in. Web scraping is the practice of using a
 computer program to sift through a web page and gather the data that you need
 in a format most useful to you while at the same time preserving the structure
-of the data.
+of the data. Real Python's `practical introduction to web scraping <https://realpython.com/python-web-scraping-practical-introduction/>`_
+covers the basics in more depth.
 
 
 *****************

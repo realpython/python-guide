@@ -54,7 +54,9 @@ NumPy
 Fortran) for high level mathematical functions. NumPy cleverly overcomes the
 problem of running slower algorithms on Python by using multidimensional arrays
 and functions that operate on arrays. Any algorithm can then be expressed as a
-function on arrays, allowing the algorithms to be run quickly.
+function on arrays, allowing the algorithms to be run quickly. Real Python's
+`NumPy tutorial <https://realpython.com/numpy-tutorial/>`_ is a hands-on
+introduction.
 
 NumPy is part of the SciPy project, and is released as a separate library so
 people who only need the basic requirements can use it without installing the
