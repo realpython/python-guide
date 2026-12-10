@@ -89,8 +89,3 @@ environment for each project, so you can install dependencies without them
 clashing.
 
 So, onward! To the :ref:`Virtual Environments <virtualenvironments-ref>` docs!
-
---------------------------------
-
-This page is a remixed version of `another guide <https://web.archive.org/web/2019/https://www.stuartellis.name/articles/python-development-windows/>`_,
-which is available under the same license.
