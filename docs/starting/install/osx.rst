@@ -60,8 +60,7 @@ your favorite macOS terminal emulator and run
 
 .. code-block:: console
 
-    $ /bin/bash -c "$(curl -fsSL \
-        https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+    $ /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
 
 The script will explain what changes it will make and prompt you before the
 installation begins.

@@ -70,8 +70,7 @@ On Windows, in PowerShell:
 
 .. code-block:: ps1con
 
-    PS> powershell -ExecutionPolicy ByPass `
-    >>     -c "irm https://astral.sh/uv/install.ps1 | iex"
+    PS> powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
 
 You can also install it with Homebrew (``brew install uv``), WinGet
 (``winget install --id=astral-sh.uv -e``) or ``pipx install uv``. See the
