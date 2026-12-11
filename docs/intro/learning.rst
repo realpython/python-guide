@@ -11,6 +11,42 @@ Learning Python
 
 
 ********
+Practice
+********
+
+Reading about Python only gets you so far. You learn it by writing code, so
+pair whatever tutorial or book you pick below with regular practice.
+
+Real Python Coding Exercises and Quizzes
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Many Real Python tutorials and courses come with interactive coding exercises
+that you solve right in the browser, next to the lesson, with instant feedback
+from automated tests. Short quizzes help you check what stuck.
+
+    `Coding exercises <https://realpython.com/coding-exercises/>`_ and
+    `quizzes <https://realpython.com/quizzes/>`_ on Real Python
+
+Exercism
+~~~~~~~~
+
+Exercism's Python track has well over a hundred small exercises that you solve
+on your own machine or in the browser. It's free, and volunteer mentors review
+your solutions and suggest more idiomatic approaches.
+
+    `Exercism Python track <https://exercism.org/tracks/python>`_
+
+Advent of Code
+~~~~~~~~~~~~~~
+
+A set of programming puzzles released every December, one a day. The early
+days are approachable for beginners and the later ones get properly hard.
+Previous years stay online, so you can work through them any time.
+
+    `Advent of Code <https://adventofcode.com/>`_
+
+
+********
 Beginner
 ********
 

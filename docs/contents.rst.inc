@@ -1,7 +1,9 @@
 Getting Started with Python
 ---------------------------
 
-New to Python? Let's properly set up your Python environment:
+New to Python? Start with our list of :doc:`learning resources
+</intro/learning>`, from free tutorials to books and practice exercises.
+Then let's properly set up your Python environment:
 
 - Properly Install Python on your system:
 
