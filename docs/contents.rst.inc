@@ -59,6 +59,7 @@ This part of the guide focuses on the best-practices for writing Python code.
    writing/reading
    writing/documentation
    writing/tests
+   writing/typing
    writing/logging
    writing/gotchas
    writing/license
@@ -105,6 +106,7 @@ This part of the guide focuses on sharing and deploying your Python code.
    shipping/publishing
    shipping/packaging
    shipping/freezing
+   shipping/docker
 
 
 Additional Notes

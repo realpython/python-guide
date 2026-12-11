@@ -26,9 +26,13 @@ quick-start guide to the language.
 Real Python
 ~~~~~~~~~~~
 
-Real Python is a repository of free and in-depth Python tutorials created by a diverse team of professional Python developers. At Real Python you can learn all things Python from the ground up. Everything from the absolute basics of Python, to web development and web scraping, to data visualization, and beyond.
+Real Python publishes in-depth tutorials, video courses and learning paths
+written and reviewed by professional Python developers, from the absolute
+basics to web development, data science and beyond. The tutorials are free to
+read, and many come with quizzes and interactive coding exercises so you can
+check what you've learned.
 
-    `Real Python <https://realpython.com/>`_
+    `Real Python: Start Here <https://realpython.com/start-here/>`_
 
 Python Basics
 ~~~~~~~~~~~~~
@@ -49,11 +53,9 @@ And last it finishes off with the tutorial "How to access MySQL db using Python"
 Learn Python Interactive Tutorial
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Learnpython.org is an easy non-intimidating way to get introduced to Python.
-The website takes the same approach used on the popular
-`Try Ruby <https://try.ruby-lang.org/>`_ website. It has an interactive Python
-interpreter built into the site that allows you to go through the lessons
-without having to install Python locally.
+Learnpython.org is an easy, non-intimidating way to get introduced to Python.
+It has an interactive Python interpreter built into the site that allows you to
+go through the lessons without having to install Python locally.
 
     `Learn Python <https://www.learnpython.org/>`_
 
@@ -64,14 +66,6 @@ If you want a more traditional book, *Python For You and Me* is an excellent
 resource for learning all aspects of the language.
 
     `Python for You and Me <https://pymbook.readthedocs.io/>`_
-
-Learn Python Step by Step
-~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Techbeamers.com provides step-by-step tutorials to teach Python. Each tutorial is supplemented with logically added coding snippets and equips with a follow-up quiz on the subject learned. There is a section for `Python interview questions <https://techbeamers.com/python-interview-questions-programmers/>`_ to help job seekers. You can also read essential `Python tips <https://techbeamers.com/essential-python-tips-tricks-programmers/>`_ and learn `best coding practices <https://techbeamers.com/python-code-optimization-tips-tricks/>`_ for writing quality code. Here, you'll get the right platform to learn Python quickly.
-
-`Learn Python Basic to Advanced <https://techbeamers.com/python-tutorial-step-by-step/>`_
-
 
 Online Python Tutor
 ~~~~~~~~~~~~~~~~~~~
@@ -95,42 +89,23 @@ programs "look like".
     `Invent Your Own Computer Games with Python <https://inventwithpython.com/>`_
 
 
-Hacking Secret Ciphers with Python
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Cracking Codes with Python
+~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 This book teaches Python programming and basic cryptography for absolute
 beginners. The chapters provide the source code for various ciphers, as well
 as programs that can break them.
 
-    `Hacking Secret Ciphers with Python <https://inventwithpython.com/cracking/>`_
+    `Cracking Codes with Python <https://inventwithpython.com/cracking/>`_
 
 
 Learn Python the Hard Way
 ~~~~~~~~~~~~~~~~~~~~~~~~~
 
-This is an excellent beginner programmer's guide to Python. It covers "hello
-world" from the console to the web.
+A drill-based course for beginners that has you type in and run every
+exercise yourself. It covers "hello world" from the console to the web.
 
     `Learn Python the Hard Way <https://learnpythonthehardway.org/book/>`_
-
-
-Crash into Python
-~~~~~~~~~~~~~~~~~
-
-Also known as *Python for Programmers with 3 Hours*, this guide gives
-experienced developers from other languages a crash course on Python.
-
-    `Crash into Python <https://stephensugden.com/crash_into_python/>`_
-
-
-Dive Into Python 3
-~~~~~~~~~~~~~~~~~~
-
-Dive Into Python 3 is a good book for those ready to jump in to Python 3. It's
-a good read if you are moving from Python 2 to 3 or if you already have some
-experience programming in another language.
-
-    `Dive Into Python 3 <http://diveintopython3.problemsolving.io/>`_
 
 
 Think Python: How to Think Like a Computer Scientist
@@ -166,10 +141,6 @@ additional resource or reference will be helpful.
 
     `Python Koans <https://github.com/gregmalcolm/python_koans>`_
 
-More information about test driven development can be found at these resources:
-
-    `Test Driven Development <https://en.wikipedia.org/wiki/Test-driven_development>`_
-
 
 A Byte of Python
 ~~~~~~~~~~~~~~~~
@@ -177,17 +148,15 @@ A Byte of Python
 A free introductory book that teaches Python at the beginner level, it assumes
 no previous programming experience.
 
-    `A Byte of Python for Python 2.x <https://www.ibiblio.org/swaroopch/byteofpython/read/>`_
-    `A Byte of Python for Python 3.x <https://python.swaroopch.com/>`_
+    `A Byte of Python <https://python.swaroopch.com/>`_
 
 
 Computer Science Path on Codecademy
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-A Codecademy course for the absolute Python beginner. This free and interactive
-course provides and teaches the basics (and beyond) of Python programming while 
-testing the user's knowledge in between progress.
-This course also features a built-in interpreter for receiving instant feedback on your learning.
+An interactive Codecademy path for the absolute beginner. It teaches the basics
+of Python programming (and beyond) with exercises in the browser that give you
+instant feedback. Part of it requires a paid plan.
 
     `Computer Science Path on Codecademy <https://www.codecademy.com/learn/paths/computer-science>`_
 
@@ -220,10 +189,9 @@ You’ll master intermediate and advanced-level features in Python with practica
 Effective Python
 ~~~~~~~~~~~~~~~~
 
-This book contains 59 specific ways to improve writing Pythonic code. At 227
-pages, it is a very brief overview of some of the most common adaptations
-programmers need to make to become efficient intermediate level Python
-programmers.
+Now in its third edition, this book collects 125 specific, self-contained ways
+to write better Pythonic code. It's a quick way for programmers who know the
+basics to pick up the idioms that make code clear, efficient and maintainable.
 
     `Effective Python <https://effectivepython.com/>`_
 
@@ -232,29 +200,12 @@ programmers.
 Advanced
 ********
 
-Pro Python
-~~~~~~~~~~
-
-This book is for intermediate to advanced Python programmers who are looking to
-understand how and why Python works the way it does and how they can take their
-code to the next level.
-
-    `Pro Python <https://link.springer.com/book/10.1007/978-1-4302-2758-8>`_
-
-
 Expert Python Programming
 ~~~~~~~~~~~~~~~~~~~~~~~~~
 Expert Python Programming deals with best practices in programming Python and
-is focused on the more advanced crowd.
-
-It starts with topics like decorators (with caching, proxy, and context manager
-case studies), method resolution order, using super() and meta-programming, and
-general :pep:`8` best practices.
-
-It has a detailed, multi-chapter case study on writing and releasing a package
-and eventually an application, including a chapter on using zc.buildout.  Later
-chapters detail best practices such as writing documentation, test-driven
-development, version control, optimization, and profiling.
+is focused on the more advanced crowd. It covers advanced syntax and
+metaprogramming, packaging, documentation, testing, optimization and
+profiling, and concurrency.
 
     `Expert Python Programming <https://www.packtpub.com/product/expert-python-programming-third-edition/9781789808896>`_
 
@@ -267,9 +218,6 @@ in Python. Magic methods are surrounded by double underscores (i.e. __init__)
 and can make classes and objects behave in different and magical ways.
 
     `A Guide to Python's Magic Methods <https://rszalski.github.io/magicmethods/>`_
-
-.. note:: Rafekettler.com is currently down; you can go to their GitHub version directly. Here you can find a PDF version:
-    `A Guide to Python's Magic Methods (repo on GitHub) <https://github.com/RafeKettler/magicmethods/blob/master/magicmethods.pdf>`_
 
 
 ****************************
@@ -307,17 +255,6 @@ with interactive samples that can be run directly in the browser.
 
     `Problem Solving with Algorithms and Data Structures
     <https://runestone.academy/ns/books/published/pythonds/index.html>`_
-
-Programming Collective Intelligence
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Programming Collective Intelligence introduces a wide array of basic machine
-learning and data mining methods. The exposition is not very mathematically
-formal, but rather focuses on explaining the underlying intuition and shows
-how to implement the algorithms in Python.
-
-    `Programming Collective Intelligence <https://www.oreilly.com/library/view/~/9780596529321/>`_
-
 
 Transforming Code into Beautiful, Idiomatic Python
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -370,11 +307,12 @@ References
 Python in a Nutshell
 ~~~~~~~~~~~~~~~~~~~~
 
-Python in a Nutshell, written by Alex Martelli, covers most cross-platform
-Python usage, from its syntax to built-in libraries to advanced topics such
-as writing C extensions.
+Python in a Nutshell, by Alex Martelli, Anna Martelli Ravenscroft, Steve
+Holden and Paul McGuire, covers most cross-platform Python usage, from its
+syntax to built-in libraries to advanced topics such as writing C extensions.
+The fourth edition covers Python 3.7 through 3.11.
 
-    `Python in a Nutshell <https://www.oreilly.com/library/view/~/0596001886/>`_
+    `Python in a Nutshell <https://www.oreilly.com/library/view/python-in-a/9781098113544/>`_
 
 The Python Language Reference
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -384,30 +322,34 @@ of the language.
 
     `The Python Language Reference <https://docs.python.org/3/reference/index.html>`_
 
-Python Essential Reference
-~~~~~~~~~~~~~~~~~~~~~~~~~~
+Python Distilled
+~~~~~~~~~~~~~~~~
 
-Python Essential Reference, written by David Beazley, is the definitive reference
-guide to Python. It concisely explains both the core language and the most essential
-parts of the standard library. It covers Python 3 and 2.6 versions.
+Python Distilled, by David Beazley, is the successor to his classic *Python
+Essential Reference*. It's a compact, opinionated tour of the core language and
+the most essential parts of the standard library, for programmers who already
+know how to code.
 
-    `Python Essential Reference <https://www.dabeaz.com/per.html>`_
+    `Python Distilled <https://dabeaz.com/python-distilled/>`_
 
-Python Pocket Reference
-~~~~~~~~~~~~~~~~~~~~~~~
+Real Python Reference
+~~~~~~~~~~~~~~~~~~~~~
 
-Python Pocket Reference, written by Mark Lutz, is an easy to use reference to
-the core language, with descriptions of commonly used modules and toolkits. It
-covers Python 3 and 2.6 versions.
+Short, example-driven entries for Python's keywords, built-in functions and
+types, exceptions, and standard library modules, plus glossaries of Python and
+software engineering terms. Handy when you want a quick, plain-language
+explanation of one thing rather than the full official documentation.
 
-    `Python Pocket Reference <https://www.oreilly.com/library/view/~/9780596802011/>`_
+    `Python Reference on Real Python <https://realpython.com/ref/>`_
 
 Python Cookbook
 ~~~~~~~~~~~~~~~
 
 Python Cookbook, written by David Beazley and Brian K. Jones, is packed with
 practical recipes. This book covers the core Python language as well as tasks
-common to a wide variety of application domains.
+common to a wide variety of application domains. The current edition dates
+from 2013, so some recipes predate newer language features, but most of it
+holds up.
 
     `Python Cookbook <https://www.oreilly.com/library/view/~/9781449357337/>`_
 
@@ -421,6 +363,4 @@ some commonly used piece of code, followed by an explanation of why the idiom
 is important. It also contains two code samples for each idiom: the "Harmful"
 way to write it and the "Idiomatic" way.
 
-	`For Python 2.7.3+ <https://www.amazon.com/Writing-Idiomatic-Python-Jeff-Knupp-ebook/dp/B00B5KG0F8/>`_
-
-	`For Python 3.3+  <https://www.amazon.com/Writing-Idiomatic-Python-Jeff-Knupp-ebook/dp/B00B5VXMRG/>`_
+    `Writing Idiomatic Python <https://www.amazon.com/Writing-Idiomatic-Python-Jeff-Knupp-ebook/dp/B00B5VXMRG/>`_

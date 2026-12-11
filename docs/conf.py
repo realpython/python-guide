@@ -87,14 +87,6 @@ html_context = {
 # Production URL of the site, used for sitemap.xml.
 SITE_URL = 'https://docs.python-guide.org/'
 
-# Pages that _extra/_redirects sends elsewhere with a 301. They are still
-# built, but must not be listed in sitemap.xml.
-REDIRECTED_PAGES = (
-    'starting/install/osx',
-    'starting/install/win',
-    'starting/install/linux',
-)
-
 # -- PDF (LaTeX) and ePub output, used by the Read the Docs downloads ----------
 
 latex_documents = [
@@ -207,7 +199,6 @@ def _write_sitemap(app, exception):
     if exception or app.builder.format != 'html':
         return
     skip = set(app.config.html_context.get('noindex_pages', ()))
-    skip.update(REDIRECTED_PAGES)
     pages = sorted(
         name for name in app.env.found_docs
         if name not in skip
