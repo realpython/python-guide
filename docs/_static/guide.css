@@ -405,6 +405,12 @@ div.contributor-wall li.cw-more a {
   display: flex; align-items: center; justify-content: center;
   background: var(--code-bg); box-shadow: 0 0 0 1px var(--rule);
   color: var(--link); font-size: 0.82em; font-weight: 600; letter-spacing: -0.02em;
+  /* Digits have no descenders, so centring the line box leaves them sitting
+     high. Trim the box to the cap height where supported, else nudge down. */
+  line-height: 1; padding-top: 0.12em;
+}
+@supports (text-box: trim-both cap alphabetic) {
+  div.contributor-wall li.cw-more a { text-box: trim-both cap alphabetic; padding-top: 0; }
 }
 div.contributor-wall li.cw-more a:hover { background: var(--link); color: var(--bg); }
 div.contributor-wall li.cw-more .cw-narrow { display: none; }
