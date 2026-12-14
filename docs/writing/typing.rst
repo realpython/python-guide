@@ -162,7 +162,7 @@ Types at Runtime
 Annotations aren't checked when your code runs. When you need validation at
 runtime, for example on data coming from users or an API, use a library that
 reads the same annotations and enforces them, such as `Pydantic
-<https://docs.pydantic.dev/>`_ or `msgspec <https://jcristharif.com/msgspec/>`_.
+<https://docs.pydantic.dev/>`_ or `msgspec <https://msgspec.dev/>`_.
 Web frameworks like FastAPI build on this to validate requests from your type
 hints.
 

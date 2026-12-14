@@ -263,7 +263,6 @@ do.
 
 For further reading on docstrings, feel free to consult :pep:`257`
 
-.. _thomas-cokelaer.info: https://thomas-cokelaer.info/tutorials/sphinx/docstring_python.html
 .. _sphinx.ext.napoleon: https://sphinxcontrib-napoleon.readthedocs.io/
 .. _`NumPy style`: https://sphinxcontrib-napoleon.readthedocs.io/en/latest/example_numpy.html
 
