@@ -12,3 +12,7 @@ docs/_build
 build/
 
 venv/
+
+# Python bytecode (e.g. from the Sphinx extension in docs/_ext)
+__pycache__/
+*.pyc
