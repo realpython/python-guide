@@ -1,5 +1,5 @@
 .. meta::
-   :description: Package Python code to share with other developers on PyPI or a private index, and for Linux distributions.
+   :description: Package Python code with pyproject.toml, build and publish it to PyPI with uv and trusted publishing, host a private index, or package for Linux distributions.
 
 .. _packaging-your-code-ref:
 
@@ -12,7 +12,7 @@ Packaging Your Code
 
 Package your code to share it with other developers. For example,
 to share a library for other developers to use in their application,
-or for development tools like 'py.test'.
+or a development tool like pytest.
 
 An advantage of this method of distribution is its well established ecosystem
 of tools such as PyPI and pip, which make it easy for other developers to
@@ -31,7 +31,7 @@ and being able and willing to use tools such as pip to install your code's
 other dependencies. This is fine when distributing to other developers, but
 makes this method unsuitable for distributing applications to end-users.
 
-The `Python Packaging Guide <https://python-packaging-user-guide.readthedocs.io/>`_
+The `Python Packaging User Guide <https://packaging.python.org/>`_
 provides an extensive guide on creating and maintaining Python packages.
 
 
@@ -51,101 +51,102 @@ On Linux, you may also want to consider
 For Python Developers
 *********************
 
-If you're writing an open source Python module, `PyPI <https://pypi.org/>`_
-, more properly known as *The Cheeseshop*, is the place to host it.
-Real Python has a step-by-step `tutorial on publishing a package to PyPI <https://realpython.com/pypi-publish-python-package/>`_.
+If you're writing an open source Python library or tool, `PyPI
+<https://pypi.org/>`_, the Python Package Index, is the place to host it.
+Real Python has a step-by-step `tutorial on publishing a package to PyPI
+<https://realpython.com/pypi-publish-python-package/>`_.
+
+A package is described by a single :file:`pyproject.toml` file, which holds
+its name, version, dependencies, and the *build backend* that turns your
+source code into files PyPI can serve. Older guides use :file:`setup.py` and
+``python setup.py sdist upload``. Don't: running :file:`setup.py` directly is
+deprecated, and ``distutils`` was removed from the standard library in
+Python 3.12.
 
 
+Building and Publishing with uv
+-------------------------------
 
-Pip vs. easy_install
---------------------
-
-Use `pip <https://pypi.org/project/pip>`_.  More details
-`here <https://stackoverflow.com/questions/3220404/why-use-pip-over-easy-install>`_.
-
-
-Personal PyPI
--------------
-
-If you want to install packages from a source other than PyPI (say, if
-your packages are *proprietary*), you can do it by hosting a simple HTTP
-server, running from the directory which holds those packages which need to be
-installed.
-
-**Showing an example is always beneficial**
-
-For example, if you want to install a package called :file:`MyPackage.tar.gz`,
-and assuming this is your directory structure:
-
-
-- archive
-   - MyPackage
-       - MyPackage.tar.gz
-
-Go to your command prompt and type:
+If you use :ref:`uv <virtualenvironments-ref>` for your project, it covers the
+whole cycle. Start a library with a :file:`src/` layout and a ready-made
+:file:`pyproject.toml`:
 
 .. code-block:: console
 
-   $ cd archive
-   $ python -m http.server 9000
+    $ uv init --lib mypackage
+    $ cd mypackage
 
-This runs a simple HTTP server running on port 9000 and will list all packages
-(like **MyPackage**). Now you can install **MyPackage** using any Python
-package installer. Using pip, you would do it like:
+Build a source distribution and a wheel into :file:`dist/`, then upload them:
 
 .. code-block:: console
 
-   $ pip install --extra-index-url=http://127.0.0.1:9000/ MyPackage
+    $ uv build
+    $ uv publish
 
-Having a folder with the same name as the package name is **crucial** here.
-I got fooled by that, one time. But if you feel that creating a folder called
-:file:`MyPackage` and keeping :file:`MyPackage.tar.gz` inside that is
-*redundant*, you can still install MyPackage using:
+``uv init`` picks uv's own build backend, ``uv_build``, which is fast and
+needs no configuration for pure-Python packages. If you need build hooks,
+data files outside your package, or a project that isn't managed with uv,
+`Hatchling <https://hatch.pypa.io/latest/>`_ is the most common alternative,
+and ``setuptools`` remains the backend for projects with C extensions built
+the traditional way. Whichever backend you choose, the ``[project]`` table
+in :file:`pyproject.toml` stays the same.
+
+Without uv, the standard tools are `build <https://build.pypa.io/>`_ and
+`twine <https://twine.readthedocs.io/>`_:
 
 .. code-block:: console
 
-   $ pip install  http://127.0.0.1:9000/MyPackage.tar.gz
+    $ python -m pip install build twine
+    $ python -m build
+    $ python -m twine upload dist/*
 
-pypiserver
-++++++++++
-
-`pypiserver <https://pypi.org/project/pypiserver>`_ is a minimal PyPI
-compatible server.  It can be used to serve a set of packages to easy_install
-or pip.  It includes helpful features like an administrative command
-(``-U``) which will update all its packages to their latest versions
-found on PyPI.
+Test the whole flow against `TestPyPI <https://test.pypi.org/>`_ before your
+first real release.
 
 
-S3-Hosted PyPi
-++++++++++++++
+Trusted Publishing
+------------------
 
-One simple option for a personal PyPI server is to use Amazon S3. A
-prerequisite for this is that you have an Amazon AWS account with an S3 bucket.
+Don't keep a long-lived PyPI API token in your CI secrets. `Trusted
+publishing <https://docs.pypi.org/trusted-publishers/>`_ lets PyPI accept
+uploads from a specific GitHub Actions workflow (or GitLab CI, Google Cloud,
+or ActiveState) using a short-lived token, so there is no password to leak.
+Set up the publisher in your project's settings on PyPI, then publish from a
+workflow that has the ``id-token: write`` permission. Both ``uv publish``
+and the official `pypa/gh-action-pypi-publish
+<https://github.com/pypa/gh-action-pypi-publish>`_ action pick it up with no
+credentials configured. See :doc:`/scenarios/ci` for setting up GitHub
+Actions.
 
-1. **Install all your requirements from PyPi or another source**
-2. **Install pip2pi**
 
-* :code:`pip install git+https://github.com/wolever/pip2pi.git`
+Private Package Indexes
+-----------------------
 
-3. **Follow pip2pi README for pip2tgz and dir2pi commands**
+If your packages are proprietary, host them on a private index and point
+pip or uv at it with ``--index-url`` or ``--extra-index-url``.
 
-* :code:`pip2tgz packages/ YourPackage` (or :code:`pip2tgz packages/ -r requirements.txt`)
-* :code:`dir2pi packages/`
+For a team, a hosted registry is the least work: `AWS CodeArtifact
+<https://aws.amazon.com/codeartifact/>`_, `Google Artifact Registry
+<https://cloud.google.com/artifact-registry>`_, `Azure Artifacts
+<https://learn.microsoft.com/azure/devops/artifacts/>`_, `GitLab's package
+registry <https://docs.gitlab.com/user/packages/pypi_repository/>`_, and
+`JFrog Artifactory <https://jfrog.com/artifactory/>`_ all speak the same
+protocol as PyPI. To run your own, `pypiserver
+<https://pypi.org/project/pypiserver/>`_ is a minimal server, and `devpi
+<https://devpi.net/>`_ adds a caching mirror of PyPI and staged releases.
 
-4. **Upload the new files**
+For a handful of packages on one machine, you don't need a server at all.
+Put the wheels in a directory and tell the installer to look there:
 
-* Use a client like Cyberduck to sync the entire :file:`packages` folder to your s3 bucket.
-* Make sure you upload :code:`packages/simple/index.html` as well as all new files and directories.
+.. code-block:: console
 
-5. **Fix new file permissions**
+    $ pip install --find-links=./wheels MyPackage
+    $ uv pip install --find-links=./wheels MyPackage
 
-* By default, when you upload new files to the S3 bucket, they will have the wrong permissions set.
-* Use the Amazon web console to set the READ permission of the files to EVERYONE.
-* If you get HTTP 403 when trying to install a package, make sure you've set the permissions correctly.
-
-6. **All done**
-
-* You can now install your package with :code:`pip install --index-url=http://your-s3-bucket/packages/simple/ YourPackage`.
+Watch out for *dependency confusion*: if you use ``--extra-index-url`` and a
+package with the same name as one of your private packages appears on PyPI,
+pip may install the public one. Give private packages a name nobody else
+will use, or with uv, pin each package to its index with ``[tool.uv.sources]``.
 
 .. _packaging-for-linux-distributions-ref:
 
@@ -164,10 +165,7 @@ makes the download and install about 2-12 MB smaller than
 Also, if a distribution releases a new security update for Python, then your
 application will automatically start using that new version of Python.
 
-The bdist_rpm command makes `producing an RPM file <https://docs.python.org/3.11/distutils/builtdist.html#creating-rpm-packages>`_
-for use by distributions like Red Hat or SuSE trivially easy.
-
-However, creating and maintaining the different configurations required for
+Creating and maintaining the different configurations required for
 each distribution's format (e.g. .deb for Debian/Ubuntu, .rpm for Red
 Hat/Fedora, etc.) is a fair amount of work. If your code is an application that
 you plan to distribute on other platforms, then you'll also have to create and
