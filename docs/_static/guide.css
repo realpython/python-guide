@@ -378,3 +378,52 @@ div.body table.docutils { display: block; overflow-x: auto; max-width: 100%; }
   .pagetoc-close:hover { color: var(--fg); }
   .pagetoc-backdrop:not([hidden]) { display: block; position: fixed; inset: 0; z-index: 25; background: rgb(0 0 0 / 0.25); }
 }
+
+/* Contributor wall (docs/_ext/contributors.py): GitHub avatars of everyone
+   who has contributed, on notes/contributors and as a teaser on the home
+   page. */
+div.contributor-wall { margin: 1.6em 0 2em; }
+div.contributor-wall p.cw-stats { display: flex; align-items: baseline; gap: 0.5em; flex-wrap: wrap; margin: 0 0 0.9em; }
+div.contributor-wall .cw-num { font-family: Georgia, serif; font-size: 2.6em; line-height: 1; font-weight: 700; color: var(--fg); letter-spacing: -0.02em; }
+div.contributor-wall .cw-label { color: var(--muted); }
+div.contributor-wall ul.cw-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(44px, 1fr)); gap: 8px;
+  list-style: none; margin: 0; padding: 0;
+}
+div.contributor-wall ul.cw-grid li { margin: 0; padding: 0; aspect-ratio: 1; }
+div.contributor-wall ul.cw-grid a { display: block; width: 100%; height: 100%; border-radius: 50%; border: none; }
+div.contributor-wall ul.cw-grid img {
+  display: block; width: 100%; height: 100%; border-radius: 50%; object-fit: cover;
+  background: var(--code-bg); box-shadow: 0 0 0 1px var(--rule);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+div.contributor-wall ul.cw-grid a:hover img, div.contributor-wall ul.cw-grid a:focus-visible img {
+  transform: scale(1.18); box-shadow: 0 0 0 2px var(--link); position: relative; z-index: 1;
+}
+div.contributor-wall ul.cw-grid a:focus-visible { outline: none; }
+div.contributor-wall li.cw-more a {
+  display: flex; align-items: center; justify-content: center;
+  background: var(--code-bg); box-shadow: 0 0 0 1px var(--rule);
+  color: var(--link); font-size: 0.82em; font-weight: 600; letter-spacing: -0.02em;
+}
+div.contributor-wall li.cw-more a:hover { background: var(--link); color: var(--bg); }
+div.contributor-wall li.cw-more .cw-narrow { display: none; }
+div.contributor-wall p.cw-footnote { color: var(--muted); font-size: 0.92em; margin: 1.1em 0 0; }
+
+/* Home page teaser: a quiet panel, two rows of faces. */
+div.contributor-wall--teaser {
+  padding: 18px 20px 20px; border: 1px solid var(--rule); border-radius: 10px;
+  background: var(--sidebar-mobile-bg);
+}
+div.contributor-wall--teaser .cw-num { font-size: 2em; }
+@media screen and (max-width: 940px) {
+  /* Narrow screens fit about 6 avatars a row: keep the teaser to 3 rows. */
+  div.contributor-wall--teaser ul.cw-grid li:nth-child(n+18):not(.cw-more) { display: none; }
+  div.contributor-wall--teaser li.cw-more .cw-wide { display: none; }
+  div.contributor-wall--teaser li.cw-more .cw-narrow { display: inline; }
+  div.contributor-wall .cw-num { font-size: 2.1em; }
+}
+@media (prefers-color-scheme: dark) {
+  div.body div.contributor-wall img { filter: none; }
+  div.contributor-wall--teaser { background: #1f2025; }
+}

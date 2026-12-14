@@ -1,0 +1,32 @@
+name: Refresh contributors
+
+# Keeps docs/_data/contributors.json (the contributor wall) up to date by
+# opening a pull request when the list of contributors changes.
+on:
+  schedule:
+    - cron: '0 6 * * 1'  # Mondays, 06:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version-file: runtime.txt
+      - name: Fetch contributors from GitHub
+        run: python scripts/update_contributors.py
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - uses: peter-evans/create-pull-request@v7
+        with:
+          branch: automation/refresh-contributors
+          commit-message: Refresh the contributor wall
+          title: Refresh the contributor wall
+          body: Weekly update of `docs/_data/contributors.json` from the GitHub contributors API.
+          delete-branch: true
