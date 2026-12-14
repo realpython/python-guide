@@ -266,6 +266,27 @@ from the ones they pulled in, though, and it has no way to upgrade them
 safely. That bookkeeping is what ``pyproject.toml`` plus a lockfile, as uv
 manages them, gives you.
 
+.. _pip-virtualenv:
+
+Keeping pip inside virtual environments
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+It's easy to forget to activate an environment and install a package into
+your global Python by accident. On many systems that's already refused
+(`PEP 668`_). Everywhere else, you can make pip refuse too:
+
+.. code-block:: console
+
+    $ python -m pip config set global.require-virtualenv true
+
+pip now stops with an error when no virtual environment is active. To
+override it for a single command, set ``PIP_REQUIRE_VIRTUALENV=false`` in
+front of it. uv never installs into the global Python unless you ask it to.
+
+Both pip and uv cache downloaded packages automatically, so creating another
+environment with the same dependencies doesn't download them again. There's
+nothing to configure.
+
 
 Other tools
 -----------
