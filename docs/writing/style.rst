@@ -475,6 +475,8 @@ and helps make code more consistent when working on projects with other
 developers. Don't do it by hand, though: let a tool check and format your code
 for you.
 
+.. _ruff-ref:
+
 Ruff
 ~~~~
 

@@ -111,9 +111,9 @@ The two established checkers are:
   Microsoft's fast checker, which also powers type checking in VS Code's
   Pylance extension. It tends to be stricter and quicker than mypy.
 
-Newer, much faster checkers written in Rust, such as Astral's `ty
+Newer, much faster checkers written in Rust, Astral's `ty
 <https://docs.astral.sh/ty/>`_ and Meta's `Pyrefly <https://pyrefly.org/>`_,
-are worth watching, especially for large codebases.
+have both reached 1.0 and are worth a look, especially for large codebases.
 
 Pick one for the project and run it the same way everywhere: in your editor,
 before you commit, and in :doc:`CI </scenarios/ci>`. With uv:
