@@ -1,5 +1,5 @@
 .. meta::
-   :description: Work with databases in Python using the DB-API, SQLAlchemy, Records, PugSQL, the Django ORM, peewee, PonyORM, and SQLObject.
+   :description: Work with databases in Python: the DB-API and drivers like psycopg, SQLAlchemy and Alembic, the Django ORM, SQLModel, async drivers, and lighter options like peewee.
 
 
 #########
@@ -8,116 +8,178 @@ Databases
 
 .. image:: /_static/photos/33907152464_a99fdcc8de_k_d.jpg
 
+This page makes a recommendation first, then covers the alternatives:
+
+- **Inside a Django project, use** the :ref:`Django ORM <django-orm-ref>`.
+- **Everywhere else, use** :ref:`SQLAlchemy <sqlalchemy-ref>`, with
+  `Alembic <https://alembic.sqlalchemy.org/>`_ for schema migrations.
+- **For PostgreSQL, the driver underneath is** `psycopg
+  <https://www.psycopg.org/psycopg3/>`_ (version 3).
+
 
 ******
 DB-API
 ******
 
 The Python Database API (DB-API) defines a standard interface for Python
-database access modules. It's documented in :pep:`249`.
-Nearly all Python database modules such as `sqlite3`, `psycopg`, and
-`mysql-python` conform to this interface.
+database access modules. It's documented in :pep:`249`. Nearly all Python
+database drivers conform to it, so connecting, running a query, and fetching
+rows look the same whichever database you use:
 
-Tutorials that explain how to work with modules that conform to this interface can be found
-`here <https://halfcooked.com/presentations/osdc2006/python_databases.html>`__ and
-`here <https://web.archive.org/web/20120815130844/http://www.amk.ca/python/writing/DB-API.html>`__.
+.. code-block:: python
 
+    import sqlite3
+
+    with sqlite3.connect("movies.db") as conn:
+        rows = conn.execute(
+            "SELECT title FROM movies WHERE year > ?", (1999,)
+        ).fetchall()
+
+Always pass values as parameters like ``(1999,)`` above, never by building
+the SQL string yourself, so the driver can escape them and protect you from
+SQL injection.
+
+Common drivers:
+
+- `sqlite3 <https://docs.python.org/3/library/sqlite3.html>`_ comes with
+  Python and needs no server, which makes it ideal for small applications,
+  tests, and local tools.
+- `psycopg <https://www.psycopg.org/psycopg3/>`_ for PostgreSQL. Version 3 is
+  installed as ``psycopg``, and supports both sync and ``async`` code. Older
+  code uses ``psycopg2``, which is still maintained but gets no new features.
+- `PyMySQL <https://pymysql.readthedocs.io/>`_ or `mysqlclient
+  <https://github.com/PyMySQL/mysqlclient>`_ for MySQL and MariaDB.
+- `python-oracledb <https://python-oracledb.readthedocs.io/>`_ for Oracle.
+- `DuckDB <https://duckdb.org/docs/stable/clients/python/overview>`_ for
+  analytical queries on local files, such as CSV and Parquet, without a
+  server.
+
+Most applications use one of these through an ORM or query builder rather
+than directly.
+
+
+.. _sqlalchemy-ref:
 
 **********
 SQLAlchemy
 **********
 
-`SQLAlchemy <https://www.sqlalchemy.org/>`_ is a commonly used database toolkit.
-Unlike many database libraries it not only provides an ORM layer but also a
-generalized API for writing database-agnostic code without SQL.
-Real Python's `guide to SQLite and SQLAlchemy <https://realpython.com/python-sqlite-sqlalchemy/>`_
-shows both in action.
+`SQLAlchemy <https://www.sqlalchemy.org/>`_ is the most widely used database
+toolkit for Python. It has two layers: *Core*, a SQL expression language for
+writing database-agnostic queries in Python, and an *ORM* that maps classes
+to tables. You can use either one, or both in the same project.
 
-.. code-block:: console
+SQLAlchemy 2.0 brought a new, type-annotated style for models and queries,
+so many older tutorials no longer match the current API:
 
-    $ pip install sqlalchemy
+.. code-block:: python
 
-
-*******
-Records
-*******
-
-`Records <https://github.com/kennethreitz/records>`_ is minimalist SQL library,
-designed for sending raw SQL queries to various databases. Data can be used
-programmatically or exported to a number of useful data formats.
-
-.. code-block:: console
-
-    $ pip install records
-
-Also included is a command-line tool for exporting SQL data.
+    from sqlalchemy import create_engine, select
+    from sqlalchemy.orm import (
+        DeclarativeBase, Mapped, Session, mapped_column,
+    )
 
 
-******
-PugSQL
-******
+    class Base(DeclarativeBase):
+        pass
 
-`PugSQL <https://pugsql.org>`_ is a simple Python interface for organizing
-and using parameterized, handwritten SQL. It is an anti-ORM that is
-philosophically lo-fi, but it still presents a clean interface in Python.
 
-.. code-block:: console
+    class Movie(Base):
+        __tablename__ = "movies"
+        id: Mapped[int] = mapped_column(primary_key=True)
+        title: Mapped[str]
+        year: Mapped[int]
 
-    $ pip install pugsql
 
+    engine = create_engine("sqlite:///movies.db")
+    Base.metadata.create_all(engine)
+
+    with Session(engine) as session:
+        query = select(Movie).where(Movie.year > 1999)
+        for movie in session.scalars(query):
+            print(movie.title)
+
+SQLAlchemy supports ``async`` code too, through drivers such as psycopg or
+`asyncpg <https://magicstack.github.io/asyncpg/>`_. Use `Alembic
+<https://alembic.sqlalchemy.org/>`_, from the same authors, to generate and
+apply schema migrations.
+
+Real Python's `guide to SQLite and SQLAlchemy
+<https://realpython.com/python-sqlite-sqlalchemy/>`_ shows both in action.
+
+SQLAlchemy is the recommended database library for Python applications
+outside Django.
+
+
+********
+SQLModel
+********
+
+`SQLModel <https://sqlmodel.tiangolo.com/>`_ is a thin layer on top of
+SQLAlchemy by the author of FastAPI. Each model is both a SQLAlchemy table
+and a Pydantic model, so in a FastAPI app the same class can define the
+table, validate request data, and shape the response. Anything SQLModel
+doesn't cover, you do with SQLAlchemy directly.
+
+
+.. _django-orm-ref:
 
 **********
 Django ORM
 **********
 
-The Django ORM is the interface used by `Django <https://www.djangoproject.com>`_
-to provide database access.
+The Django ORM is the interface used by `Django
+<https://www.djangoproject.com>`_ to provide database access.
 
-It's based on the idea of
-`models <https://docs.djangoproject.com/en/dev/#the-model-layer>`_,
-an abstraction that makes it easier to manipulate data in Python.
+It's based on the idea of `models
+<https://docs.djangoproject.com/en/stable/topics/db/models/>`_, an
+abstraction that makes it easier to manipulate data in Python.
 
 The basics:
 
-- Each model is a Python class that subclasses django.db.models.Model.
+- Each model is a Python class that subclasses
+  ``django.db.models.Model``.
 - Each attribute of the model represents a database field.
 - Django gives you an automatically-generated database-access API; see
-  `Making queries <https://docs.djangoproject.com/en/dev/topics/db/queries/>`__.
+  `Making queries
+  <https://docs.djangoproject.com/en/stable/topics/db/queries/>`__.
+- Django generates and applies schema migrations for you with
+  ``makemigrations`` and ``migrate``.
+
+It's tied to Django, so it's the obvious choice inside a Django project and
+rarely used outside one.
 
 
-******
-peewee
-******
+***************
+Other Libraries
+***************
 
-`peewee <https://docs.peewee-orm.com/en/latest/>`_ is another ORM with a focus
-on being lightweight with support for Python 2.6+ and 3.2+ which supports
-SQLite, MySQL, and PostgreSQL by default. The
-`model layer <https://peewee.readthedocs.io/en/latest/peewee/quickstart.html#model-definition>`_
-is similar to that of the Django ORM and it has
-`SQL-like methods <https://docs.peewee-orm.com/en/latest/peewee/quickstart.html>`_
-to query data. While SQLite, MySQL, and PostgreSQL are supported out-of-the-box,
-there is a `collection of add-ons <https://github.com/coleifer/peewee/tree/master/playhouse>`_
-available.
+`peewee <https://docs.peewee-orm.com/>`_
+  A small, expressive ORM for SQLite, MySQL, and PostgreSQL, with a model
+  layer similar to Django's. A good fit for scripts and small applications
+  where SQLAlchemy feels like too much.
+
+`PugSQL <https://pugsql.org>`_
+  An "anti-ORM": you write SQL in files and PugSQL turns each query into a
+  Python function.
+
+`PonyORM <https://ponyorm.org/>`_
+  Writes queries as Python generator expressions, which it translates to
+  SQL.
+
+`Tortoise ORM <https://tortoise.github.io/>`_ and `Piccolo <https://piccolo-orm.com/>`_
+  ORMs designed for ``async`` code from the start.
+
+Older guides also recommend Records and SQLObject. Records hasn't had a
+release since 2024, and SQLObject has few users today. Use SQLAlchemy
+instead.
 
 
-*******
-PonyORM
-*******
+*******************
+Non-Relational Data
+*******************
 
-`PonyORM <https://ponyorm.com/>`_ is an ORM that takes a different approach to
-querying the database. Instead of writing an SQL-like language or boolean
-expressions, Python's generator syntax is used. There's also a graphical
-schema editor that can generate PonyORM entities for you. It supports Python
-2.6+ and Python 3.3+ and can connect to SQLite, MySQL, PostgreSQL, and Oracle.
-
-
-*********
-SQLObject
-*********
-
-`SQLObject <https://www.sqlobject.org/>`_ is yet another ORM. It supports a wide
-variety of databases: common database systems like MySQL, PostgreSQL, and SQLite and
-more exotic systems like SAP DB, SyBase, and Microsoft SQL Server. It only supports Python 2
-from Python 2.6 upwards.
-
-.. There's no official information on this on their page; this information was gathered by looking at their source code.
+For MongoDB, use `PyMongo <https://pymongo.readthedocs.io/>`_, which includes
+an ``async`` API. The separate Motor driver is deprecated in its favor. For
+Redis, use `redis-py <https://redis.readthedocs.io/>`_, which also has an
+``async`` client.
