@@ -43,7 +43,6 @@ and the best-practice tools that are available for writing Python code.
 
    dev/env
    dev/virtualenvs
-   dev/pip-virtualenv
 
 
 

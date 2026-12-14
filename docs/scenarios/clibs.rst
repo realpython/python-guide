@@ -1,5 +1,5 @@
 .. meta::
-   :description: Call C and C++ libraries from Python with CFFI, ctypes, SWIG, and Boost.Python.
+   :description: Call C, C++ and Rust code from Python: ctypes and CFFI for existing libraries, pybind11, nanobind and Cython for C++ extensions, and PyO3 for Rust.
 
 
 ################################
@@ -10,6 +10,19 @@ Interfacing with C/C++ Libraries
 
 Real Python's `overview of Python bindings <https://realpython.com/python-bindings-overview/>`_
 compares ctypes, CFFI, PyBind11 and Cython with worked examples.
+
+This page makes a recommendation first, then covers the alternatives:
+
+- **To call a function in an existing C library, use** :ref:`ctypes
+  <clibs-ctypes-ref>` from the standard library, or :ref:`CFFI
+  <clibs-cffi-ref>` for anything larger.
+- **To write a C++ extension or wrap a C++ library, use**
+  :ref:`pybind11 or nanobind <clibs-pybind11-ref>`.
+- **To write a new native extension from scratch, consider Rust with**
+  :ref:`PyO3 <clibs-pyo3-ref>`, or :ref:`Cython <speed-cython-ref>` if you'd
+  rather stay close to Python.
+
+.. _clibs-cffi-ref:
 
 
 ****************************
@@ -30,13 +43,15 @@ ABI Interaction
     :linenos:
 
     from cffi import FFI
+
     ffi = FFI()
     ffi.cdef("size_t strlen(const char*);")
     clib = ffi.dlopen(None)
-    length = clib.strlen("String to be evaluated.")
-    # prints: 23
-    print("{}".format(length))
+    length = clib.strlen(b"String to be evaluated.")
+    print(length)  # prints: 23
 
+
+.. _clibs-ctypes-ref:
 
 ******
 ctypes
@@ -74,9 +89,11 @@ Struct Equivalents
     :linenos:
 
     import ctypes
-    class my_struct(ctypes.Structure):
-        _fields_ = [("a", c_int),
-                    ("b", c_int)]
+
+
+    class MyStruct(ctypes.Structure):
+        _fields_ = [("a", ctypes.c_int),
+                    ("b", ctypes.c_int)]
 
 
 ****
@@ -136,12 +153,71 @@ Example: Overloading __repr__
     %include "MyClass.h"
 
 
-************
-Boost.Python
-************
+SWIG is most useful when you want bindings for several languages from one
+set of headers. For Python alone, pybind11 or nanobind are easier to work
+with today.
 
-`Boost.Python <https://www.boost.org/doc/libs/1_59_0/libs/python/doc/>`_
-requires a bit more manual work to expose C++ object functionality, but
-it is capable of providing all the same features SWIG does and then some,
-to include providing wrappers to access PyObjects in C++, extracting SWIG
-wrapper objects, and even embedding bits of Python into your C++ code.
+
+.. _clibs-pybind11-ref:
+
+*********************
+pybind11 and nanobind
+*********************
+
+`pybind11 <https://pybind11.readthedocs.io/>`_ exposes C++ functions and
+classes to Python with a few lines of C++ and no separate interface file. It
+understands STL containers, smart pointers, exceptions, and NumPy arrays, and
+is the most widely used way to write C++ extensions today. SciPy and many
+machine learning libraries use it.
+
+.. code-block:: c++
+
+    #include <pybind11/pybind11.h>
+
+    int add(int i, int j) {
+        return i + j;
+    }
+
+    PYBIND11_MODULE(example, m) {
+        m.def("add", &add, "Add two numbers");
+    }
+
+`nanobind <https://nanobind.readthedocs.io/>`_, by the same author, has a
+nearly identical API and produces smaller, faster-loading extensions. Use it
+for new projects that need C++17 or later. Build either one with
+`scikit-build-core <https://scikit-build-core.readthedocs.io/>`_, a build
+backend that drives CMake from :file:`pyproject.toml`.
+
+Older guides recommend Boost.Python, which pybind11 was designed to replace
+without the dependency on Boost.
+
+
+.. _clibs-pyo3-ref:
+
+**************
+Rust with PyO3
+**************
+
+`PyO3 <https://pyo3.rs/>`_ writes Python extensions in Rust, and `maturin
+<https://www.maturin.rs/>`_ builds and publishes them as ordinary wheels.
+Rust gives you the speed of C with memory safety, and a modern package
+ecosystem to draw on. Much of the fastest Python tooling is built this way,
+including Ruff, uv, Polars, and pydantic-core.
+
+.. code-block:: rust
+
+    use pyo3::prelude::*;
+
+    #[pyfunction]
+    fn add(a: i64, b: i64) -> i64 {
+        a + b
+    }
+
+    #[pymodule]
+    fn example(m: &Bound<'_, PyModule>) -> PyResult<()> {
+        m.add_function(wrap_pyfunction!(add, m)?)?;
+        Ok(())
+    }
+
+``maturin new`` sets up a project, and ``maturin develop`` builds the
+extension into your virtual environment so you can import it right away.

@@ -1,5 +1,5 @@
 .. meta::
-   :description: Python libraries for machine learning and data science, including the SciPy stack and scikit-learn, with a worked example.
+   :description: Python libraries for machine learning: scikit-learn for classic models, PyTorch, JAX and Keras for deep learning, gradient boosting, and Hugging Face Transformers, with a worked example.
 
 
 
@@ -9,120 +9,149 @@ Machine Learning
 
 .. image:: /_static/photos/34018729885_002ced9b54_k_d.jpg
 
-Python has a vast number of libraries for data analysis, statistics, and Machine Learning itself, making it a language of choice for many data scientists.
+Python has a vast number of libraries for data analysis, statistics, and
+machine learning itself, making it the language of choice for most data
+scientists and machine learning engineers.
 
-Some widely used packages for Machine Learning and other data science applications are listed below.
+This page makes a recommendation first, then covers the alternatives:
+
+- **For classic machine learning on tabular data, use**
+  :ref:`scikit-learn <ml-sklearn-ref>`.
+- **For deep learning, use** :ref:`PyTorch <ml-pytorch-ref>`.
+- **To use a pretrained model, start with** :ref:`Hugging Face Transformers
+  <ml-transformers-ref>`.
+
+All of them build on the scientific Python stack, NumPy, pandas, and
+Matplotlib, usually used from Jupyter notebooks. See
+:doc:`/scenarios/scientific` for those and for how to install them.
 
 
-***********
-SciPy Stack
-***********
-
-The SciPy stack consists of a bunch of core helper packages used in data science for statistical analysis and visualising data. Because of its huge number of functionalities and ease of use, the Stack is considered a must-have for most data science applications.
-
-The Stack consists of the following packages (link to documentation given):
-
-1. `NumPy <https://numpy.org/>`_
-2. `SciPy library <https://scipy.org/>`_
-3. `Matplotlib <https://matplotlib.org/>`_
-4. `IPython <https://ipython.org/>`_
-5. `pandas <https://pandas.pydata.org/>`_
-6. `Sympy <https://www.sympy.org/en/index.html>`_
-7. `nose <https://nose.readthedocs.io/en/latest/>`_
-
-The stack also comes with Python bundled in, but has been excluded from the above list.
-
-Installation
-~~~~~~~~~~~~
-
-For installing the full stack, or individual packages, you can refer to the instructions given `here <https://scipy.org/install/>`_.
-
-**NB:** `Anaconda <https://www.anaconda.com/>`_ is highly preferred and recommended for installing and maintaining data science packages seamlessly.
-
+.. _ml-sklearn-ref:
 
 ************
 scikit-learn
 ************
 
-Scikit is a free and open source machine learning library for Python. It offers off-the-shelf functions to implement many algorithms like linear regression, classifiers, SVMs, k-means, Neural Networks, etc. It also has a few sample datasets which can be directly used for training and testing.
+`scikit-learn <https://scikit-learn.org/>`_ is a free and open source machine
+learning library for Python. It offers consistent, well-documented
+implementations of algorithms like linear and logistic regression, decision
+trees, random forests, support vector machines, and k-means clustering, along
+with tools for preprocessing, model selection, and evaluation. It also has a
+few sample datasets which can be directly used for training and testing.
 
-Because of its speed, robustness, and ease of, it's one of the most widely-used libraries for many Machine Learning applications.
+Every model has the same ``fit()`` and ``predict()`` interface, so trying a
+different algorithm is usually a one-line change.
 
-Installation
-~~~~~~~~~~~~
+.. code-block:: console
 
-Through PyPI:
-
-.. code-block:: python
-
-	pip install -U scikit-learn
-
-Through conda:
-
-.. code-block:: python
-
-	conda install scikit-learn
-
-scikit-learn also comes shipped with Anaconda (mentioned above). For more installation instructions, refer to `this link <https://scikit-learn.org/stable/install.html>`_.
+    $ uv add scikit-learn
 
 Example
-~~~~~~~
+-------
 
-For this example, we train a simple classifier on the `Iris dataset <https://en.wikipedia.org/wiki/Iris_flower_data_set>`_, which comes bundled in with scikit-learn.
+For this example, we train a simple classifier on the `Iris dataset
+<https://en.wikipedia.org/wiki/Iris_flower_data_set>`_, which comes bundled
+with scikit-learn.
 
-The dataset takes four features of flowers: sepal length, sepal width, petal length, and petal width, and classifies them into three flower species (labels): setosa, versicolor, or virginica. The labels have been represented as numbers in the dataset: 0 (setosa), 1 (versicolor), and 2 (virginica).
+The dataset takes four features of flowers: sepal length, sepal width, petal
+length, and petal width, and classifies them into three flower species
+(labels): setosa, versicolor, or virginica.
 
-We shuffle the Iris dataset and divide it into separate training and testing sets, keeping the last 10 data points for testing and rest for training. We then train the classifier on the training set and predict on the testing set.
-
-.. code-block:: python
-
-	from sklearn.datasets import load_iris
-	from sklearn import tree
-	from sklearn.metrics import accuracy_score
-	import numpy as np
-
-	#loading the iris dataset
-	iris = load_iris()
-
-	x = iris.data #array of the data
-	y = iris.target #array of labels (i.e answers) of each data entry
-
-	#getting label names i.e the three flower species
-	y_names = iris.target_names
-
-	#taking random indices to split the dataset into train and test
-	test_ids = np.random.permutation(len(x))
-
-	#splitting data and labels into train and test
-	#keeping last 10 entries for testing, rest for training
-
-	x_train = x[test_ids[:-10]]
-	x_test = x[test_ids[-10:]]
-
-	y_train = y[test_ids[:-10]]
-	y_test = y[test_ids[-10:]]
-
-	#classifying using decision tree
-	clf = tree.DecisionTreeClassifier()
-
-	#training (fitting) the classifier with the training set
-	clf.fit(x_train, y_train)
-
-	#predictions on the test dataset
-	pred = clf.predict(x_test)
-
-	print pred #predicted labels i.e flower species
-	print y_test #actual labels
-	print (accuracy_score(pred, y_test))*100 #prediction accuracy
-
-Since we're splitting randomly and the classifier trains on every iteration, the accuracy may vary. Running the above code gives:
+We split the data into a training set and a test set, train a decision tree
+on the first, and measure its accuracy on the second:
 
 .. code-block:: python
 
-	[0 1 1 1 0 2 0 2 2 2]
-	[0 1 1 1 0 2 0 2 2 2]
-	100.0
+    from sklearn.datasets import load_iris
+    from sklearn.metrics import accuracy_score
+    from sklearn.model_selection import train_test_split
+    from sklearn.tree import DecisionTreeClassifier
 
-The first line contains the labels (i.e. flower species) of the testing data as predicted by our classifier, and the second line contains the actual flower species as given in the dataset. We thus get an accuracy of 100% this time.
+    X, y = load_iris(return_X_y=True)
+    X_train, X_test, y_train, y_test = train_test_split(
+        X, y, test_size=0.2, random_state=42
+    )
 
-More on scikit-learn can be read in the `documentation <https://scikit-learn.org/stable/user_guide.html>`_.
+    model = DecisionTreeClassifier(random_state=42)
+    model.fit(X_train, y_train)
+    predictions = model.predict(X_test)
+
+    print(f"Accuracy: {accuracy_score(y_test, predictions):.0%}")
+
+Running the above code gives:
+
+.. code-block:: text
+
+    Accuracy: 100%
+
+Iris is an easy dataset, so a perfect score is common. On real data, use
+cross-validation with ``cross_val_score()`` to get a more reliable estimate.
+
+More on scikit-learn can be read in the `user guide
+<https://scikit-learn.org/stable/user_guide.html>`_.
+
+scikit-learn is the recommended library for classic machine learning.
+
+
+Gradient Boosting
+-----------------
+
+On tabular data, such as rows from a database or a spreadsheet, gradient
+boosted trees often beat both simpler models and neural networks. `XGBoost
+<https://xgboost.readthedocs.io/>`_ and `LightGBM
+<https://lightgbm.readthedocs.io/>`_ are the most used implementations, and
+both work as scikit-learn estimators.
+
+
+*************
+Deep Learning
+*************
+
+.. _ml-pytorch-ref:
+
+PyTorch
+-------
+
+`PyTorch <https://pytorch.org/>`_ is the most widely used deep learning
+framework, in research and increasingly in production. You define models as
+Python classes and run them eagerly, which makes them easy to debug, and it
+runs on CPUs and on NVIDIA, AMD, and Apple GPUs. Most new models and papers
+publish PyTorch code first.
+
+To get a build for your GPU, follow the install selector on the PyTorch
+site, which gives you the right package index for ``pip`` or ``uv``.
+
+PyTorch is the recommended framework for deep learning.
+
+Other Frameworks
+----------------
+
+`JAX <https://docs.jax.dev/>`_
+  Google's library for NumPy-style code that is compiled, automatically
+  differentiated, and run on GPUs and TPUs. Popular in research, with
+  neural network libraries such as Flax built on top.
+
+`Keras <https://keras.io/>`_
+  A high-level API for building and training models. Keras 3 runs on top of
+  PyTorch, JAX, or TensorFlow, so the same model code works with any of
+  them.
+
+`TensorFlow <https://www.tensorflow.org/>`_
+  Google's original deep learning framework. It still runs many production
+  systems, but new projects mostly choose PyTorch or JAX.
+
+
+.. _ml-transformers-ref:
+
+*****************
+Pretrained Models
+*****************
+
+Training a large model from scratch is rarely necessary. `Hugging Face
+Transformers <https://huggingface.co/docs/transformers/>`_ gives you
+thousands of pretrained models for text, images, and audio, from the
+`Hugging Face Hub <https://huggingface.co/models>`_, with a few lines of
+code, and tools to fine-tune them on your own data. It runs on PyTorch.
+
+To call a hosted large language model instead of running one yourself, use
+the provider's official Python SDK.

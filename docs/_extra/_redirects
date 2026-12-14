@@ -22,4 +22,7 @@ https://python-guide.netlify.com/*              https://docs.python-guide.org/:s
 /starting/install/win                           /starting/install3/win/                    301!
 /starting/install/linux                         /starting/install3/linux/                  301!
 
+# Merged into the virtual environments page.
+/dev/pip-virtualenv                             /dev/virtualenvs/#pip-virtualenv           301
+
 /guide-book                                     https://www.amazon.com/Hitchhikers-Guide-Python-Practices-Development/dp/1491933178/ref=as_li_ss_il?ie=UTF8&linkCode=li2&tag=bookforkind-20&linkId=804806ebdacaf3b56567347f3afbdbca   302
