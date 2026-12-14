@@ -47,7 +47,7 @@ different algorithm is usually a one-line change.
     $ uv add scikit-learn
 
 Example
-~~~~~~~
+-------
 
 For this example, we train a simple classifier on the `Iris dataset
 <https://en.wikipedia.org/wiki/Iris_flower_data_set>`_, which comes bundled
