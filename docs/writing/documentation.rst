@@ -85,7 +85,13 @@ structured and easily readable documentation for your project.
 
     Sphinx is famous for its API generation, but it also works well
     for general project documentation. This Guide is built with
-    Sphinx_ and is hosted on `Read The Docs`_
+    Sphinx_.
+
+If you'd rather write in Markdown, add the `MyST parser
+<https://myst-parser.readthedocs.io/>`_ and Sphinx will read Markdown files
+alongside, or instead of, reStructuredText. For a modern look, use a theme
+such as `Furo <https://pradyunsg.me/furo/>`_ or the `PyData Sphinx Theme
+<https://pydata-sphinx-theme.readthedocs.io/>`_.
 
 .. _Sphinx: https://www.sphinx-doc.org
 .. _Read The Docs: https://readthedocs.org
@@ -266,46 +272,21 @@ For further reading on docstrings, feel free to consult :pep:`257`
 Other Tools
 ***********
 
-You might see these in the wild. Use :ref:`sphinx-ref`.
+You might see these in the wild. For most projects, use :ref:`sphinx-ref`.
 
-Pycco_
-    Pycco is a "literate-programming-style documentation generator"
-    and is a port of the node.js Docco_. It makes code into a
-    side-by-side HTML code and documentation.
+`MkDocs <https://www.mkdocs.org/>`_ and Material for MkDocs
+    MkDocs builds documentation sites from Markdown, and the Material theme
+    made it popular, with `mkdocstrings <https://mkdocstrings.github.io/>`_
+    for API references. Both are now in maintenance mode: MkDocs 1.x hasn't
+    had a release since 2024, and the Material team announced in November
+    2025 that it would only fix critical bugs while it builds a successor,
+    `Zensical <https://zensical.org/>`_. Existing sites keep working, but
+    weigh this before starting a new one on MkDocs.
 
-.. _Pycco: https://pycco-docs.github.io/pycco/
-.. _Docco: https://ashkenas.com/docco/
+`pdoc <https://pdoc.dev/>`_
+    Generates API documentation straight from your modules' docstrings and
+    type hints, with no configuration. A good fit for small libraries that
+    need a reference and little else.
 
-Ronn_
-    Ronn builds Unix manuals. It converts human readable textfiles to roff
-    for terminal display, and also to HTML for the web.
-
-.. _Ronn: https://github.com/rtomayko/ronn
-
-Epydoc_
-    Epydoc is discontinued. Use :ref:`sphinx-ref` instead.
-
-.. _Epydoc: https://epydoc.sourceforge.net/
-
-MkDocs_
-    MkDocs is a fast and simple static site generator that's geared towards
-    building project documentation with Markdown.
-
-.. _MkDocs: https://www.mkdocs.org/
-
-*************************
-Code Documentation Advice
-*************************
-
-Comments clarify code and are added to make it easier to understand.
-In Python, comments begin with a hash (number sign) (``#``).
-
-In general, follow the comment guidelines described in
-:pep:`8#comments` (the "Python Style Guide"). More information about
-docstrings can be found in :pep:`0257#specification`
-(The Docstring Conventions Guide).
-
-While block comments are typically used to explain *what* a section
-of code is doing or the details of an algorithm, docstrings are
-intended to explain *how* a function, class, or module should be used
-and its overall purpose.
+Older guides also mention Epydoc, Pycco, and Ronn. They're no longer
+maintained.
