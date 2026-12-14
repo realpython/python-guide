@@ -12,7 +12,7 @@ Python-guide is under active development, and contributors are welcome.
 If you have a feature request, suggestion, or bug report, please open a new
 issue on GitHub_. To submit patches, please send a pull request on GitHub_.
 Once your changes get merged back in, you'll automatically be added to the
-`Contributors List <https://github.com/realpython/python-guide/graphs/contributors>`_.
+:doc:`list of contributors <contributors>`.
 
 
 ***********

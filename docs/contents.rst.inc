@@ -140,5 +140,6 @@ Contribution notes and legal information (for those interested).
    :maxdepth: 2
 
    notes/contribute
+   notes/contributors
    notes/license
    notes/styleguide

@@ -17,6 +17,7 @@ logger = logging.getLogger(__name__)
 
 # Makes flask_theme_support (the Pygments style below) importable.
 sys.path.append(os.path.abspath('_themes'))
+sys.path.append(os.path.abspath('_ext'))
 
 # -- Project information -------------------------------------------------------
 
@@ -36,11 +37,12 @@ extensions = [
     'sphinx.ext.doctest',
     'sphinx.ext.intersphinx',
     'sphinx.ext.todo',
+    'contributors',
 ]
 
 templates_path = ['_templates']
 root_doc = 'index'
-exclude_patterns = ['_build']
+exclude_patterns = ['_build', '_data', '_ext']
 
 pygments_style = 'flask_theme_support.FlaskyStyle'
 

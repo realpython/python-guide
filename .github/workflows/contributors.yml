@@ -1,0 +1,45 @@
+name: Refresh contributors
+
+# Keeps docs/_data/contributors.json (the contributor wall) up to date by
+# opening a pull request when the list of contributors changes.
+# Uses only GitHub's own actions plus git and the preinstalled gh CLI.
+on:
+  schedule:
+    - cron: '0 6 * * 1'  # Mondays, 06:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    env:
+      BRANCH: automation/refresh-contributors
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version-file: runtime.txt
+      - name: Fetch contributors from GitHub
+        run: python scripts/update_contributors.py
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Open or update a pull request
+        run: |
+          if git diff --quiet -- docs/_data/contributors.json; then
+            echo "No changes."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -C "$BRANCH"
+          git commit -m "Refresh the contributor wall" -- docs/_data/contributors.json
+          git push --force origin "$BRANCH"
+          if [ -z "$(gh pr list --head "$BRANCH" --state open --json number --jq '.[].number')" ]; then
+            gh pr create --head "$BRANCH" --base "${{ github.event.repository.default_branch }}" \
+              --title "Refresh the contributor wall" \
+              --body "Weekly update of \`docs/_data/contributors.json\` from the GitHub contributors API."
+          fi

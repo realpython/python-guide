@@ -16,6 +16,10 @@ Greetings, Earthling! Welcome to The Hitchhiker's Guide to Python.
 **This is a living, breathing guide.**  If you'd like to contribute,
 `fork us on GitHub <https://github.com/realpython/python-guide>`_!
 
+.. contributor-wall::
+   :limit: 23
+   :more: notes/contributors
+
 This handcrafted guide exists to provide both novice and expert Python
 developers a best practice handbook for the installation, configuration, and
 usage of Python on a daily basis.
