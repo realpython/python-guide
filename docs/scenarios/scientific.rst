@@ -1,5 +1,5 @@
 .. meta::
-   :description: Python for scientific computing: tools like IPython and libraries like NumPy, SciPy, pandas, and Matplotlib, plus resources.
+   :description: Python for scientific computing and data analysis: Jupyter, NumPy, pandas, Polars, SciPy, Matplotlib and more, and how to install them with uv or conda-forge.
 
 
 #######################
@@ -13,34 +13,83 @@ Scientific Applications
 Context
 *******
 
-Python is frequently used for high-performance scientific applications. It
-is widely used in academia and scientific projects because it is easy to write
-and performs well.
+Python is the most widely used language for scientific computing and data
+analysis. It is easy to write, and the heavy lifting happens in fast
+libraries written in C, C++, Fortran, or Rust.
 
-Due to its high performance nature, scientific computing in Python often
-utilizes external libraries, typically written in faster languages (like C, or
-Fortran for matrix operations). The main libraries used are `NumPy`_, `SciPy`_
-and `Matplotlib`_. Going into detail about these libraries is beyond the scope
+The core libraries are `NumPy`_ for arrays, `pandas`_ or `Polars`_ for
+tables, `SciPy`_ for algorithms, and `Matplotlib`_ for plots, usually used
+from a `Jupyter`_ notebook. Going into detail about these libraries is beyond the scope
 of the Python guide. However, a comprehensive introduction to the scientific
 Python ecosystem can be found in the `Python Scientific Lecture Notes
 <https://lectures.scientific-python.org/>`_.
+
+
+This page makes a recommendation first, then covers the alternatives:
+
+- **Work in** `Jupyter`_ **notebooks** for exploration, and move code into
+  modules as it stabilizes.
+- **Install packages with uv,** like any other project. Use **conda-forge**
+  when you need non-Python libraries such as GDAL or CUDA toolkits.
+- **Start with NumPy, pandas, and Matplotlib.** Reach for Polars when your
+  data outgrows pandas.
+
+
+************
+Installation
+************
+
+The core scientific packages all publish prebuilt wheels for Windows, macOS,
+and Linux, so installing them is no harder than any other package:
+
+.. code-block:: console
+
+    $ uv init analysis
+    $ cd analysis
+    $ uv add numpy pandas matplotlib jupyterlab
+    $ uv run jupyter lab
+
+Some scientific stacks depend on large non-Python libraries, such as GDAL
+for geospatial work, or compilers and GPU toolkits. The `conda-forge
+<https://conda-forge.org/>`_ community channel packages those alongside
+Python packages. Use it through `Miniforge
+<https://conda-forge.org/download/>`_ or `pixi <https://pixi.sh/>`_, which
+manages conda-forge environments per project, the way uv does for PyPI.
+
+The `Anaconda Distribution <https://www.anaconda.com/>`_ bundles hundreds of
+packages in one installer. Note that its default package channel requires a
+paid license for organizations with 200 or more employees; conda-forge
+doesn't.
+
+Older guides point Windows users to Christoph Gohlke's unofficial binaries
+or to Enthought Canopy. Neither is needed today: the official wheels cover
+Windows.
 
 
 *****
 Tools
 *****
 
+Jupyter
+-------
+
+`Jupyter <https://jupyter.org/>`__ notebooks mix code, results, plots, and
+formatted text in one document, which makes them the standard tool for
+exploring data and sharing analyses. `JupyterLab
+<https://jupyterlab.readthedocs.io/>`_ is the main interface, and VS Code,
+PyCharm, and Positron open notebooks too. Real Python's `JupyterLab guide
+<https://realpython.com/using-jupyterlab/>`_ is a good start.
+
+`marimo <https://marimo.io/>`_ is a newer notebook stored as a plain Python
+file, which re-runs dependent cells automatically so results never go stale,
+and diffs cleanly in Git.
+
 IPython
 -------
 
-`IPython <https://ipython.org/>`_ is an enhanced version of Python interpreter,
-which provides features of great interest to scientists. The `inline mode`
-allows graphics and plots to be displayed in the terminal (Qt based version).
-Moreover, the `notebook` mode supports literate programming and reproducible
-science generating a web-based Python notebook. This notebook allows you to
-store chunks of Python code alongside the results and additional comments
-(HTML, LaTeX, Markdown). The notebook can then be shared and exported in various
-file formats.
+`IPython <https://ipython.org/>`_ is the enhanced interactive shell that runs
+Python inside Jupyter. It's also useful on its own in the terminal, with
+"magic" commands such as ``%timeit`` for quick benchmarks.
 
 
 *********
@@ -50,122 +99,102 @@ Libraries
 NumPy
 -----
 
-`NumPy <https://numpy.org/>`__ is a low level library written in C (and
-Fortran) for high level mathematical functions. NumPy cleverly overcomes the
-problem of running slower algorithms on Python by using multidimensional arrays
-and functions that operate on arrays. Any algorithm can then be expressed as a
-function on arrays, allowing the algorithms to be run quickly. Real Python's
-`NumPy tutorial <https://realpython.com/numpy-tutorial/>`_ is a hands-on
-introduction.
-
-NumPy is part of the SciPy project, and is released as a separate library so
-people who only need the basic requirements can use it without installing the
-rest of SciPy.
-
-NumPy is compatible with Python versions 2.4 through 2.7.2 and 3.1+.
-
-Numba
------
-
-`Numba <https://numba.pydata.org>`_ is a NumPy aware Python compiler
-(just-in-time (JIT) specializing compiler) which compiles annotated Python (and
-NumPy) code to LLVM (Low Level Virtual Machine) through special decorators.
-Briefly, Numba uses a system that compiles Python code with LLVM to code which
-can be natively executed at runtime.
+`NumPy <https://numpy.org/>`__ is the foundation of scientific Python. Its
+multidimensional arrays and the functions that operate on them run in
+compiled code, so an algorithm expressed as operations on whole arrays runs
+far faster than a Python loop. Nearly every library on this page builds on
+it. Real Python's `NumPy tutorial <https://realpython.com/numpy-tutorial/>`_
+is a hands-on introduction.
 
 SciPy
 -----
 
-`SciPy <https://scipy.org/>`__ is a library that uses NumPy for more mathematical
-functions. SciPy uses NumPy arrays as the basic data structure, and comes
-with modules for various commonly used tasks in scientific programming,
-including linear algebra, integration (calculus), ordinary differential equation
-solving, and signal processing.
+`SciPy <https://scipy.org/>`__ is a library that uses NumPy for more
+mathematical functions. It comes with modules for various commonly used tasks
+in scientific programming, including linear algebra, integration, optimization,
+ordinary differential equation solving, statistics, and signal processing.
+
+pandas
+------
+
+`pandas <https://pandas.pydata.org/>`__ is the standard library for tabular
+data. Its DataFrame, close to what you'd find in R, gives you labeled columns
+of mixed types, with tools for reading files, cleaning, merging, grouping, and
+time series. pandas 3.0 made copy-on-write behavior and a dedicated string
+type the default, so some older examples behave differently.
+
+Polars
+------
+
+`Polars <https://pola.rs/>`__ is a DataFrame library written in Rust. It runs
+queries in parallel, and its lazy API optimizes a whole query before running
+it, which makes it much faster than pandas on large data, often without
+needing a cluster. Its expression-based API is different from pandas', so
+moving code over takes some rewriting. Real Python compares the two in
+`Polars vs pandas <https://realpython.com/polars-vs-pandas/>`_.
+
+For SQL on local files, `DuckDB <https://duckdb.org/>`_ fills a similar niche
+and works with both pandas and Polars.
 
 Matplotlib
 ----------
 
-`Matplotlib <https://matplotlib.org/>`__ is a flexible plotting
-library for creating interactive 2D and 3D plots that can also be saved as
-manuscript-quality figures. The API in many ways reflects that of `MATLAB
-<https://www.mathworks.com/products/matlab.html>`_, easing transition of MATLAB
-users to Python. Many examples, along with the source code to recreate them,
-are available in the `matplotlib gallery
+`Matplotlib <https://matplotlib.org/>`__ is a flexible plotting library for
+creating 2D and 3D plots that can also be saved as publication-quality
+figures. Many examples, along with the source code to recreate them, are
+available in the `Matplotlib gallery
 <https://matplotlib.org/stable/gallery/>`_.
 
-Pandas
-------
-
-`Pandas <https://pandas.pydata.org/>`_ is a data manipulation library
-based on NumPy which provides many useful functions for accessing,
-indexing, merging, and grouping data easily. The main data structure (DataFrame)
-is close to what could be found in the R statistical package; that is,
-heterogeneous data tables with name indexing, time series operations, and
-auto-alignment of data.
+For statistical charts with less code, `seaborn
+<https://seaborn.pydata.org/>`_ builds on Matplotlib. For interactive charts
+in notebooks and web pages, use `Plotly <https://plotly.com/python/>`_ or
+`Altair <https://altair-viz.github.io/>`_.
 
 xarray
 ------
 
-`xarray <https://xarray.pydata.org/en/stable/>`_ is similar to Pandas, but it 
-is intended for wrapping multidimensional scientific data. By labelling the 
-data with dimensions, coordinates, and attributes, it makes complex 
-multidimensional operations clearer and more intuitive. It also wraps 
-matplotlib for quick plotting, and can apply most operations in parallel using 
-`dask <https://xarray.pydata.org/en/stable/dask.html>`_.
+`xarray <https://docs.xarray.dev/>`_ is similar to pandas, but it is intended
+for multidimensional scientific data such as climate models or satellite
+images. By labelling the data with dimensions, coordinates, and attributes,
+it makes complex multidimensional operations clearer and more intuitive, and
+it can process data larger than memory in parallel using `Dask
+<https://www.dask.org/>`_.
+
+Numba
+-----
+
+`Numba <https://numba.pydata.org>`_ is a just-in-time compiler for numerical
+Python code. Add its ``@jit`` decorator to a function full of loops over
+NumPy arrays, and Numba compiles it to machine code the first time it runs.
+See :doc:`/scenarios/speed` for other ways to make Python faster.
+
+Other Libraries
+---------------
+
+`SymPy <https://www.sympy.org/>`_
+  Symbolic mathematics: algebra, calculus, and equation solving with exact
+  results.
+
+`statsmodels <https://www.statsmodels.org/>`_
+  Statistical models and tests, such as regressions and time series
+  analysis, with R-style formulas and detailed result summaries.
+
+`Rpy2 <https://rpy2.github.io/>`_
+  Calls R functions from Python and passes data between the two.
+
+`PsychoPy <https://psychopy.org/>`_
+  Builds cognitive psychology and neuroscience experiments, handling
+  stimulus presentation and data collection.
+
+For machine learning, see :doc:`/scenarios/ml`.
 
 
-Rpy2
-----
+********************
+Sharing Your Results
+********************
 
-`Rpy2 <https://rpy2.github.io/>`_ is a Python binding for the R
-statistical package allowing the execution of R functions from Python and
-passing data back and forth between the two environments. Rpy2 is the object
-oriented implementation of the `Rpy <https://rpy2.github.io/>`_
-bindings.
-
-PsychoPy
---------
-
-`PsychoPy <https://psychopy.org/>`_ is a library for cognitive scientists
-allowing the creation of cognitive psychology and neuroscience experiments.
-The library handles presentation of stimuli, scripting of experimental design,
-and data collection.
-
-
-*********
-Resources
-*********
-
-Installation of scientific Python packages can be troublesome, as many of
-these packages are implemented as Python C extensions which need to be compiled.
-This section lists various so-called scientific Python distributions which
-provide precompiled and easy-to-install collections of scientific Python
-packages.
-
-Unofficial Windows Binaries for Python Extension Packages
----------------------------------------------------------
-
-Many people who do scientific computing are on Windows, yet many of the
-scientific computing packages are notoriously difficult to build and install on
-this platform. `Christoph Gohlke <https://web.archive.org/web/2022/https://www.lfd.uci.edu/~gohlke/pythonlibs/>`_,
-however, has compiled a list of Windows binaries for many useful Python
-packages.  The list of packages has grown from a mainly scientific Python
-resource to a more general list. If you're on Windows, you may want to check it
-out.
-
-Anaconda
---------
-
-The `Anaconda Python Distribution <https://www.anaconda.com/>`_
-includes all the common scientific Python packages as well as many packages
-related to data analytics and big data. Anaconda itself is free, and a number
-of proprietary add-ons are available for a fee. Free licenses for the
-add-ons are available for academics and researchers.
-
-Canopy
-------
-
-`Canopy <https://web.archive.org/web/2020/https://www.enthought.com/product/canopy/>`_ is another scientific
-Python distribution, produced by `Enthought <https://www.enthought.com/>`_.
-A limited 'Canopy Express' variant is available for free, but Enthought
-charges for the full distribution. Free licenses are available for academics.
+To turn an analysis into an interactive web app without writing any HTML,
+use `Streamlit <https://streamlit.io/>`_ for data apps and dashboards, or
+`Gradio <https://www.gradio.app/>`_ for demos of machine learning models.
+Notebooks themselves can be published as web pages, slides, or documents with
+`Quarto <https://quarto.org/>`_.
