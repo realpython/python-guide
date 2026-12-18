@@ -5,3 +5,17 @@
 [build]
   command = "make netlify"
   publish = "docs/_build/dirhtml"
+
+# Static files. Sphinx adds ?v=<hash> to the CSS and JS it links, so a
+# changed file gets a new URL. Images keep their names, so cache for a week
+# rather than forever. Netlify's default is max-age=0, which makes every
+# page view revalidate every stylesheet, script and photo.
+[[headers]]
+  for = "/_static/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800, stale-while-revalidate=86400"
+
+[[headers]]
+  for = "/_images/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800, stale-while-revalidate=86400"

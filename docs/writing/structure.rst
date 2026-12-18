@@ -1,5 +1,5 @@
 .. meta::
-   :description: Structure your Python project: a src/ layout with pyproject.toml, tests and a lockfile, then modules, packages, object-oriented code, decorators, context managers, and typing.
+   :description: Structure your Python project: a src/ layout with pyproject.toml, tests and a lockfile, plus modules, packages, decorators, context managers, and typing.
 
 
 

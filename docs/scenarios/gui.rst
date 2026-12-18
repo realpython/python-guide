@@ -1,5 +1,5 @@
 .. meta::
-   :description: Choose a Python GUI toolkit for desktop applications: Tkinter, PySide6 and PyQt, wxPython, Kivy, Toga, browser-based options like NiceGUI and Flet, and Textual for terminal apps.
+   :description: Pick a Python GUI toolkit: Tkinter, PySide6 and PyQt, wxPython, Kivy, Toga, browser-based NiceGUI and Flet, and Textual for terminal apps.
 
 
 ################

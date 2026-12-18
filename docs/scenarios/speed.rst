@@ -1,5 +1,5 @@
 .. meta::
-   :description: Make Python code faster: profile first, then use NumPy, Numba, Cython, mypyc or Rust for hot loops, PyPy or CPython's JIT, and concurrency with asyncio, threads, processes and free-threaded Python.
+   :description: Make Python code faster: profile first, then use NumPy, Numba, Cython, mypyc or Rust, PyPy or the JIT, and concurrency with asyncio, threads and processes.
 
 
 #####
