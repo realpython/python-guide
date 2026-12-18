@@ -1,5 +1,5 @@
 .. meta::
-   :description: Parse XML in Python with untangle, xmltodict, and xmlschema.
+   :description: Parse XML in Python: the standard library, untangle for object-style access, xmltodict for dict-style parsing, and xmlschema for schema validation.
 
 
 ###########

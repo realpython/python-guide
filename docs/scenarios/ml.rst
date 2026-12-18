@@ -1,5 +1,5 @@
 .. meta::
-   :description: Python libraries for machine learning: scikit-learn for classic models, PyTorch, JAX and Keras for deep learning, gradient boosting, and Hugging Face Transformers, with a worked example.
+   :description: Python libraries for machine learning: scikit-learn, PyTorch, JAX and Keras, gradient boosting, and Hugging Face Transformers, with a worked example.
 
 
 

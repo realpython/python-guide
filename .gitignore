@@ -12,3 +12,5 @@ docs/_build
 build/
 
 venv/
+
+__pycache__/

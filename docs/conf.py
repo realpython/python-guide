@@ -5,6 +5,7 @@
 import datetime
 import os
 import re
+import subprocess
 import sys
 from xml.sax.saxutils import escape as xml_escape
 
@@ -70,6 +71,11 @@ html_static_path = ['_static']
 html_css_files = ['guide.css']
 html_js_files = [('quicksearch.js', {'defer': 'defer'})]
 html_show_sourcelink = False
+
+# Don't publish the reST sources as /_sources/*.txt. Nothing links to them,
+# but search engines still find and index them as plain-text duplicates of
+# every page. The search page builds its snippets from the HTML pages.
+html_copy_source = False
 html_show_sphinx = False
 
 html_sidebars = {
@@ -196,6 +202,37 @@ def _page_url(pagename):
     return pagename + '/'
 
 
+def _git(*args):
+    """Run a git command in the docs folder and return its output, or None."""
+    try:
+        result = subprocess.run(
+            ('git',) + args, cwd=os.path.dirname(os.path.abspath(__file__)),
+            capture_output=True, text=True, check=True,
+        )
+    except (OSError, subprocess.CalledProcessError):
+        return None
+    return result.stdout.strip()
+
+
+def _git_lastmods(app):
+    """Map each page to the date its source file last changed in git.
+
+    Google uses <lastmod> to decide which pages to recrawl, but only trusts
+    it when it is accurate. A shallow clone would give every page the date
+    of the latest commit, so in that case (or without git) leave it out.
+    """
+    if _git('rev-parse', '--is-shallow-repository') != 'false':
+        logger.info('sitemap: no full git history, leaving out <lastmod>')
+        return {}
+    lastmods = {}
+    for name in app.env.found_docs:
+        date = _git('log', '-1', '--format=%cs', '--',
+                    os.path.relpath(app.env.doc2path(name), app.srcdir))
+        if date:
+            lastmods[name] = date
+    return lastmods
+
+
 def _write_sitemap(app, exception):
     """Write sitemap.xml with every indexable page of the HTML build."""
     if exception or app.builder.format != 'html':
@@ -205,13 +242,20 @@ def _write_sitemap(app, exception):
         name for name in app.env.found_docs
         if name not in skip
     )
+    lastmods = _git_lastmods(app)
     lines = [
         '<?xml version="1.0" encoding="UTF-8"?>',
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
     ]
     for name in pages:
-        url = SITE_URL + _page_url(name)
-        lines.append('  <url><loc>{}</loc></url>'.format(xml_escape(url)))
+        url = xml_escape(SITE_URL + _page_url(name))
+        lastmod = lastmods.get(name)
+        if lastmod:
+            lines.append(
+                '  <url><loc>{}</loc><lastmod>{}</lastmod></url>'.format(
+                    url, lastmod))
+        else:
+            lines.append('  <url><loc>{}</loc></url>'.format(url))
     lines.append('</urlset>')
     path = os.path.join(app.outdir, 'sitemap.xml')
     with open(path, 'w', encoding='utf-8') as f:

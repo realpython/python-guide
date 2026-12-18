@@ -1,5 +1,5 @@
 .. meta::
-   :description: Work with databases in Python: the DB-API and drivers like psycopg, SQLAlchemy and Alembic, the Django ORM, SQLModel, async drivers, and lighter options like peewee.
+   :description: Work with databases in Python: DB-API drivers like psycopg, SQLAlchemy and Alembic, the Django ORM, SQLModel, async drivers, and peewee.
 
 
 #########
