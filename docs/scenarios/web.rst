@@ -302,6 +302,13 @@ applications. When using a PaaS, application developers can focus on writing
 application code rather than needing to be concerned with deployment
 details.
 
+When a platform scales an application across multiple workers or instances,
+each worker runs in a separate process with its own memory. Python objects
+stored in memory are not automatically shared between workers, so a request
+handled by a different worker may not see state stored by an earlier request.
+In-memory state is also lost when a worker restarts. Use a shared database or
+cache when state needs to be available across workers or survive restarts.
+
 Most of today's platforms build and run a container from your repository or
 your ``Dockerfile``, so the same app moves between them without much change.
 Popular choices for Python include `Render <https://render.com/>`_,
