@@ -40,7 +40,7 @@ Nested style:
 
 .. code-block:: python
 
-        {"A"
+        {"A":
             { "field1": "value1", "field2": "value2", "field3": "value3" } }
 
 
@@ -66,19 +66,14 @@ The repr method in Python takes a single object parameter and returns a printabl
 
 .. code-block:: python
 
-        # input as flat text
-        a = {"Type": "A", "field1": "value1",
-             "field2": "value2", "field3": "value3"}
-
-        # the same input can also be read from a file
-        a = open('/tmp/file.py', 'r')
-
-        # returns a printable representation of the input;
-        # the output can be written to a file as well
-        print(repr(a))
-
-        # write content to files using repr
-        with open('/tmp/file.py') as f:f.write(repr(a))
+        data = {
+            "Type": "A",
+            "field1": "value1",
+            "field2": "value2",
+            "field3": "value3",
+        }
+        with open("data.txt", "w", encoding="utf-8") as f:
+            f.write(repr(data))
 
 
 ast.literal_eval
@@ -89,7 +84,12 @@ Supported data types are: strings, numbers, tuples, lists, dicts, booleans, and 
 
 .. code-block:: python
 
-        with open('/tmp/file.py', 'r') as f: inp = ast.literal_eval(f.read())
+        import ast
+
+        with open("data.txt", encoding="utf-8") as f:
+            restored = ast.literal_eval(f.read())
+
+        assert restored == data
 
 ====================
 CSV file (flat data)
