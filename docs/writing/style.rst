@@ -643,6 +643,10 @@ expression, consider using a generator function instead of returning a list.
         """
         >>> list(make_batches([1, 2, 3, 4, 5], batch_size=3))
         [[1, 2, 3], [4, 5]]
+        >>> list(make_batches([1, 2, 3, 4], batch_size=2))
+        [[1, 2], [3, 4]]
+        >>> list(make_batches([], batch_size=3))
+        []
         """
         current_batch = []
         for item in items:
@@ -650,7 +654,8 @@ expression, consider using a generator function instead of returning a list.
             if len(current_batch) == batch_size:
                 yield current_batch
                 current_batch = []
-        yield current_batch
+        if current_batch:
+            yield current_batch
 
 
 Never use a list comprehension just for its side effects.
