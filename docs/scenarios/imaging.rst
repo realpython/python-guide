@@ -1,5 +1,5 @@
 .. meta::
-   :description: Process and manipulate images in Python with Pillow (the Python Imaging Library) and OpenCV.
+   :description: Process images in Python with Pillow, OpenCV, and scikit-image: resize, convert, read EXIF data, and avoid common problems with photos and color.
 
 
 ##################
@@ -8,109 +8,119 @@ Image Manipulation
 
 .. image:: /_static/photos/34575689432_3de8e9a348_k_d.jpg
 
-Most image processing and manipulation techniques can be carried out
-effectively using two libraries: Python Imaging Library (PIL) and Open Source
-Computer Vision (OpenCV).
+This page makes a recommendation first, then covers the alternatives:
 
-A brief description of both is given below.
+- **To open, resize, crop, convert, and save images, use** :ref:`Pillow
+  <imaging-pillow-ref>`.
+- **For computer vision and video, use** :ref:`OpenCV <imaging-opencv-ref>`.
+- **For scientific image analysis, use** `scikit-image
+  <https://scikit-image.org/>`_, which works on NumPy arrays and fits in with
+  the rest of the :doc:`scientific Python stack </scenarios/scientific>`.
 
 
-**********************
-Python Imaging Library
-**********************
+.. _imaging-pillow-ref:
 
-The `Python Imaging Library <https://www.pythonware.com/products/pil/>`_, or PIL
-for short, is one of the core libraries for image manipulation in Python. Unfortunately,
-its development has stagnated, with its last release in 2009.
+******
+Pillow
+******
 
-Luckily for you, there's an actively-developed fork of PIL called
-`Pillow <https://python-pillow.org/>`_ -- it's easier to install, runs on
-all major operating systems, and supports Python 3.
+`Pillow <https://python-pillow.org/>`_ is the standard imaging library for
+Python. It's the maintained successor of the Python Imaging Library (PIL),
+whose last release was in 2009, and you still import it as ``PIL``.
 
 Installation
-~~~~~~~~~~~~
-
-Before installing Pillow, you'll have to install Pillow's prerequisites. Find
-the instructions for your platform in the
-`Pillow installation instructions <https://pillow.readthedocs.io/en/stable/installation/basic-installation.html>`_.
-
-After that, it's straightforward:
+------------
 
 .. code-block:: console
 
-    $ pip install Pillow
+    $ uv add pillow
+
+The prebuilt packages for Windows, macOS, and Linux include the libraries
+Pillow needs, so there's nothing else to install.
 
 Example
-~~~~~~~
+-------
+
+This makes a small version of a photo and saves it as WebP:
 
 .. code-block:: python
 
-    from PIL import Image, ImageFilter
-    #Read image
-    im = Image.open( 'image.jpg' )
-    #Display image
-    im.show()
+    from PIL import Image, ImageOps
 
-    #Applying a filter to the image
-    im_sharp = im.filter( ImageFilter.SHARPEN )
-    #Saving the filtered image to a new file
-    im_sharp.save( 'image_sharpened.jpg', 'JPEG' )
+    with Image.open("photo.jpg") as im:
+        im = ImageOps.exif_transpose(im)
+        im.thumbnail((800, 800))
+        im.save("photo-small.webp", quality=80)
 
-    #Splitting the image into its respective bands, i.e. Red, Green,
-    #and Blue for RGB
-    r,g,b = im_sharp.split()
+``thumbnail()`` shrinks the image to fit inside the given size and keeps its
+proportions. ``exif_transpose()`` matters for photos from phones, which often
+store the picture sideways along with a note on how to turn it. Skip that
+step, and some of your thumbnails come out rotated.
 
-    #Viewing EXIF data embedded in image
-    exif_data = im._getexif()
-    exif_data
+Filters and metadata work in a similar way:
 
-There are more examples of the Pillow library in the
-`Pillow tutorial <https://pillow.readthedocs.io/en/stable/handbook/tutorial.html>`_.
-Real Python also has a `tutorial on image processing with Pillow <https://realpython.com/image-processing-with-the-python-pillow-library/>`_.
+.. code-block:: python
+
+    from PIL import ExifTags, Image, ImageFilter
+
+    with Image.open("photo.jpg") as im:
+        im.filter(ImageFilter.SHARPEN).save("photo-sharp.jpg")
+
+        for tag_id, value in im.getexif().items():
+            print(ExifTags.TAGS.get(tag_id, tag_id), value)
+
+EXIF data can include the exact location where a photo was taken. If people
+upload photos to your application, don't publish the original files. Copies that
+you save with Pillow, like the ones above, leave the EXIF data out.
+
+The `Pillow tutorial
+<https://pillow.readthedocs.io/en/stable/handbook/tutorial.html>`_ has more
+examples, and so does Real Python's `tutorial on image processing with Pillow
+<https://realpython.com/image-processing-with-the-python-pillow-library/>`_.
 
 
-***************************
-Open Source Computer Vision
-***************************
+.. _imaging-opencv-ref:
 
-Open Source Computer Vision, more commonly known as OpenCV, is a more advanced
-image manipulation and processing software than PIL. It has been implemented
-in several languages and is widely used.
+******
+OpenCV
+******
+
+`OpenCV <https://opencv.org/>`_, the Open Source Computer Vision library,
+covers object and face detection, feature matching, camera calibration, and
+video. It's written in C++, and its Python package represents images as NumPy
+arrays.
 
 Installation
-~~~~~~~~~~~~
-
-In Python, image processing using OpenCV is implemented using the ``cv2`` and
-``NumPy`` modules.  The `installation instructions for OpenCV
-<https://docs.opencv.org/2.4/doc/tutorials/introduction/table_of_content_introduction/table_of_content_introduction.html#table-of-content-introduction>`_
-should guide you through configuring the project for yourself.
-
-NumPy can be downloaded from the Python Package Index(PyPI):
+------------
 
 .. code-block:: console
 
-    $ pip install numpy
+    $ uv add opencv-python
 
+On servers and in containers, install ``opencv-python-headless`` instead. It
+leaves out the window functions, which need graphics libraries that a server
+usually doesn't have. Install only one of the two.
 
 Example
-~~~~~~~
+-------
 
 .. code-block:: python
 
     import cv2
-    #Read Image
-    img = cv2.imread('testimg.jpg')
-    #Display Image
-    cv2.imshow('image',img)
-    cv2.waitKey(0)
-    cv2.destroyAllWindows()
 
-    #Applying Grayscale filter to image
+    img = cv2.imread("photo.jpg")
+    if img is None:
+        raise FileNotFoundError("Could not read photo.jpg")
+
     gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
+    edges = cv2.Canny(gray, 100, 200)
+    cv2.imwrite("edges.jpg", edges)
 
-    #Saving filtered image to new file
-    cv2.imwrite('graytest.jpg',gray)
+Two things surprise newcomers. ``imread()`` returns ``None`` instead of raising
+an exception when it can't read a file. And OpenCV stores colors as blue,
+green, red, so an image passed straight to Pillow or Matplotlib has red and
+blue swapped. Convert it first with ``cv2.cvtColor(img,
+cv2.COLOR_BGR2RGB)``.
 
-There are more Python-implemented examples of OpenCV in this `collection of
-tutorials
-<https://opencv-tutorial.readthedocs.io/en/latest/>`_.
+The `OpenCV-Python tutorials
+<https://docs.opencv.org/4.x/d6/d00/tutorial_py_root.html>`_ cover the rest.
