@@ -51,7 +51,15 @@ you:
 `memray <https://bloomberg.github.io/memray/>`_
   Tracks every memory allocation, for finding leaks and memory hogs.
 
-The standard library's ``cProfile`` works everywhere without installing
+Python 3.15 brings a sampling profiler of its own. This runs a script and
+writes a flame graph, and ``attach`` with a process ID does the same for a
+program that's already running:
+
+.. code-block:: console
+
+    $ python -m profiling.sampling run --flamegraph script.py
+
+On older versions, the standard library's ``cProfile`` works without installing
 anything, and IPython's ``%timeit`` is the quickest way to compare two small
 snippets. Real Python's `guide to profiling
 <https://realpython.com/python-profiling/>`_ walks through these tools.
@@ -66,8 +74,11 @@ CPython's JIT
 
 Since Python 3.13, CPython has an experimental just-in-time compiler that
 turns hot code into machine code while it runs. It's off by default, and its
-gains are still modest, but it's improving with every release. Watch the
-"What's New" document of each Python release for its status.
+gains are still modest: with Python 3.15, a benchmark suite runs `7 to 8% faster
+on average on Linux and 11 to 12% on Apple silicon
+<https://docs.python.org/3/whatsnew/3.15.html>`_, and individual programs vary
+widely. Watch the "What's New" document of each Python release for its
+status.
 
 PyPy
 ----
