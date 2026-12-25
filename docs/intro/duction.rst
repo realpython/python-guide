@@ -40,23 +40,23 @@ include:
 
 * **integration with other systems**
 
-  Python can integrate with `Java libraries <https://www.jython.org/>`_,
-  enabling it to be used with the rich Java environment that corporate
-  programmers are used to. It can also be
-  `extended by C or C++ modules <https://docs.python.org/3/extending/>`_
-  when speed is of the essence.
+  Python can be `extended by C or C++ modules
+  <https://docs.python.org/3/extending/>`_ when speed is of the essence, and by
+  Rust modules with `PyO3 <https://pyo3.rs/>`_. With `GraalPy
+  <https://www.graalvm.org/python/>`_, it can work with Java libraries too.
 
 * **ubiquity on computers**
 
-  Python is available on Windows, \*nix, and Mac. It runs wherever the
-  Java virtual machine runs, and the reference implementation CPython
-  can help bring Python to wherever there is a working C compiler.
+  Python is available on Windows, macOS, and Linux. It also runs on phones,
+  on microcontrollers, and in the browser through WebAssembly, and the
+  reference implementation CPython can help bring Python to wherever there is
+  a working C compiler.
 
 * **friendly community**
 
   Python has a vibrant and large :ref:`community <the-community>`
-  which maintains wikis, conferences, countless repositories,
-  mailing lists, IRC channels, and so much more. Heck, the Python
+  which maintains conferences, countless repositories, forums,
+  chat servers, and so much more. Heck, the Python
   community is even helping to write this guide!
 
 
@@ -78,9 +78,10 @@ and usage of Python on a daily basis.
 By the Community
 ~~~~~~~~~~~~~~~~
 
-This guide is architected and maintained by `Kenneth Reitz
-<https://github.com/kennethreitz>`_ in an open fashion. This is a
-community-driven effort that serves one purpose: to serve the community.
+This guide was created by `Kenneth Reitz <https://github.com/kennethreitz>`_
+and is maintained in the open by `Real Python <https://realpython.com/>`_ and
+its :doc:`contributors </notes/contributors>`. This is a community-driven effort
+that serves one purpose: to serve the community.
 
 For the Community
 ~~~~~~~~~~~~~~~~~

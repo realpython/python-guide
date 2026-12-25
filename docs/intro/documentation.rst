@@ -14,10 +14,20 @@ Documentation
 Official Documentation
 **********************
 
-The official Python Language and Library documentation can be found here:
+The `official Python documentation <https://docs.python.org/3/>`_ covers the
+language and the standard library. These parts are worth knowing:
 
-    - `Python 2.x <https://docs.python.org/2/>`_
-    - `Python 3.x <https://docs.python.org/3/>`_
+- `The Python Tutorial <https://docs.python.org/3/tutorial/>`_, an introduction
+  for people who can already program.
+- `The Library Reference <https://docs.python.org/3/library/>`_, for looking up
+  modules and functions.
+- `The Language Reference <https://docs.python.org/3/reference/>`_, for the exact
+  rules of the language.
+- `What's New in Python <https://docs.python.org/3/whatsnew/>`_, for what changed
+  in each version.
+
+Check the version selector at the top of the page. If you're on an older Python,
+a feature you're reading about may not exist yet.
 
 
 *************
@@ -42,11 +52,15 @@ shell. For example, if you needed a quick refresher on the
 
     .. code-block:: console
 
-       $ pydoc time
+       $ python -m pydoc time
 
 The above command is essentially equivalent to opening the Python REPL
 and running:
 
     .. code-block:: pycon
 
+       >>> import time
        >>> help(time)
+
+``python -m pydoc -b`` starts a local web server and opens the documentation of
+every installed module in your browser, which is handy when you're offline.
