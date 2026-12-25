@@ -1,5 +1,5 @@
 .. meta::
-   :description: Serialize Python data to text and binary formats, including CSV, YAML, JSON, XML, pickle, and Protocol Buffers.
+   :description: Serialize Python data safely: when to use JSON, CSV, TOML, YAML, MessagePack, Parquet, or Protocol Buffers, and why to keep pickle away from untrusted data.
 
 
 ##################
@@ -8,236 +8,248 @@ Data Serialization
 
 .. image:: /_static/photos/33467946364_3e59bd376a_k_d.jpg
 
-
-***************************
-What is data serialization?
-***************************
-
 Data serialization is the process of converting structured data to a format
-that allows sharing or storage of the data in a form that allows recovery of its original
-structure. In some cases, the secondary intention of data
-serialization is to minimize the data's size which then
-reduces disk space or bandwidth requirements. Real Python's
-`guide to serializing data in Python <https://realpython.com/python-serialize-data/>`_
-compares the common formats in more depth.
+that can be stored or shared, and later turned back into its original
+structure.
 
-********************
-Flat vs. Nested data
-********************
+This page makes a recommendation first, then covers the formats:
 
-Before beginning to serialize data, it is important to identify or decide how the
-data should be structured during data serialization - flat or nested.
-The differences in the two styles are shown in the below examples.
+- **To exchange data between programs, use** :ref:`JSON
+  <serialization-json-ref>`.
+- **For configuration files that people edit, use** :ref:`TOML
+  <serialization-toml-ref>`.
+- **For rows and columns, use** :ref:`CSV <serialization-csv-ref>` when
+  people or spreadsheets need to read them, and :ref:`Parquet
+  <serialization-parquet-ref>` when the files get large.
+- **Never load** :ref:`pickle <serialization-pickle-ref>` **data you didn't
+  create yourself.** It can run arbitrary code.
 
-Flat style:
-
-.. code-block:: python
-
-        { "Type" : "A", "field1": "value1", "field2": "value2", "field3": "value3" }
+Real Python's `guide to serializing data in Python
+<https://realpython.com/python-serialize-data/>`_ compares the formats in
+more depth.
 
 
-Nested style:
+************
+Text Formats
+************
 
-.. code-block:: python
+Text formats are readable, easy to debug, and supported by every language.
+Start here unless you have measured a reason not to.
 
-        {"A"
-            { "field1": "value1", "field2": "value2", "field3": "value3" } }
+.. _serialization-json-ref:
 
-
-For more reading on the two styles, please see the discussion on
-`Python mailing list <https://mail.python.org/pipermail/python-list/2010-October/590762.html>`__,
-`IETF mailing list <https://www.ietf.org/mail-archive/web/json/current/msg03739.html>`__ and
-`in stackexchange <https://softwareengineering.stackexchange.com/questions/350623/flat-or-nested-json-for-hierarchal-data>`__.
-
-****************
-Serializing Text
-****************
-
-=======================
-Simple file (flat data)
-=======================
-
-If the data to be serialized is located in a file and contains flat data, Python offers two methods to serialize data.
-
-repr
+JSON
 ----
 
-The repr method in Python takes a single object parameter and returns a printable representation of the input:
+The :mod:`json` module in the standard library reads and writes JSON, which
+handles nested data and is what most web APIs speak:
 
 .. code-block:: python
 
-        # input as flat text
-        a = {"Type": "A", "field1": "value1",
-             "field2": "value2", "field3": "value3"}
+    import json
 
-        # the same input can also be read from a file
-        a = open('/tmp/file.py', 'r')
+    settings = {"theme": "dark", "recent_files": ["a.txt", "b.txt"]}
 
-        # returns a printable representation of the input;
-        # the output can be written to a file as well
-        print(repr(a))
+    with open("settings.json", "w", encoding="utf-8") as f:
+        json.dump(settings, f, indent=2)
 
-        # write content to files using repr
-        with open('/tmp/file.py') as f:f.write(repr(a))
+    with open("settings.json", encoding="utf-8") as f:
+        settings = json.load(f)
+
+See :doc:`/scenarios/json` for handling dates and other types that JSON
+doesn't know about, for validation, and for faster libraries.
+
+.. _serialization-csv-ref:
+
+CSV
+---
+
+The :mod:`csv` module reads and writes tabular data. ``DictReader`` and
+``DictWriter`` use the header row, so your code refers to columns by name:
+
+.. code-block:: python
+
+    import csv
+
+    rows = [
+        {"name": "Arthur", "towels": 1},
+        {"name": "Ford", "towels": 2},
+    ]
+
+    with open("towels.csv", "w", newline="", encoding="utf-8") as f:
+        writer = csv.DictWriter(f, fieldnames=["name", "towels"])
+        writer.writeheader()
+        writer.writerows(rows)
+
+    with open("towels.csv", newline="", encoding="utf-8") as f:
+        for row in csv.DictReader(f):
+            print(row["name"], int(row["towels"]))
+
+CSV has no types: every value comes back as a string, so convert the numbers
+and dates yourself. Always open the file with ``newline=""``, or you may get
+blank lines between rows on Windows. If you're going to analyze the data
+rather than loop over it, load it with pandas or Polars instead. See
+:doc:`/scenarios/scientific`.
+
+.. _serialization-toml-ref:
+
+TOML
+----
+
+TOML is a configuration format that's easy to read and hard to get wrong.
+It's what ``pyproject.toml`` uses. The :mod:`tomllib` module has been in the
+standard library since Python 3.11:
+
+.. code-block:: python
+
+    import tomllib
+
+    with open("pyproject.toml", "rb") as f:
+        config = tomllib.load(f)
+
+    print(config["project"]["name"])
+
+``tomllib`` only reads. To write TOML, use `tomli-w
+<https://pypi.org/project/tomli-w/>`_, or `TOML Kit
+<https://tomlkit.readthedocs.io/>`_ if you need to keep the comments and
+formatting of an existing file.
+
+YAML
+----
+
+You'll meet YAML in tools such as GitHub Actions, Kubernetes, and Ansible.
+`PyYAML <https://pyyaml.org/wiki/PyYAMLDocumentation>`_ is the usual library:
+
+.. code-block:: python
+
+    import yaml
+
+    with open("config.yaml", encoding="utf-8") as f:
+        config = yaml.safe_load(f)
+
+Always use ``safe_load()``. PyYAML's unsafe loaders can build arbitrary
+Python objects, which lets a malicious file run code. Watch out for
+surprising conversions too: an unquoted ``no`` becomes ``False``. For a new
+project's own configuration, prefer TOML.
+
+`ruamel.yaml <https://yaml.dev/doc/ruamel.yaml/>`_ is the alternative when you
+need to edit a file and keep its comments.
+
+XML
+---
+
+See :doc:`/scenarios/xml`.
 
 
-ast.literal_eval
+**************
+Binary Formats
+**************
+
+Binary formats are smaller and faster to read, but you can't open them in a
+text editor.
+
+.. _serialization-parquet-ref:
+
+Parquet
+-------
+
+`Parquet <https://parquet.apache.org/>`_ is the standard file format for
+tabular data in analytics. It stores columns together, compresses well, and
+remembers the type of each column. pandas and Polars both read and write it:
+
+.. code-block:: python
+
+    import pandas as pd
+
+    df = pd.DataFrame({"name": ["Arthur", "Ford"], "towels": [1, 2]})
+    df.to_parquet("towels.parquet")
+    df = pd.read_parquet("towels.parquet")
+
+pandas needs `PyArrow <https://arrow.apache.org/docs/python/>`_ installed for
+this.
+
+NumPy Arrays
+------------
+
+Use NumPy's own ``.npy`` format, which stores the array's shape and data type
+along with the numbers:
+
+.. code-block:: python
+
+    import numpy as np
+
+    grid = np.array([[1, 2, 3], [4, 5, 6]])
+    np.save("grid.npy", grid)
+    grid = np.load("grid.npy")
+
+Older guides use ``tobytes()`` and ``frombuffer()``. Those drop the shape and
+type, so you have to know both to get the same array back.
+
+Protocol Buffers
 ----------------
 
-The literal_eval method safely parses and evaluates an expression for a Python datatype.
-Supported data types are: strings, numbers, tuples, lists, dicts, booleans, and None.
+Google's `Protocol Buffers <https://protobuf.dev/>`_ suit services written in
+several languages that need to agree on a strict message format. You describe
+the messages in a ``.proto`` file and generate Python classes from it. The
+`Python tutorial <https://protobuf.dev/getting-started/pythontutorial/>`_
+walks through the process.
+
+MessagePack
+-----------
+
+`MessagePack <https://msgpack.org/>`_ is like JSON in a compact binary form,
+with no schema to maintain. Use the `msgpack
+<https://msgpack-python.readthedocs.io/>`_ package, or `msgspec
+<https://msgspec.dev/>`_ if you also want to validate the data against type
+hints.
+
+.. _serialization-pickle-ref:
+
+pickle
+------
+
+:mod:`pickle` is Python's own serialization format. It can store almost any
+Python object, including instances of your own classes:
 
 .. code-block:: python
 
-        with open('/tmp/file.py', 'r') as f: inp = ast.literal_eval(f.read())
+    import pickle
 
-====================
-CSV file (flat data)
-====================
+    grades = {"Alice": 89, "Bob": 72, "Charles": 87}
 
-The CSV module in Python implements classes to read and write tabular
-data in CSV format.
+    data = pickle.dumps(grades)
+    grades = pickle.loads(data)
 
-Simple example for reading:
+.. warning::
 
-.. code-block:: python
+    Unpickling data can execute arbitrary code. Never unpickle data that
+    came from a user, a network, or anywhere else you don't control. This
+    includes machine learning models shared as pickle files.
 
-        # Reading CSV content from a file
-        import csv
-        with open('/tmp/file.csv', newline='') as f:
-            reader = csv.reader(f)
-            for row in reader:
-                print(row)
-
-Simple example for writing:
-
-.. code-block:: python
-
-        # Writing CSV content to a file
-        import csv
-        with open('/temp/file.csv', 'w', newline='') as f:
-            writer = csv.writer(f)
-            writer.writerows(iterable)
+Pickle also ties your data to your code: rename or move a class, and old
+pickles stop loading. It's fine for short-lived data that stays inside one
+application, such as a local cache or values passed between processes. For
+anything you store long term or share, pick one of the formats above.
 
 
-The module's contents, functions, and examples can be found
-`in the Python documentation <https://docs.python.org/3/library/csv.html>`__.
+*******************
+Flat or Nested Data
+*******************
 
-==================
-YAML (nested data)
-==================
-
-There are many third party modules to parse and read/write YAML file
-structures in Python. One such example is below.
+Decide on the shape of your data before you pick a format. Flat data has one
+value per field, and fits CSV, Parquet, or a database table:
 
 .. code-block:: python
 
-        # Reading YAML content from a file using the load method
-        import yaml
-        with open('/tmp/file.yaml', 'r', newline='') as f:
-            try:
-                print(yaml.safe_load(f))
-            except yaml.YAMLError as ymlexcp:
-                print(ymlexcp)
+    {"id": 1, "name": "Arthur", "city": "Cottington"}
 
-Documentation on the third party module can be found
-`in the PyYAML Documentation <https://pyyaml.org/wiki/PyYAMLDocumentation>`__.
-
-=======================
-JSON file (nested data)
-=======================
-
-Python's JSON module can be used to read and write JSON files.
-Example code is below.
-
-Reading:
+Nested data has lists and dictionaries inside other values, and fits JSON,
+TOML, or Protocol Buffers:
 
 .. code-block:: python
 
-        # Reading JSON content from a file
-        import json
-        with open('/tmp/file.json', 'r') as f:
-            data = json.load(f)
+    {"id": 1, "name": "Arthur", "address": {"city": "Cottington"}}
 
-Writing:
-
-.. code-block:: python
-
-        # Writing JSON content to a file using the dump method
-        import json
-        with open('/tmp/file.json', 'w') as f:
-            json.dump(data, f, sort_keys=True)
-
-=================
-XML (nested data)
-=================
-
-XML parsing in Python is possible using the `xml` package.
-
-Example:
-
-.. code-block:: python
-
-        # reading XML content from a file
-        import xml.etree.ElementTree as ET
-        tree = ET.parse('country_data.xml')
-        root = tree.getroot()
-
-More documentation on using the `xml.dom` and `xml.sax` packages can be found
-`in the Python XML library documentation <https://docs.python.org/3/library/xml.html>`__.
-
-
-*******
-Binary
-*******
-
-=======================
-NumPy Array (flat data)
-=======================
-
-Python's NumPy array can be used to serialize and deserialize data to and from byte representation.
-
-Example:
-
-.. code-block:: python
-
-    import NumPy as np
-
-    # Converting NumPy array to byte format
-    byte_output = np.array([ [1, 2, 3], [4, 5, 6], [7, 8, 9] ]).tobytes()
-
-    # Converting byte format back to NumPy array
-    array_format = np.frombuffer(byte_output)
-
-
-
-====================
-Pickle (nested data)
-====================
-
-The native data serialization module for Python is called `Pickle
-<https://docs.python.org/2/library/pickle.html>`_.
-
-Here's an example:
-
-.. code-block:: python
-
-        import pickle
-
-        #Here's an example dict
-        grades = { 'Alice': 89, 'Bob': 72, 'Charles': 87 }
-
-        #Use dumps to convert the object to a serialized string
-        serial_grades = pickle.dumps( grades )
-
-        #Use loads to de-serialize an object
-        received_grades = pickle.loads( serial_grades )
-
-
-********
-Protobuf
-********
-
-If you're looking for a serialization module that has support in multiple
-languages, Google's `Protobuf
-<https://protobuf.dev/>`_ library is an option.
+If you find yourself searching or updating parts of a large file, what you
+want is a database, not a file format. :mod:`sqlite3` comes with Python. See
+:doc:`/scenarios/db`.
