@@ -1,5 +1,5 @@
 .. meta::
-   :description: Use Python's logging module effectively, when to log instead of print, and how to configure logging in libraries and applications.
+   :description: Use Python's logging module effectively: when to log instead of print, how to configure logging in libraries and applications, and when to use structlog or Loguru.
 
 
 
@@ -8,14 +8,6 @@ Logging
 #######
 
 .. image:: /_static/photos/35254379756_c9fe23f843_k_d.jpg
-
-The :mod:`logging` module has been a part of Python's Standard Library since
-version 2.3.  It is succinctly described in :pep:`282`.  The documentation
-is notoriously hard to read, except for the `basic logging tutorial`_.
-Real Python's `guide to logging in Python <https://realpython.com/python-logging/>`_
-is another readable way in.
-
-As an alternative, `loguru <https://github.com/Delgan/loguru>`_ provides an approach for logging, nearly as simple as using a simple ``print`` statement.
 
 Logging serves two purposes:
 
@@ -26,23 +18,67 @@ Logging serves two purposes:
   transactions can be extracted and combined with other user details for
   reports or to optimize a business goal.
 
+This page makes a recommendation first, then covers the details:
+
+- **Use the standard library's** :mod:`logging` **module.** Your dependencies
+  use it already, so their messages end up in the same place as yours.
+- **In every module, create a logger** with ``logging.getLogger(__name__)``.
+- **Configure logging once**, where your application starts, and never in a
+  library.
+- **If machines read your logs, use** :ref:`structlog
+  <logging-alternatives-ref>` to write them as JSON.
+
+Real Python's `guide to logging in Python
+<https://realpython.com/python-logging/>`_ is a readable way in, and so is the
+official `basic logging tutorial`_.
+
 
 *************
 ... or Print?
 *************
 
-The only time that ``print`` is a better option than logging is when
-the goal is to display a help statement for a command line application.
-Other reasons why logging is better than ``print``:
+``print`` is the right choice for the output of a command-line tool, the part
+that people asked for or pipe into another program. For messages *about* what
+the program is doing, logging is better:
 
 - The `log record`_, which is created with every logging event, contains
   readily available diagnostic information such as the file name, full path,
   function, and line number of the logging event.
 - Events logged in included modules are automatically accessible via the root
   logger to your application's logging stream, unless you filter them out.
-- Logging can be selectively silenced by using the method
-  :meth:`logging.Logger.setLevel` or disabled by setting the attribute
-  :attr:`logging.Logger.disabled` to ``True``.
+- You can choose how much to see, for the whole program or for one noisy
+  package, with :meth:`logging.Logger.setLevel`.
+
+
+****************
+Writing Messages
+****************
+
+.. code-block:: python
+
+    import logging
+
+    logger = logging.getLogger(__name__)
+
+    def charge(order_id, amount):
+        logger.info("Charging order %s: %s", order_id, amount)
+        try:
+            send_payment(order_id, amount)
+        except ConnectionError:
+            logger.exception("Payment failed for order %s", order_id)
+            raise
+
+- **Pass values as arguments** instead of using an f-string. The message is only
+  put together if it's going to be written, and tools that collect errors can
+  group messages with the same text.
+- **Use** ``logger.exception()`` **inside an** ``except`` **block.** It logs at
+  the error level and adds the traceback. See :doc:`/writing/errors`.
+- **Pick the level by who should care.** ``DEBUG`` is for you while developing,
+  ``INFO`` for normal events worth recording, ``WARNING`` for something odd that
+  the program coped with, and ``ERROR`` for a failure that someone should look
+  at.
+- **Leave out passwords, tokens, and personal data.** Logs get copied to many
+  places.
 
 
 ********************
@@ -50,7 +86,7 @@ Logging in a Library
 ********************
 
 Notes for `configuring logging for a library`_ are in the
-`logging tutorial`_.  Because the *user*, not the library, should
+logging tutorial. Because the *user*, not the library, should
 dictate what happens when a logging event occurs, one admonition bears
 repeating:
 
@@ -64,12 +100,12 @@ using the ``__name__`` global variable: the :mod:`logging` module creates a
 hierarchy of loggers using dot notation, so using ``__name__`` ensures
 no name collisions.
 
-Here is an example of the best practice from the `requests source`_ -- place
-this in your ``__init__.py``:
+Place this in your ``__init__.py``, as `Requests`_ and many other libraries do:
 
 .. code-block:: python
 
     import logging
+
     logging.getLogger(__name__).addHandler(logging.NullHandler())
 
 
@@ -82,126 +118,103 @@ for good practice in application development, contains a section on
 `logging best practice <https://12factor.net/logs>`_. It emphatically
 advocates for treating log events as an event stream, and for
 sending that event stream to standard output to be handled by the
-application environment.
+application environment. Docker, systemd, and every hosting platform collect
+that stream for you, so you don't need to manage log files.
 
+Basic Configuration
+~~~~~~~~~~~~~~~~~~~
 
-There are at least three ways to configure a logger:
-
-- Using an INI-formatted file:
-    - **Pro**: possible to update configuration while running, using the
-      function :func:`logging.config.listen` to listen on a socket.
-    - **Con**: less control (e.g. custom subclassed filters or loggers)
-      than possible when configuring a logger in code.
-- Using a dictionary or a JSON-formatted file:
-    - **Pro**: in addition to updating while running, it is possible to load
-      from a file using the :mod:`json` module, in the standard library since
-      Python 2.6.
-    - **Con**: less control than when configuring a logger in code.
-- Using code:
-    - **Pro**: complete control over the configuration.
-    - **Con**: modifications require a change to the source code.
-
-
-Example Configuration via an INI File
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Let us say that the file is named ``logging_config.ini``.
-More details for the file format are in the `logging configuration`_
-section of the `logging tutorial`_.
-
-.. code-block:: ini
-
-    [loggers]
-    keys=root
-
-    [handlers]
-    keys=stream_handler
-
-    [formatters]
-    keys=formatter
-
-    [logger_root]
-    level=DEBUG
-    handlers=stream_handler
-
-    [handler_stream_handler]
-    class=StreamHandler
-    level=DEBUG
-    formatter=formatter
-    args=(sys.stderr,)
-
-    [formatter_formatter]
-    format=%(asctime)s %(name)-12s %(levelname)-8s %(message)s
-
-
-Then use :meth:`logging.config.fileConfig` in the code:
+For scripts and small applications, one call at the start is enough:
 
 .. code-block:: python
 
     import logging
-    from logging.config import fileConfig
 
-    fileConfig('logging_config.ini')
-    logger = logging.getLogger()
-    logger.debug('often makes a very good meal of %s', 'visiting tourists')
+    logging.basicConfig(
+        level=logging.INFO,
+        format="%(asctime)s %(levelname)-8s %(name)s: %(message)s",
+    )
 
+    logger = logging.getLogger(__name__)
+    logger.info("Often makes a very good meal of %s", "visiting tourists")
 
-Example Configuration via a Dictionary
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Without any configuration, Python only shows warnings and errors. That's the
+usual reason why ``logger.info()`` seems to do nothing. ``basicConfig()`` writes
+to standard error; pass ``stream=sys.stdout`` if you want standard output.
 
-As of Python 2.7, you can use a dictionary with configuration details.
-:pep:`391` contains a list of the mandatory and optional elements in
-the configuration dictionary.
+Configuration With a Dictionary
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Once you need several handlers, or different levels for different packages, use
+:func:`logging.config.dictConfig`:
 
 .. code-block:: python
 
     import logging
     from logging.config import dictConfig
 
-    logging_config = dict(
-        version = 1,
-        formatters = {
-            'f': {'format':
-                  '%(asctime)s %(name)-12s %(levelname)-8s %(message)s'}
+    dictConfig({
+        "version": 1,
+        "disable_existing_loggers": False,
+        "formatters": {
+            "default": {
+                "format": "%(asctime)s %(levelname)-8s %(name)s: %(message)s",
             },
-        handlers = {
-            'h': {'class': 'logging.StreamHandler',
-                  'formatter': 'f',
-                  'level': logging.DEBUG}
+        },
+        "handlers": {
+            "console": {
+                "class": "logging.StreamHandler",
+                "formatter": "default",
             },
-        root = {
-            'handlers': ['h'],
-            'level': logging.DEBUG,
-            },
-    )
+        },
+        "root": {"handlers": ["console"], "level": "INFO"},
+        "loggers": {
+            "urllib3": {"level": "WARNING"},
+        },
+    })
 
-    dictConfig(logging_config)
+    logger = logging.getLogger(__name__)
+    logger.info("Often makes a very good meal of %s", "visiting tourists")
 
-    logger = logging.getLogger()
-    logger.debug('often makes a very good meal of %s', 'visiting tourists')
+Set ``disable_existing_loggers`` to ``False``. It defaults to ``True``, which
+silences every logger that was created before this code ran, including those of
+the packages you've imported.
 
-
-Example Configuration Directly in Code
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+The dictionary can come from a file, so that you can change the configuration
+without touching the code. Load it with :mod:`json`, :mod:`tomllib`, or PyYAML
+and pass the result to ``dictConfig()``:
 
 .. code-block:: python
 
-    import logging
+    import tomllib
+    from logging.config import dictConfig
 
-    logger = logging.getLogger()
-    handler = logging.StreamHandler()
-    formatter = logging.Formatter(
-            '%(asctime)s %(name)-12s %(levelname)-8s %(message)s')
-    handler.setFormatter(formatter)
-    logger.addHandler(handler)
-    logger.setLevel(logging.DEBUG)
+    with open("logging.toml", "rb") as f:
+        dictConfig(tomllib.load(f))
 
-    logger.debug('often makes a very good meal of %s', 'visiting tourists')
+You'll also see INI files loaded with :func:`logging.config.fileConfig`. That's
+the older format and it supports less, so prefer ``dictConfig()`` for new code.
+
+
+.. _logging-alternatives-ref:
+
+************
+Alternatives
+************
+
+`structlog <https://www.structlog.org/>`_
+  Logs events with named values, such as ``log.info("charged",
+  order_id=42)``, and writes them as readable text during development and JSON
+  in production. The best choice when a log service indexes and searches your
+  logs. It works together with the standard library.
+
+`Loguru <https://loguru.readthedocs.io/en/stable/>`_
+  Makes logging nearly as simple as ``print``, with one ready-made logger to
+  import. It's pleasant in scripts and applications. Avoid it in libraries,
+  which should leave the choice to their users.
 
 
 .. _basic logging tutorial: https://docs.python.org/3/howto/logging.html
-.. _logging configuration: https://docs.python.org/3/howto/logging.html#configuring-logging
-.. _logging tutorial: https://docs.python.org/3/howto/logging.html
 .. _configuring logging for a library: https://docs.python.org/3/howto/logging.html#configuring-logging-for-a-library
 .. _log record: https://docs.python.org/3/library/logging.html#logrecord-attributes
-.. _requests source: https://github.com/kennethreitz/requests
+.. _Requests: https://github.com/psf/requests
