@@ -454,10 +454,12 @@ Aside from some naming restrictions, nothing special is required for a Python
 file to be a module. But you need to understand the import mechanism in order
 to use this concept properly and avoid some issues.
 
-Concretely, the ``import modu`` statement will look for the proper file, which
-is :file:`modu.py` in the same directory as the caller, if it exists.  If it is
-not found, the Python interpreter will search for :file:`modu.py` in the "path"
-recursively and raise an ImportError exception when it is not found.
+Concretely, the ``import modu`` statement first checks whether ``modu`` has
+already been imported. If it hasn't, Python goes through the directories in
+:data:`sys.path` in order and uses the first :file:`modu.py` it finds. That list
+starts with the directory of the script you ran, followed by the standard
+library and the packages installed in your environment. If there's no match,
+Python raises a ``ModuleNotFoundError``.
 
 When :file:`modu.py` is found, the Python interpreter will execute the module in
 an isolated scope. Any top-level statement in :file:`modu.py` will be executed,
@@ -511,12 +513,29 @@ typing.
     x = modu.sqrt(4)  # sqrt is visibly part of modu's namespace
 
 As mentioned in the :ref:`code_style` section, readability is one of the main
-features of Python. Readability means to avoid useless boilerplate text and
-clutter; therefore some efforts are spent trying to achieve a certain level of
-brevity. But terseness and obscurity are the limits where brevity should stop.
+features of Python. Avoiding boilerplate and clutter helps, but code can also be
+so terse that it becomes obscure.
 Being able to tell immediately where a class or function comes from, as in the
 ``modu.func`` idiom, greatly improves code readability and understandability in
 all but the simplest single file projects.
+
+Lazy Imports
+::::::::::::
+
+Importing a module runs all of its code, so a program with many dependencies
+can be slow to start. Since Python 3.15, you can put off that work until a
+module is first used (:pep:`810`):
+
+.. code-block:: python
+
+    lazy import json
+    lazy from pathlib import Path
+
+This helps most in command-line tools, where ``--help`` shouldn't have to load
+everything. It's only allowed at the top level of a module. Errors move too: if
+the module is missing, you find out when you first use it, not when your program
+starts. Use it for imports that are slow and not always needed, and leave the
+rest alone.
 
 
 ********
@@ -529,7 +548,11 @@ extension of the module mechanism to a directory.
 Any directory with an :file:`__init__.py` file is considered a Python package.
 The different modules in the package are imported in a similar manner as plain
 modules, but with a special behavior for the :file:`__init__.py` file, which is
-used to gather all package-wide definitions.
+used to gather all package-wide definitions. (Python can also import directories
+without one, as `namespace packages
+<https://packaging.python.org/en/latest/guides/packaging-namespace-packages/>`_.
+Those are meant for splitting one package over several distributions, so add the
+file unless that's what you're doing.)
 
 A file :file:`modu.py` in the directory :file:`pack/` is imported with the
 statement ``import pack.modu``. This statement will look for
@@ -645,19 +668,27 @@ clearer and thus preferred.
 
 .. code-block:: python
 
+    from functools import wraps
+
+    def announce(func):
+        @wraps(func)
+        def wrapper(*args, **kwargs):
+            print(f"Calling {func.__name__}")
+            return func(*args, **kwargs)
+        return wrapper
+
     def foo():
-        # do something
+        return "foo"
 
-    def decorator(func):
-        # manipulate func
-        return func
+    foo = announce(foo)  # Manually decorate
 
-    foo = decorator(foo)  # Manually decorate
-
-    @decorator
+    @announce
     def bar():
-        # Do something
+        return "bar"
     # bar() is decorated
+
+:func:`functools.wraps` keeps the name and docstring of the original function,
+which would otherwise be replaced by those of ``wrapper``.
 
 This mechanism is useful for separating concerns and avoiding
 external unrelated logic 'polluting' the core logic of the function
@@ -665,7 +696,15 @@ or method. A good example of a piece of functionality that is better handled
 with decoration is `memoization <https://en.wikipedia.org/wiki/Memoization#Overview>`__ or caching: you want to store the results of an
 expensive function in a table and use them directly instead of recomputing
 them when they have already been computed. This is clearly not part
-of the function logic.
+of the function logic. The standard library has this one ready to use:
+
+.. code-block:: python
+
+    from functools import cache
+
+    @cache
+    def fibonacci(n):
+        return n if n < 2 else fibonacci(n - 1) + fibonacci(n - 2)
 
 
 ****************
@@ -693,7 +732,7 @@ with the class approach:
 
 .. code-block:: python
 
-    class CustomOpen(object):
+    class CustomOpen:
         def __init__(self, filename):
             self.file = open(filename)
 
@@ -803,10 +842,11 @@ grows and each assignment is separated by other lines of code, including
 variable's type is.
 
 Some coding practices, like functional programming, recommend never reassigning
-a variable. In Java this is done with the `final` keyword. Python does not have
-a `final` keyword and it would be against its philosophy anyway. However, it may
-be a good discipline to avoid assigning to a variable more than once, and it
-helps in grasping the concept of mutable and immutable types.
+a variable. In Java this is done with the ``final`` keyword. Python won't stop
+you from reassigning a name, but if you mark it with :data:`typing.Final`, a
+:doc:`type checker </writing/typing>` will. It's a good discipline to avoid
+assigning to a variable more than once, and it helps in grasping the concept of
+mutable and immutable types.
 
 
 ***************************
@@ -878,7 +918,9 @@ helps to clarify the intent of the code.
 
 For example, the immutable equivalent of a list is the tuple, created
 with ``(1, 2)``. This tuple is a pair that cannot be changed in-place,
-and can be used as a key for a dictionary.
+and can be used as a key for a dictionary. In the same way, ``frozenset`` is the
+immutable equivalent of a set, and since Python 3.15, ``frozendict`` is the
+immutable equivalent of a dictionary.
 
 One peculiarity of Python that can surprise beginners is that
 strings are immutable. This means that when constructing a string from
@@ -948,5 +990,6 @@ option of all:
 Further Reading
 ***************
 
-- https://docs.python.org/3/library/
-- https://diveintopython3.net/
+- `Modules, in the Python tutorial <https://docs.python.org/3/tutorial/modules.html>`_
+- `The import system, in the language reference <https://docs.python.org/3/reference/import.html>`_
+- `Python Packaging User Guide <https://packaging.python.org/>`_

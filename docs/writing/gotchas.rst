@@ -96,6 +96,65 @@ to maintain state between calls of a function. This is often done when writing
 a caching function.
 
 
+*************************
+Shared Class Attributes
+*************************
+
+The same surprise turns up in classes. A list or dictionary assigned in the body
+of a class belongs to the class, and all of its instances share it.
+
+What You Wrote
+~~~~~~~~~~~~~~
+
+.. code-block:: python
+
+    class Backpack:
+        items = []
+
+        def add(self, item):
+            self.items.append(item)
+
+    arthurs = Backpack()
+    fords = Backpack()
+    arthurs.add("towel")
+
+What You Might Have Expected to Happen
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Each backpack has its own items, so ``fords.items`` is empty.
+
+What Actually Happens
+~~~~~~~~~~~~~~~~~~~~~
+
+.. code-block:: python
+
+    print(fords.items)  # ['towel']
+
+The body of a class runs *once*, when the class is defined. There's only one
+list, and both instances find it on the class.
+
+What You Should Do Instead
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Create the list in ``__init__()``, which runs for every instance:
+
+.. code-block:: python
+
+    class Backpack:
+        def __init__(self):
+            self.items = []
+
+In a :mod:`dataclass <dataclasses>`, write ``items: list[str] =
+field(default_factory=list)``. Dataclasses raise an error if you use a plain
+``[]`` as the default, precisely because of this gotcha.
+
+When the Gotcha Isn't a Gotcha
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Class attributes are the right place for constants and for data that all
+instances really do share.
+
+
 ****************************
 Late Binding Closures
 ****************************
@@ -199,6 +258,72 @@ When the Gotcha Isn't a Gotcha
 Sometimes you want your closures to behave this way. Late binding is good in
 lots of situations. Looping to create unique functions is unfortunately a case
 where they can cause hiccups.
+
+
+*************************
+Comparing With ``is``
+*************************
+
+``==`` asks whether two objects are equal. ``is`` asks whether they're the very
+same object. The second sometimes *seems* to work as well:
+
+.. code-block:: pycon
+
+    >>> a = int("256")
+    >>> b = int("256")
+    >>> a is b
+    True
+    >>> a = int("257")
+    >>> b = int("257")
+    >>> a is b
+    False
+
+What's Going On
+~~~~~~~~~~~~~~~
+
+CPython creates the small integers from -5 to 256 once and reuses them. That's an
+optimization, not a promise, and the details can change between versions. Some
+strings are reused in a similar way.
+
+What You Should Do Instead
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Use ``==`` to compare values. Keep ``is`` for ``None`` and other objects that
+exist only once: ``if result is None``.
+
+
+*************************************
+Naming a File Like a Standard Module
+*************************************
+
+You're trying out the :mod:`random` module, so you save your script as
+:file:`random.py`.
+
+What You Wrote
+~~~~~~~~~~~~~~
+
+.. code-block:: python
+
+    # random.py
+    import random
+
+    print(random.randint(1, 6))
+
+What Actually Happens
+~~~~~~~~~~~~~~~~~~~~~
+
+Python raises an ``AttributeError`` saying that ``random`` has no attribute
+``randint``. It looks in your script's directory before the standard library, so
+the script imports *itself*. A leftover :file:`random.py` also breaks every other
+script in that directory that uses the real module, even indirectly.
+
+What You Should Do Instead
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Rename the file. Names like :file:`email.py`, :file:`test.py`, and
+:file:`logging.py` cause the same trouble, and so does naming a script after a
+package you've installed. Since Python 3.13, the error message points out the
+likely culprit.
 
 
 *********************************
