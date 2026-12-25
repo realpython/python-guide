@@ -29,6 +29,16 @@ At Real Python you can learn all things Python from the ground up, with weekly f
     `Real Python <https://realpython.com/>`_
 
 
+***********************
+The Real Python Podcast
+***********************
+
+A weekly conversation with guests from the Python community, plus news, articles,
+and projects.
+
+    `The Real Python Podcast <https://realpython.com/podcasts/rpp/>`_
+
+
 *************
 Planet Python
 *************
@@ -76,15 +86,25 @@ new releases, jobs, etc. related to Python.
     `Python Weekly <https://www.pythonweekly.com/>`_
 
 
-***********
-Python News
-***********
+**************
+Python Insider
+**************
 
-Python News is the news section in the official Python web site
-(www.python.org). It briefly highlights the news from the Python community.
+The official blog of the Python core team. This is where new releases and
+security fixes are announced.
 
-    `Python News <https://www.python.org/blogs/>`_
+    `Python Insider <https://blog.python.org/>`_
 
+
+***************
+What's New Docs
+***************
+
+Every Python release comes with a document that explains the changes with
+examples. Read the summary once a year, when the new version comes out in
+October.
+
+    `What's New in Python <https://docs.python.org/3/whatsnew/>`_
 
 
 *************************

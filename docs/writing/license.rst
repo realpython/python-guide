@@ -12,13 +12,32 @@ Choosing a License
 Your source publication *needs* a license. In the US, unless a license is
 specified, users have no legal right to download, modify, or distribute the product.
 Furthermore, people can't contribute to your code unless you tell them what
-rules to play by. Choosing a license is complicated, so here are some pointers:
+rules to play by.
 
-Open source. There are plenty of `open source licenses
-<https://opensource.org/licenses>`_ available to choose
-from.
+Choosing a license is complicated, so here's a short version:
 
-In general, these licenses tend to fall into one of two categories:
+- **If you want as many people as possible to use your code, choose the**
+  `MIT License <https://choosealicense.com/licenses/mit/>`_. It's short,
+  permissive, and very common for Python packages.
+- **If patents are a concern, choose** `Apache 2.0
+  <https://choosealicense.com/licenses/apache-2.0/>`_. It's also permissive, and
+  adds an explicit patent grant.
+- **If changes must stay open source too, choose the** `GPLv3
+  <https://choosealicense.com/licenses/gpl-3.0/>`_, or the `AGPLv3
+  <https://choosealicense.com/licenses/agpl-3.0/>`_ if that should include
+  people who run modified versions as a network service.
+
+If you work for a company, ask who owns the code before you publish it. And if
+your project belongs to an existing community, use the license that community
+uses.
+
+
+*******************
+Kinds of Licenses
+*******************
+
+There are plenty of `open source licenses <https://opensource.org/licenses>`_
+available to choose from. In general, they fall into one of two categories:
 
 1. licenses that focus more on the user's freedom to do with the
    software as they please (these are the more permissive open
@@ -33,28 +52,39 @@ The latter are less permissive in the sense that they don't permit
 someone to add code to the software and distribute it without also
 including the source code for their changes.
 
-To help you choose one for your project, there's a `license chooser <https://choosealicense.com/>`_;
-**use it**.
-
 **More Permissive**
 
-- PSFL (Python Software Foundation License) -- for contributing to Python itself
-- MIT / BSD / ISC
+- MIT, BSD, and ISC
+- Apache 2.0
+- PSFL (Python Software Foundation License), for contributing to Python itself
 
-  + MIT (X11)
-  + New BSD
-  + ISC
+**Less Permissive**
 
-- Apache
+- MPL 2.0 and LGPL, which apply to the library but not to the program that
+  uses it
+- GPLv2 and GPLv3
+- AGPLv3
 
-**Less Permissive:**
+To compare them, use the `license chooser <https://choosealicense.com/>`_. A good
+overview of what one can, cannot, and must do under each license can be found at
+`tl;drLegal <https://www.tldrlegal.com/>`_. Don't write your own license: nobody
+will know what it means, and many companies won't touch it.
 
-- LGPL
-- GPL
 
-  + GPLv2
-  + GPLv3
+*************************************
+Adding the License to Your Project
+*************************************
 
-A good overview of licenses with explanations of what one can, cannot,
-and must do using a particular software can be found at
-`tl;drLegal <https://www.tldrlegal.com/>`_.
+1. Put the full text in a file called ``LICENSE`` at the root of your repository.
+
+2. Name it in ``pyproject.toml``, using its `SPDX identifier
+   <https://spdx.org/licenses/>`_:
+
+   .. code-block:: toml
+
+       [project]
+       license = "MIT"
+       license-files = ["LICENSE"]
+
+Older projects write ``license = {text = "MIT"}`` or use a "License ::"
+classifier. Both are deprecated in favor of the form above.

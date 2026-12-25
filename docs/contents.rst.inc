@@ -61,7 +61,9 @@ This part of the guide focuses on the best-practices for writing Python code.
    writing/documentation
    writing/tests
    writing/typing
+   writing/errors
    writing/logging
+   writing/security
    writing/gotchas
    writing/license
 
@@ -91,8 +93,10 @@ different scenarios.
    scenarios/serialization
    scenarios/xml
    scenarios/json
+   scenarios/datetime
    scenarios/crypto
    scenarios/ml
+   scenarios/llm
    scenarios/clibs
 
 

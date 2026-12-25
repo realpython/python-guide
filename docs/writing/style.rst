@@ -310,8 +310,7 @@ Nested unpacking works too:
 
    a, (b, c) = 1, (2, 3)
 
-In Python 3, a new method of extended unpacking was introduced by
-:pep:`3132`:
+A starred name collects whatever is left over (:pep:`3132`):
 
 .. code-block:: python
 
@@ -375,6 +374,51 @@ string.
 
 This will set the value of the variable *word* to 'spam'. This idiom can be
 applied to lists and tuples.
+
+Put values into a string
+~~~~~~~~~~~~~~~~~~~~~~~~
+
+Use an f-string. It's the shortest option, and you read each value where it
+appears:
+
+**Bad**
+
+.. code-block:: python
+
+    message = 'Hello, ' + name + '! You have ' + str(count) + ' towels.'
+    message = 'Hello, %s! You have %d towels.' % (name, count)
+
+**Good**
+
+.. code-block:: python
+
+    message = f'Hello, {name}! You have {count} towels.'
+
+A format after a colon controls how a value looks, and ``=`` prints the
+expression along with its value, which is handy while debugging:
+
+.. code-block:: python
+
+    price = 1234.5
+    print(f'{price:,.2f}')  # 1,234.50
+    print(f'{price=}')      # price=1234.5
+
+If an expression gets complicated, give it a name on the line above. When a
+string is too long for one line, put the pieces in parentheses, and Python
+joins them:
+
+.. code-block:: python
+
+    raise ValueError(
+        f'Expected between {low} and {high} towels, '
+        f'but got {count}.'
+    )
+
+There are three places not to use an f-string: log messages (see
+:doc:`/writing/logging`), SQL queries (see :doc:`/writing/security`), and
+templates that are stored somewhere and filled in later, where
+:py:meth:`str.format` or a template engine fits better. Real Python's `guide to
+f-strings <https://realpython.com/python-f-strings/>`_ covers the full syntax.
 
 Searching for an item in a collection
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -573,15 +617,15 @@ list of what is considered false.
 Access a Dictionary Element
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Don't use the :py:meth:`dict.has_key` method. Instead, use ``x in d`` syntax,
-or pass a default argument to :py:meth:`dict.get`.
+Use the ``x in d`` syntax to check for a key, or pass a default argument to
+:py:meth:`dict.get`. Don't call ``keys()`` first; it's extra noise.
 
 **Bad**:
 
 .. code-block:: python
 
     d = {'hello': 'world'}
-    if d.has_key('hello'):
+    if 'hello' in d.keys():
         print(d['hello'])    # prints 'world'
     else:
         print('default_value')
@@ -618,7 +662,7 @@ to loop through the new list, prefer using an iterator instead.
 
 .. code-block:: python
 
-    # needlessly allocates a list of all (gpa, name) entires in memory
+    # needlessly allocates a list of all (gpa, name) entries in memory
     valedictorian = max([(student.gpa, student.name) for student in graduates])
 
 **Good**:
@@ -650,7 +694,11 @@ expression, consider using a generator function instead of returning a list.
             if len(current_batch) == batch_size:
                 yield current_batch
                 current_batch = []
-        yield current_batch
+        if current_batch:
+            yield current_batch
+
+Before you write your own, check :mod:`itertools`. Since Python 3.12,
+``itertools.batched()`` does exactly this, and yields tuples.
 
 
 Never use a list comprehension just for its side effects.
@@ -767,7 +815,7 @@ files for you.
 
 .. code-block:: python
 
-    f = open('file.txt')
+    f = open('file.txt', encoding='utf-8')
     a = f.read()
     print(a)
     f.close()
@@ -776,12 +824,15 @@ files for you.
 
 .. code-block:: python
 
-    with open('file.txt') as f:
+    with open('file.txt', encoding='utf-8') as f:
         for line in f:
             print(line)
 
 The ``with`` statement is better because it will ensure you always close the
 file, even if an exception is raised inside the ``with`` block.
+
+Name the encoding. Before Python 3.15, the default depended on the operating
+system, so code that worked on a Mac could garble the same file on Windows.
 
 Line Continuations
 ~~~~~~~~~~~~~~~~~~

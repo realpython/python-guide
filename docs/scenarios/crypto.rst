@@ -20,6 +20,8 @@ This page makes a recommendation first, then covers the alternatives:
 
 Don't design your own cryptographic schemes. Pick the highest-level API that
 does the job, and leave the primitives to people who specialize in them.
+Encryption is only one part of security. For the rest, see
+:doc:`/writing/security`.
 
 
 .. _crypto-cryptography-ref:
