@@ -23,7 +23,8 @@ This page makes a recommendation first, then covers the alternatives:
 
 All of them build on the scientific Python stack, NumPy, pandas, and
 Matplotlib, usually used from Jupyter notebooks. See
-:doc:`/scenarios/scientific` for those and for how to install them.
+:doc:`/scenarios/scientific` for those and for how to install them. To build an
+application on top of a hosted language model, see :doc:`/scenarios/llm`.
 
 
 .. _ml-sklearn-ref:
