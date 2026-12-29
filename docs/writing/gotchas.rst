@@ -207,9 +207,9 @@ up at the time the inner function is called. Real Python's
 `guide to closures <https://realpython.com/python-closure/>`_ covers how
 closures capture variables in more depth.
 
-Here, whenever *any* of the returned functions are called, the value of ``i``
-is looked up in the surrounding scope at call time. By then, the loop has
-completed and ``i`` is left with its final value of 4.
+The comprehension has its own scope, but each iteration reuses the same
+variable ``i``. All five functions look up that one variable when you call
+them. By then the loop has finished, leaving ``i`` equal to 4.
 
 What's particularly nasty about this gotcha is the seemingly prevalent
 misinformation that this has something to do with :ref:`lambdas <python:lambda>`
@@ -232,10 +232,24 @@ and in fact the same exact behavior is exhibited by just using an ordinary
 What You Should Do Instead
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-The most general solution is arguably a bit of a hack. Due to Python's
-aforementioned behavior concerning evaluating default arguments to functions
-(see :ref:`default_args`), you can create a closure that binds immediately to
-its arguments by using a default arg like so:
+Give each function its own variable by calling a helper once per iteration.
+Each call creates a new local ``i``. The returned functions still look up
+``i`` when you call them, but now each has a different one:
+
+.. testcode::
+
+    def make_multiplier(i):
+        return lambda x: i * x
+
+    multipliers = [make_multiplier(i) for i in range(5)]
+    print([f(2) for f in multipliers])
+
+.. testoutput::
+
+    [0, 2, 4, 6, 8]
+
+You can also use a :ref:`default argument <default_args>` to capture the
+current value of ``i`` when each function is created:
 
 .. code-block:: python
 
